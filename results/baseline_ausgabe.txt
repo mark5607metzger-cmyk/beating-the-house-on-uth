@@ -1,0 +1,33 @@
+
+Preflop-Strategie ('4' = 4x setzen, '.' = checken)
+Zeile/Spalte = Raenge; oberhalb der Diagonale suited, unterhalb offsuit
+
+    A K Q J T 9 8 7 6 5 4 3 2 
+  A 4 4 4 4 4 4 4 4 4 4 4 4 4 
+  K 4 4 4 4 4 4 4 4 4 4 4 4 4 
+  Q 4 4 4 4 4 4 4 4 4 . . . . 
+  J 4 4 4 4 4 4 4 . . . . . . 
+  T 4 4 4 4 4 . . . . . . . . 
+  9 4 4 4 . . 4 . . . . . . . 
+  8 4 4 4 . . . 4 . . . . . . 
+  7 4 4 . . . . . 4 . . . . . 
+  6 4 4 . . . . . . 4 . . . . 
+  5 4 4 . . . . . . . 4 . . . 
+  4 4 . . . . . . . . . 4 . . 
+  3 4 . . . . . . . . . . 4 . 
+  2 4 . . . . . . . . . . . . 
+
+Ergebnis (optimale Strategie, keine Zusatzinformation)
+  Erwartungswert je Hand:        -0.021850 Antes
+  Hausvorteil (bezogen auf Ante): 2.1850 %
+  Durchschnittlicher Einsatz:     4.1522 Antes
+  Element of Risk:                0.5262 %
+  Zum Vergleich: nie 4x preflop:  -0.154968 Antes
+
+Haeufigkeiten
+  4x preflop:  37.71 %
+  2x Flop:     21.28 %
+  1x River:    21.82 %
+  Fold:        19.19 %
+
+Preflop-Tabelle gespeichert in /tmp/x.csv

@@ -1,0 +1,10 @@
+bin/
+*.o
+.DS_Store
+__pycache__/
+.vscode/
+
+# Rohdaten je Spielerhand: gross (ueber 100 MB) und aus Code + Startwert exakt reproduzierbar
+# (sh build.sh nacht). Versioniert werden nur Zusammenfassung und Protokoll.
+results/collusion_n*.csv
+results/phase4_n*.csv
