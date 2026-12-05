@@ -8,7 +8,8 @@ Exakte Analyse des Casinospiels Ultimate Texas Hold'em (UTH). Forschungsfrage: A
 
 - Phase 1 (Evaluator) und Phase 2 (exakte Lösung ohne Zusatzinformation) sind fertig und validiert: Hausvorteil 2,1850 %, identisch mit dem Literaturwert.
 - Phase 3 (offene Mitspielerkarten) ist fertig, der lange Lauf ist ausgewertet (800 bis 29.100 Verteilungen je n, 95-%-Intervall etwa ±0,05 %, bei n = 3 ±0,07 %). Reale Tische (n ≤ 6) bleiben negativ, EV(6) = −0,88 %. Bei n = 8 bleibt ein Hausvorteil von 0,10 %, positiv wird das Spiel ab n = 9 (+0,37 %). Ergebnisse stehen in `PROJEKTPLAN.md`, Abschnitt 3.
-- Nächste Aufgabe: Phase 4, Abweichungen als spielbare Regeln, zuerst die Preflop-Entscheidung.
+- Phase 4 (spielbare Regeln) ist begonnen: Preflop-Regeln für n = 6. Die Outs-Schwelle je Startklasse („4x nur bei höchstens k toten Karten der eigenen Ränge") bringt +0,86 % der Ante und fängt 66 % des Informationsgewinns ein. Details in `PROJEKTPLAN.md`, Abschnitt 4, Phase 4.
+- Nächste Aufgaben: Phase-4-Daten für n = 2 bis 5 (`sh build.sh phase4`), Preflop-Regeln verdichten, danach Flop- und River-Regeln.
 
 ## Aufbau
 
@@ -19,6 +20,7 @@ Exakte Analyse des Casinospiels Ultimate Texas Hold'em (UTH). Forschungsfrage: A
 - `tests/test_eval.c`: Tests des Evaluators.
 - `results/`: Ergebnisdateien (CSV). `collusion_nNN.csv` hat eine Zeile je Spielerhand, `collusion_summary.csv` die Zusammenfassung je n.
 - `analysis/auswertung.py`: Auswertung und Grafiken (SVG), nur Standardbibliothek, weil numpy und matplotlib hier nicht installiert sind.
+- `analysis/phase4_preflop.py`: Preflop-Regeln aus `results/phase4_nNN.csv` (Regelsuche, Startwert 1) ableiten und auf `results/phase4_test_nNN.csv` (Kontrolle, Startwert 2) bewerten.
 
 ## Befehle
 
@@ -27,6 +29,7 @@ Exakte Analyse des Casinospiels Ultimate Texas Hold'em (UTH). Forschungsfrage: A
 - `sh build.sh test3`: Phase-3-Tests, etwa 1 Minute (n = 1 für 13 Startklassen exakt gegen Phase 2, dazu n = 6 und n = 10 gegen naive Enumeration). `sh build.sh test3full`: alle 169 Klassen, einige Minuten.
 - `sh build.sh collusion N ANZAHL`: ANZAHL weitere Verteilungen mit N Spielern rechnen. `sh build.sh collusion N =ZIEL`: auffüllen, bis ZIEL Verteilungen vorhanden sind. Bereits gerechnete Verteilungen werden übersprungen, Läufe lassen sich also abbrechen und fortsetzen.
 - `sh build.sh auswertung`: Tabelle, `results/collusion_summary.csv` und Grafiken neu erzeugen.
+- `sh build.sh phase4`: Phase-4-Daten für n = 2 bis 6 rechnen (fortsetzbar, etwa 2,5 Stunden), danach Regelauswertung. `sh build.sh regeln`: nur die Regelauswertung.
 
 ## Regeln für die Arbeit
 
@@ -36,5 +39,7 @@ Exakte Analyse des Casinospiels Ultimate Texas Hold'em (UTH). Forschungsfrage: A
 - Keine Farbsymmetrie in Phase 3 annehmen: tote Karten brechen sie.
 - Portabel bleiben (macOS clang und Linux gcc): pthreads statt OpenMP, kein `-march=native` in `build.sh`.
 - Ergebnisse immer mit Stichprobengröße und Standardfehler ausgeben.
+- Regeln in Phase 4 nur auf den Suchdaten (Startwert 1) anpassen und nur auf der Kontrollstichprobe (Startwert 2) bewerten.
+- Die Rohdaten je Hand (`results/collusion_n*.csv`, `results/phase4*_n*.csv`) sind nicht versioniert (über 100 MB, exakt reproduzierbar).
 - Stichprobeneinheit in Phase 3 ist die Verteilung, nicht die einzelne Hand: Die n Hände einer Verteilung teilen sich die toten Karten und sind korreliert.
 - Nach Änderungen am Kern: `sh build.sh run` muss `results/baseline_preflop.csv` byte-identisch reproduzieren, danach `sh build.sh test3`.

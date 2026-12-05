@@ -1,0 +1,6 @@
+n,deals_train,deals_test,rule,gain_train,gain_test,gain_test_se,share_of_preflop_max,share_of_full_information
+6,7600,2500,Outs-Schwelle je Klasse,0.008941,0.008614,0.000429,0.8067,0.6627
+6,7600,2500,Outs-Tabelle je Klasse,0.008947,0.008639,0.000430,0.8091,0.6646
+6,7600,2500,Zaehlregel je Klasse,0.009566,0.009164,0.000432,0.8583,0.7050
+6,7600,2500,Perfekte Preflop-Entscheidung,0.010727,0.010677,0.000432,1.0000,0.8214
+6,7600,2500,"Volle Information, alle Strassen",0.013021,0.012999,0.000444,nan,1.0000

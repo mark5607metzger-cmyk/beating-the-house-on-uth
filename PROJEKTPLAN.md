@@ -39,7 +39,7 @@ Teilfragen:
 | 1 | Hand-Evaluator in C, getestet gegen alle 5- und 7-Karten-Hände | fertig |
 | 2 | Exakte Lösung ohne Zusatzinformation | fertig |
 | 3 | Lösung mit offenen Mitspielerkarten, EV(n) | fertig |
-| 4 | Abweichungen als spielbare Regeln | offen |
+| 4 | Abweichungen als spielbare Regeln | begonnen: Preflop-Regeln für n = 6 |
 | 5 | Praxisbewertung: Euro pro Stunde, Varianz, Ruinrisiko | offen |
 
 ### Ergebnis Phase 2 (exakt, kein Monte Carlo)
@@ -152,6 +152,35 @@ Jeder Entscheidungspunkt, in dem die informierte Entscheidung von der Basisstrat
 - Einfache Regeln, etwa "K5o nur 4x, wenn kein König tot ist" oder "am River callen, wenn mindestens k Dealer-Outs tot sind".
 - Für jede Regelmenge: Anteil des theoretischen Gewinns, den sie einfängt.
 
+**Teil 1, Preflop (begonnen, Stand 5. Dezember 2026).** Preflop entstehen rund 82 % des Gewinns, deshalb zuerst.
+
+- *Daten:* Der Solver schreibt je Hand zusätzlich die exakten Werte für 4x und für Check (`ev_4x`, `ev_check_base`, `ev_check_river`, `ev_check_inf`). Damit ist jede Preflop-Regel exakt bewertbar, auch dort, wo sie falsch abweicht. Dateien: `results/phase4_nNN.csv` (Regelsuche, Startwert 1, dieselben Verteilungen wie Phase 3) und `results/phase4_test_nNN.csv` (Kontrollstichprobe, Startwert 2). Die Schwellen werden nur auf der ersten angepasst und nur auf der zweiten bewertet.
+- *Bewertung:* Eine Preflop-Regel entscheidet 4x oder Check, danach wird nach Basisstrategie gespielt. Maßstäbe sind die perfekte Preflop-Entscheidung (danach Basis) und die volle Information auf allen Straßen.
+- *Auswertung:* `analysis/phase4_preflop.py` (`sh build.sh regeln`), Ergebnis in `results/phase4_preflop_summary.csv`, Regelliste je Startklasse in `results/phase4_regeln_nNN.csv`.
+
+Ergebnis für den vollen Tisch (n = 6, 7.600 Verteilungen zur Regelsuche, 2.500 zur Kontrolle), Gewinn gegenüber der Basisstrategie in Prozent der Ante auf der Kontrollstichprobe:
+
+| Regel | Gewinn (SE) | Anteil am Preflop-Maximum | Anteil an voller Information | EV damit |
+|---|---|---|---|---|
+| Basisstrategie | 0 | 0 % | 0 % | −2,19 % |
+| Outs-Schwelle je Startklasse | +0,86 % (0,04) | 81 % | 66 % | −1,32 % |
+| Zählregel je Startklasse | +0,92 % (0,04) | 86 % | 71 % | −1,27 % |
+| Perfekte Preflop-Entscheidung, danach Basis | +1,07 % (0,04) | 100 % | 82 % | −1,12 % |
+| Volle Information auf allen Straßen | +1,30 % (0,04) | | 100 % | −0,88 % |
+
+- **Was zählt:** Eine tote Karte der eigenen Ränge senkt den Wert von 4x gegenüber Check um etwa 0,18 Antes. Eine tote höhere Karte hebt ihn um etwa 0,05. Tote niedrigere Karten sind praktisch egal (−0,003).
+- **Outs-Schwelle:** „4x genau dann, wenn höchstens k Karten der eigenen Ränge tot sind", mit einem k je Startklasse. Beispiele: K5o, K6o, Q8o, Q9o, JTo (Basis 4x) nur bei höchstens einer toten eigenen Karte; K4o und J9o (Basis Check) werden bei höchstens einer toten eigenen Karte zu 4x; Q7o, J8o, K3o und 22 nur, wenn keine tot ist; 33 nur, wenn keine Drei tot ist.
+- **Zählregel:** Punkte = −4 je toter Karte der eigenen Ränge, +1 je toter höherer Karte; 4x ab einer Schwelle je Startklasse. Sie bringt gegenüber der Outs-Schwelle nur wenig (+0,06 Prozentpunkte).
+- **Umfang:** 81 der 169 Startklassen bekommen eine Regel. Die 10 wichtigsten liefern 52 % des Ertrags, die 20 wichtigsten 73 %, die 30 wichtigsten 87 %.
+- **Überanpassung:** gering. Der Gewinn der Outs-Schwelle fällt von 0,89 % auf den Suchdaten auf 0,86 % auf der Kontrollstichprobe.
+- **Vergleich mit Stephen How** (Wert von 4x gegenüber Check ohne tote eigene Karte, sechs Spieler): Q8o +23,0 % (er: +26 %), K4o +16,4 % (er: +18 %), 22 +3,8 % (er: +4,7 %). Die Größenordnung stimmt; unsere Werte liegen 1 bis 3 Prozentpunkte darunter. Die Ursache ist offen, weil sein Artikel die Methode nicht beschreibt.
+
+**Noch offen in Phase 4:**
+
+- Preflop-Regeln für n = 2 bis 5 (`sh build.sh phase4`, etwa 2 Stunden Rechenzeit).
+- Verdichtung auf eine merkbare Form: wenige Regeln statt 81 Schwellen, mit dem Preis in Prozentpunkten.
+- Flop- und River-Regeln (zusammen rund 18 % des Gewinns). Dafür muss der Solver Abweichungen je Board protokollieren; das ist noch nicht gebaut.
+
 ### Phase 5: Praxis
 
 - Erwartungswert in Euro pro Stunde bei realistischer Handzahl und Einsatzhöhe.
@@ -169,7 +198,6 @@ Jeder Entscheidungspunkt, in dem die informierte Entscheidung von der Basisstrat
 ## 6. Nächste Schritte (in VS Code)
 
 1. Optional: n = 3 auf das Genauigkeitsziel bringen (`THREADS=12 sh build.sh collusion 3 =3400`, danach `sh build.sh auswertung`).
-2. Git-Repository anlegen (noch nicht geschehen).
-3. Phase 4: Abweichungen als spielbare Regeln. Ansatzpunkt ist die Preflop-Entscheidung, dort entstehen rund 82 % des Gewinns. Die Rohdaten je Hand (`results/collusion_nNN.csv`) enthalten schon Basis- und informierte Preflop-Entscheidung sowie den Gewinn je Stufe; die toten Karten einer Hand sind die übrigen Hände derselben Verteilung.
-4. Einzelwerte mit Stephen How vergleichen (K4o, Q8o, 22 bei 2 bis 6 Spielern).
-5. Phase 5: Praxisbewertung für n ≤ 6.
+2. Phase 4 fortsetzen: Daten für n = 2 bis 5 rechnen (`THREADS=12 sh build.sh phase4`), dann die Preflop-Regeln auf eine merkbare Form verdichten, danach Flop und River.
+3. Einzelwerte mit Stephen How auch für 2 bis 5 Spieler vergleichen (für 6 Spieler erledigt, siehe Phase 4).
+4. Phase 5: Praxisbewertung für n ≤ 6.

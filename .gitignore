@@ -8,3 +8,4 @@ __pycache__/
 # (sh build.sh nacht). Versioniert werden nur Zusammenfassung und Protokoll.
 results/collusion_n*.csv
 results/phase4_n*.csv
+results/phase4_test_n*.csv

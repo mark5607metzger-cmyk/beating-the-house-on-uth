@@ -658,14 +658,23 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
 
 /* ===================== Modus run: Monte Carlo ueber Verteilungen ===================== */
 
+/* Ausgabe je Spielerhand. Erweitertes Format (Phase 4): zusaetzlich die vier Preflop-Werte
+   ev_4x, ev_check_base (Check, danach Basisstrategie), ev_check_river (Check, Flop nach Basis,
+   River informiert), ev_check_inf (Check, danach informiert optimal). Dateien im alten
+   Phase-3-Format werden im alten Format fortgeschrieben. */
+#define CSV_HEAD "n,seed,deal,seat,hand,pre_base,pre_inf,ev_base,ev_inf,gain,gain_river,gain_flop,gain_preflop,flop_dev,river_dev"
+#define CSV_EXT  ",ev_4x,ev_check_base,ev_check_river,ev_check_inf"
+typedef struct { FILE *out; int extended; } CsvOut;
+
 static void report_csv(const Deal *d, void *ctx)
 {
-    FILE *out = (FILE *)ctx;
+    CsvOut *co = (CsvOut *)ctx;
+    FILE *out = co->out;
     if (!out) return;
     double den = (double)d->denom;
     for (int pl = 0; pl < d->n; pl++) {
         int a = d->cards[2 * pl], b = d->cards[2 * pl + 1];
-        fprintf(out, "%d,%llu,%llu,%d,%c%c%c%c,%s,%s,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.6f,%.6f\n",
+        fprintf(out, "%d,%llu,%llu,%d,%c%c%c%c,%s,%s,%.9f,%.9f,%.9f,%.9f,%.9f,%.9f,%.6f,%.6f",
                 d->n, (unsigned long long)d->seed, (unsigned long long)d->id, pl + 1,
                 RANKS[CARD_RANK(a)], SUITS[CARD_SUIT(a)], RANKS[CARD_RANK(b)], SUITS[CARD_SUIT(b)],
                 d->pre_bas[pl] ? "4x" : "check", d->pre_inf[pl] ? "4x" : "check",
@@ -675,6 +684,10 @@ static void report_csv(const Deal *d, void *ctx)
                 (double)(d->ev_flop[pl] - d->ev_riv[pl]) / den,
                 (double)(d->ev_inf[pl] - d->ev_flop[pl]) / den,
                 (double)d->flop_dev[pl] / (double)d->nflops, (double)d->river_dev[pl] / (double)d->nboards);
+        if (co->extended)
+            fprintf(out, ",%.9f,%.9f,%.9f,%.9f", (double)d->t4[pl] / den, (double)d->chk_bas[pl] / den,
+                    (double)d->chk_riv[pl] / den, (double)d->chk_inf[pl] / den);
+        fputc('\n', out);
     }
     fflush(out);
 }
@@ -736,14 +749,20 @@ static int cmd_run(int n, int ndeals, int target, int nthreads, uint64_t seed, c
         i++;
     }
     free(done);
-    FILE *out = fopen(csv, "a");
+    /* Format der vorhandenen Datei beibehalten; neue Dateien bekommen das erweiterte Format */
+    CsvOut co = {NULL, 1};
+    {
+        char head[512] = "";
+        FILE *in = fopen(csv, "r");
+        if (in) { if (fgets(head, sizeof head, in) && !strstr(head, "ev_4x")) co.extended = 0; fclose(in); }
+    }
+    FILE *out = co.out = fopen(csv, "a");
     if (!out) { fprintf(stderr, "Kann %s nicht oeffnen\n", csv); return 1; }
     fseek(out, 0, SEEK_END);
-    if (ftell(out) == 0)
-        fprintf(out, "n,seed,deal,seat,hand,pre_base,pre_inf,ev_base,ev_inf,gain,gain_river,gain_flop,gain_preflop,flop_dev,river_dev\n");
+    if (ftell(out) == 0) { co.extended = 1; fprintf(out, CSV_HEAD CSV_EXT "\n"); }
 
     double t0 = now_sec();
-    run_pool(deals, ndeals, nthreads, report_csv, out);
+    run_pool(deals, ndeals, nthreads, report_csv, &co);
     fclose(out);
     double wall = now_sec() - t0;
 

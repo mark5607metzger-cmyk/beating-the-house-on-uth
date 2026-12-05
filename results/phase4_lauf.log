@@ -1,0 +1,22 @@
+n = 6 Spieler, 10 tote Karten je Spieler, Dealer zieht aus 40 Karten
+  Dieser Lauf: 7600 Verteilungen (seed 1, Nummern 0 bis 7599), 45600 Spielerhaende; vorher vorhanden 0
+  Gewinn durch Information:  +0.013021  Standardfehler 0.000251  (Streuung je Verteilung 0.021870)
+    davon River   +0.001670  (SE 0.000016)
+    davon Flop    +0.000578  (SE 0.000006)
+    davon Preflop +0.010773  (SE 0.000248)
+  EV(n) = -0.021850 +0.013021 = -0.008829 Antes, 95 %-Intervall [-0.009320, -0.008337]
+  Kontrolle Basisstrategie auf der Stichprobe: -0.017869  (SE 0.004118, Soll -0.021850)
+  Direkter Mittelwert informiert:              -0.004848  (SE 0.004106)
+  Preflop-Abweichungen: 4128 von 45600 Haenden (9.05 %)
+  Laufzeit 1702.0 s, 2.69 s je Verteilung und Kern, Zeilen angehaengt an results/phase4_n06.csv
+n = 6 Spieler, 10 tote Karten je Spieler, Dealer zieht aus 40 Karten
+  Dieser Lauf: 2500 Verteilungen (seed 2, Nummern 0 bis 2499), 15000 Spielerhaende; vorher vorhanden 0
+  Gewinn durch Information:  +0.012999  Standardfehler 0.000444  (Streuung je Verteilung 0.022176)
+    davon River   +0.001670  (SE 0.000027)
+    davon Flop    +0.000588  (SE 0.000011)
+    davon Preflop +0.010741  (SE 0.000440)
+  EV(n) = -0.021850 +0.012999 = -0.008851 Antes, 95 %-Intervall [-0.009720, -0.007982]
+  Kontrolle Basisstrategie auf der Stichprobe: -0.027164  (SE 0.007182, Soll -0.021850)
+  Direkter Mittelwert informiert:              -0.014165  (SE 0.007158)
+  Preflop-Abweichungen: 1350 von 15000 Haenden (9.00 %)
+  Laufzeit 734.7 s, 3.51 s je Verteilung und Kern, Zeilen angehaengt an results/phase4_test_n06.csv
