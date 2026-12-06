@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      THREADS: 4
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Evaluator tests
+        run: sh build.sh test
+
+      - name: Exact solver reproduces the committed baseline byte for byte
+        run: |
+          sh build.sh run
+          git diff --exit-code -- results/baseline_preflop.csv
+
+      - name: Solver with visible cards against the exact baseline and naive enumeration
+        run: sh build.sh test3
+
+      - name: Simulator (5 million rounds, one player) against the exact values
+        run: |
+          ./bin/uth_collusion sim 1 5000000 "$THREADS" 1 results/phase5 results/regeln_spiel_n06.txt
+          SITZUNGEN=2000 python3 analysis/phase5_praxis.py
