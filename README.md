@@ -130,6 +130,6 @@ Code comments, program output and the lab notebook are in German.
 
 ## About
 
-Developed with Claude Code as a programming assistant; the working rules for that collaboration are in [CLAUDE.md](CLAUDE.md).
+Claude (Claude Code in VS Code) was used in parts of this project as support for writing code and running the simulations. The working rules for that collaboration are in [CLAUDE.md](CLAUDE.md).
 
 Released under the [MIT License](LICENSE).

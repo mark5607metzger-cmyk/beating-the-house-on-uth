@@ -210,7 +210,9 @@ def grafik_ev(rows):
     for r in rows:
         s.append('<text class="ink2 tick" x="{:.1f}" y="{}" text-anchor="middle">{}</text>'.format(X(r["n"]), T + ph + 20, r["n"]))
     s.append('<text class="ink2 st" x="{:.1f}" y="{}" text-anchor="middle">Spieler am Tisch (n), alle Karten offen</text>'.format(L + pw / 2, H - 12))
-    # Konfidenzintervalle, Linie, Punkte// verteilung n=7 und n=8 hypothetisch zu realfall auf CIL ersetzten
+    # Konfidenzintervalle, Linie, Punkte
+    # Notiz (offen, bewusst nicht umgesetzt): n = 7 und n = 8 sollen in dieser Grafik als reale Tische
+    # gelten statt als hypothetisch, die Grenze der Flaeche also zwischen n = 8 und n = 9 liegen.
     for r in rows:
         if r["hi"] > r["lo"]:
             s.append('<line class="l1" stroke-width="2" stroke-linecap="round" x1="{0:.1f}" x2="{0:.1f}" y1="{1:.1f}" y2="{2:.1f}"/>'.format(
