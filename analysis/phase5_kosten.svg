@@ -56,20 +56,20 @@
 <text class="ink2 tick" x="443.5" y="404" text-anchor="middle">5</text>
 <text class="ink2 tick" x="527.8" y="404" text-anchor="middle">6</text>
 <text class="ink2 st" x="317.0" y="428" text-anchor="middle">Spieler am Tisch (n), alle Karten offen</text>
-<polyline class="ln" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="106.2,364.7 190.5,340.2 274.8,315.8 359.2,291.3 443.5,267.0 527.8,242.6"/>
-<circle class="sn ring" cx="106.2" cy="364.7" r="5"><title>Von Hand ohne offene Karten, n = 1: −6,53 € je Stunde (55 Runden, EV −2,37 % der Ante je Runde), Streuung je Stunde 183 €</title></circle>
-<circle class="sn ring" cx="190.5" cy="340.2" r="5"><title>Von Hand ohne offene Karten, n = 2: −5,94 € je Stunde (50 Runden, EV −2,37 % der Ante je Runde), Streuung je Stunde 174 €</title></circle>
-<circle class="sn ring" cx="274.8" cy="315.8" r="5"><title>Von Hand ohne offene Karten, n = 3: −5,34 € je Stunde (45 Runden, EV −2,37 % der Ante je Runde), Streuung je Stunde 166 €</title></circle>
-<circle class="sn ring" cx="359.2" cy="291.3" r="5"><title>Von Hand ohne offene Karten, n = 4: −4,75 € je Stunde (40 Runden, EV −2,37 % der Ante je Runde), Streuung je Stunde 156 €</title></circle>
-<circle class="sn ring" cx="443.5" cy="267.0" r="5"><title>Von Hand ohne offene Karten, n = 5: −4,16 € je Stunde (35 Runden, EV −2,38 % der Ante je Runde), Streuung je Stunde 146 €</title></circle>
-<circle class="sn ring" cx="527.8" cy="242.6" r="5"><title>Von Hand ohne offene Karten, n = 6: −3,56 € je Stunde (30 Runden, EV −2,38 % der Ante je Runde), Streuung je Stunde 135 €</title></circle>
-<polyline class="l1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="106.2,364.7 190.5,326.9 274.8,290.0 359.2,253.5 443.5,217.2 527.8,184.7"/>
-<circle class="s1 ring" cx="106.2" cy="364.7" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 1: −6,53 € je Stunde (55 Runden, EV −2,37 % der Ante je Runde), Streuung je Stunde 183 €</title></circle>
-<circle class="s1 ring" cx="190.5" cy="326.9" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 2: −5,61 € je Stunde (50 Runden, EV −2,24 % der Ante je Runde), Streuung je Stunde 174 €</title></circle>
-<circle class="s1 ring" cx="274.8" cy="290.0" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 3: −4,71 € je Stunde (45 Runden, EV −2,10 % der Ante je Runde), Streuung je Stunde 166 €</title></circle>
-<circle class="s1 ring" cx="359.2" cy="253.5" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 4: −3,83 € je Stunde (40 Runden, EV −1,91 % der Ante je Runde), Streuung je Stunde 156 €</title></circle>
-<circle class="s1 ring" cx="443.5" cy="217.2" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 5: −2,95 € je Stunde (35 Runden, EV −1,68 % der Ante je Runde), Streuung je Stunde 146 €</title></circle>
-<circle class="s1 ring" cx="527.8" cy="184.7" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 6: −2,16 € je Stunde (30 Runden, EV −1,44 % der Ante je Runde), Streuung je Stunde 136 €</title></circle>
+<polyline class="ln" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="106.2,360.5 190.5,336.4 274.8,312.5 359.2,288.3 443.5,264.4 527.8,240.3"/>
+<circle class="sn ring" cx="106.2" cy="360.5" r="5"><title>Von Hand ohne offene Karten, n = 1: −6,43 € je Stunde (55 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 183 €</title></circle>
+<circle class="sn ring" cx="190.5" cy="336.4" r="5"><title>Von Hand ohne offene Karten, n = 2: −5,84 € je Stunde (50 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 174 €</title></circle>
+<circle class="sn ring" cx="274.8" cy="312.5" r="5"><title>Von Hand ohne offene Karten, n = 3: −5,26 € je Stunde (45 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 166 €</title></circle>
+<circle class="sn ring" cx="359.2" cy="288.3" r="5"><title>Von Hand ohne offene Karten, n = 4: −4,67 € je Stunde (40 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 156 €</title></circle>
+<circle class="sn ring" cx="443.5" cy="264.4" r="5"><title>Von Hand ohne offene Karten, n = 5: −4,09 € je Stunde (35 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 146 €</title></circle>
+<circle class="sn ring" cx="527.8" cy="240.3" r="5"><title>Von Hand ohne offene Karten, n = 6: −3,51 € je Stunde (30 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 135 €</title></circle>
+<polyline class="l1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="106.2,360.5 190.5,322.1 274.8,286.2 359.2,249.4 443.5,214.4 527.8,182.4"/>
+<circle class="s1 ring" cx="106.2" cy="360.5" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 1: −6,43 € je Stunde (55 Runden, EV −2,34 % der Ante je Runde), Streuung je Stunde 183 €</title></circle>
+<circle class="s1 ring" cx="190.5" cy="322.1" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 2: −5,49 € je Stunde (50 Runden, EV −2,20 % der Ante je Runde), Streuung je Stunde 174 €</title></circle>
+<circle class="s1 ring" cx="274.8" cy="286.2" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 3: −4,62 € je Stunde (45 Runden, EV −2,05 % der Ante je Runde), Streuung je Stunde 166 €</title></circle>
+<circle class="s1 ring" cx="359.2" cy="249.4" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 4: −3,73 € je Stunde (40 Runden, EV −1,86 % der Ante je Runde), Streuung je Stunde 156 €</title></circle>
+<circle class="s1 ring" cx="443.5" cy="214.4" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 5: −2,88 € je Stunde (35 Runden, EV −1,64 % der Ante je Runde), Streuung je Stunde 146 €</title></circle>
+<circle class="s1 ring" cx="527.8" cy="182.4" r="5"><title>Von Hand mit offenen Karten (Karte + Regeln), n = 6: −2,10 € je Stunde (30 Runden, EV −1,40 % der Ante je Runde), Streuung je Stunde 136 €</title></circle>
 <polyline class="l2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="190.5,299.8 274.8,258.7 359.2,223.0 443.5,183.5 527.8,150.5"/>
 <circle class="s2 ring" cx="190.5" cy="299.8" r="5"><title>Rechner: volle Information, n = 2: −4,95 € je Stunde (50 Runden, EV −1,98 % der Ante je Runde), Streuung je Stunde 174 €</title></circle>
 <circle class="s2 ring" cx="274.8" cy="258.7" r="5"><title>Rechner: volle Information, n = 3: −3,96 € je Stunde (45 Runden, EV −1,76 % der Ante je Runde), Streuung je Stunde 166 €</title></circle>
@@ -77,6 +77,6 @@
 <circle class="s2 ring" cx="443.5" cy="183.5" r="5"><title>Rechner: volle Information, n = 5: −2,13 € je Stunde (35 Runden, EV −1,22 % der Ante je Runde), Streuung je Stunde 146 €</title></circle>
 <circle class="s2 ring" cx="527.8" cy="150.5" r="5"><title>Rechner: volle Information, n = 6: −1,33 € je Stunde (30 Runden, EV −0,88 % der Ante je Runde), Streuung je Stunde 136 €</title></circle>
 <text class="ink lab" x="582" y="154.5">Volle Information −1,33 €</text>
-<text class="ink lab" x="582" y="188.7">Mit offenen Karten −2,16 €</text>
-<text class="ink lab" x="582" y="246.6">Ohne offene Karten −3,56 €</text>
+<text class="ink lab" x="582" y="186.4">Mit offenen Karten −2,10 €</text>
+<text class="ink lab" x="582" y="244.3">Ohne offene Karten −3,51 €</text>
 </svg>

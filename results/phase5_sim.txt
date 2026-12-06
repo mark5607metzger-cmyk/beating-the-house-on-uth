@@ -1,4 +1,4 @@
-Simulation n = 1: 1000000000 Runden (1000000000 Haende), seed 1, 86.6 s. Werte in Antes je Hand.
+Simulation n = 1: 1000000000 Runden (1000000000 Haende), seed 1, 96.3 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021780  0.000156   4.9430    4.9430 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   hand_ohne     -0.023680  0.000156   4.9455    4.9455 -0.001899  0.000007  37.71% 21.27% 22.93% 18.10%
@@ -6,8 +6,14 @@ Simulation n = 1: 1000000000 Runden (1000000000 Haende), seed 1, 86.6 s. Werte i
   hand_merk     -0.032477  0.000156   4.9280    4.9280 -0.010696  0.000014  37.71% 21.27% 17.20% 23.83%
   karte_exakt   -0.021780  0.000156   4.9430    4.9430 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   wizard        -0.024470  0.000156   4.9469    4.9469 -0.002690  0.000007  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
+  fein_merk     -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.45 SE
-Simulation n = 2: 200000000 Runden (400000000 Haende), seed 1, 25.1 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.009165 Antes je Hand (SE 0.000015)
+  fein_merk    minus hand_merk    +0.009165 Antes je Hand (SE 0.000015)
+Simulation n = 2: 200000000 Runden (400000000 Haende), seed 1, 28.8 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.022193  0.000268   4.9276    7.5671 +0.000000  0.000000  37.70% 21.28% 21.82% 19.19%
   hand_ohne     -0.024084  0.000268   4.9301    7.5768 -0.001890  0.000011  37.70% 21.26% 22.93% 18.10%
@@ -15,8 +21,14 @@ Simulation n = 2: 200000000 Runden (400000000 Haende), seed 1, 25.1 s. Werte in 
   hand_merk     -0.022888  0.000268   4.9379    7.5890 -0.000695  0.000027  38.10% 21.14% 22.66% 18.11%
   karte_exakt   -0.020857  0.000268   4.9328    7.5680 +0.001336  0.000026  37.96% 21.13% 21.79% 19.11%
   wizard        -0.024877  0.000268   4.9315    7.5795 -0.002684  0.000012  37.70% 21.40% 22.91% 17.98%
+  fein_ohne     -0.023716  0.000268   4.9280    7.5725 -0.001522  0.000010  37.70% 20.89% 23.29% 18.12%
+  fein_karte    -0.022323  0.000268   4.9335    7.5730 -0.000130  0.000028  37.99% 20.73% 23.19% 18.09%
+  fein_merk     -0.022429  0.000268   4.9401    7.5923 -0.000236  0.000027  38.30% 20.65% 22.95% 18.10%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -1.28 SE
-Simulation n = 3: 200000000 Runden (600000000 Haende), seed 1, 30.7 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000464 Antes je Hand (SE 0.000008)
+  fein_merk    minus hand_merk    +0.000459 Antes je Hand (SE 0.000008)
+Simulation n = 3: 200000000 Runden (600000000 Haende), seed 1, 35.9 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.022008  0.000235   4.9412    9.9660 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   hand_ohne     -0.023906  0.000235   4.9437    9.9843 -0.001898  0.000009  37.71% 21.27% 22.93% 18.10%
@@ -24,8 +36,14 @@ Simulation n = 3: 200000000 Runden (600000000 Haende), seed 1, 30.7 s. Werte in 
   hand_merk     -0.021201  0.000235   4.9435    9.9723 +0.000807  0.000031  37.87% 21.10% 22.33% 18.71%
   karte_exakt   -0.019188  0.000235   4.9490    9.9656 +0.002820  0.000027  38.12% 21.06% 21.69% 19.13%
   wizard        -0.024692  0.000235   4.9451    9.9883 -0.002684  0.000010  37.71% 21.41% 22.90% 17.98%
+  fein_ohne     -0.023542  0.000235   4.9416    9.9777 -0.001534  0.000009  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.020702  0.000235   4.9427    9.9571 +0.001306  0.000029  37.92% 20.73% 22.59% 18.76%
+  fein_merk     -0.020746  0.000235   4.9435    9.9765 +0.001262  0.000027  37.94% 20.74% 22.60% 18.72%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.67 SE
-Simulation n = 4: 200000000 Runden (800000000 Haende), seed 1, 25.5 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000407 Antes je Hand (SE 0.000007)
+  fein_merk    minus hand_merk    +0.000455 Antes je Hand (SE 0.000015)
+Simulation n = 4: 200000000 Runden (800000000 Haende), seed 1, 41.9 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021663  0.000217   4.9451   12.2472 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   hand_ohne     -0.023546  0.000217   4.9476   12.2750 -0.001882  0.000008  37.71% 21.27% 22.93% 18.10%
@@ -33,8 +51,14 @@ Simulation n = 4: 200000000 Runden (800000000 Haende), seed 1, 25.5 s. Werte in 
   hand_merk     -0.018902  0.000216   4.9460   12.2444 +0.002761  0.000029  37.91% 21.03% 21.93% 19.13%
   karte_exakt   -0.017163  0.000215   4.9387   12.1884 +0.004500  0.000026  37.47% 21.31% 22.08% 19.14%
   wizard        -0.024337  0.000217   4.9490   12.2804 -0.002674  0.000009  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023181  0.000217   4.9455   12.2660 -0.001518  0.000008  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.018459  0.000216   4.9472   12.2187 +0.003204  0.000029  38.04% 20.58% 22.34% 19.04%
+  fein_merk     -0.018510  0.000216   4.9437   12.2349 +0.003153  0.000029  37.91% 20.67% 22.26% 19.16%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.86 SE
-Simulation n = 5: 200000000 Runden (1000000000 Haende), seed 1, 39.8 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000494 Antes je Hand (SE 0.000010)
+  fein_merk    minus hand_merk    +0.000392 Antes je Hand (SE 0.000004)
+Simulation n = 5: 200000000 Runden (1000000000 Haende), seed 1, 47.1 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021931  0.000204   4.9307   14.4396 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   hand_ohne     -0.023834  0.000205   4.9332   14.4775 -0.001902  0.000008  37.71% 21.27% 22.93% 18.10%
@@ -42,8 +66,14 @@ Simulation n = 5: 200000000 Runden (1000000000 Haende), seed 1, 39.8 s. Werte in
   hand_merk     -0.017167  0.000204   4.9392   14.4555 +0.004764  0.000029  38.33% 20.83% 21.44% 19.40%
   karte_exakt   -0.015406  0.000204   4.9394   14.4197 +0.006525  0.000024  38.17% 21.05% 21.70% 19.07%
   wizard        -0.024623  0.000205   4.9346   14.4844 -0.002691  0.000008  37.71% 21.40% 22.91% 17.98%
+  fein_ohne     -0.023466  0.000205   4.9311   14.4659 -0.001535  0.000007  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.016522  0.000204   4.9452   14.4441 +0.005410  0.000026  38.67% 20.36% 21.62% 19.34%
+  fein_merk     -0.016779  0.000206   4.9739   14.5936 +0.005152  0.000028  40.03% 19.90% 20.82% 19.24%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.40 SE
-Simulation n = 6: 200000000 Runden (1200000000 Haende), seed 1, 43.9 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000389 Antes je Hand (SE 0.000008)
+  fein_merk    minus hand_merk    +0.000388 Antes je Hand (SE 0.000012)
+Simulation n = 6: 200000000 Runden (1200000000 Haende), seed 1, 52.8 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021884  0.000196   4.9420   16.6435 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   hand_ohne     -0.023787  0.000197   4.9445   16.6917 -0.001903  0.000007  37.71% 21.27% 22.93% 18.10%
@@ -51,8 +81,14 @@ Simulation n = 6: 200000000 Runden (1200000000 Haende), seed 1, 43.9 s. Werte in
   hand_merk     -0.014479  0.000197   4.9625   16.7105 +0.007406  0.000027  38.97% 20.52% 20.98% 19.53%
   karte_exakt   -0.013229  0.000196   4.9630   16.6721 +0.008655  0.000024  38.79% 20.72% 21.53% 18.96%
   wizard        -0.024585  0.000197   4.9458   16.7000 -0.002701  0.000008  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023417  0.000197   4.9423   16.6776 -0.001532  0.000007  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.014031  0.000196   4.9601   16.6506 +0.007853  0.000027  38.92% 20.18% 21.43% 19.47%
+  fein_merk     -0.014069  0.000197   4.9626   16.7068 +0.007815  0.000027  39.05% 20.17% 21.25% 19.52%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.17 SE
-Simulation n = 7: 50000000 Runden (350000000 Haende), seed 1, 11.8 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000371 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000379 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000410 Antes je Hand (SE 0.000004)
+Simulation n = 7: 50000000 Runden (350000000 Haende), seed 1, 13.9 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.022195  0.000380   4.9338   18.7876 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   hand_ohne     -0.024087  0.000381   4.9363   18.8464 -0.001892  0.000014  37.71% 21.27% 22.93% 18.10%
@@ -60,8 +96,14 @@ Simulation n = 7: 50000000 Runden (350000000 Haende), seed 1, 11.8 s. Werte in A
   hand_merk     -0.022774  0.000381   4.9367   18.8726 -0.000579  0.000019  37.71% 21.27% 23.22% 17.81%
   karte_exakt   -0.022195  0.000380   4.9338   18.7876 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   wizard        -0.024879  0.000381   4.9377   18.8562 -0.002684  0.000015  37.71% 21.41% 22.90% 17.98%
+  fein_ohne     -0.023721  0.000380   4.9341   18.8298 -0.001527  0.000013  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.022403  0.000381   4.9346   18.8560 -0.000208  0.000019  37.71% 20.89% 23.58% 17.82%
+  fein_merk     -0.022403  0.000381   4.9346   18.8560 -0.000208  0.000019  37.71% 20.89% 23.58% 17.82%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.91 SE
-Simulation n = 8: 50000000 Runden (400000000 Haende), seed 1, 12.5 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000366 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000371 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000371 Antes je Hand (SE 0.000005)
+Simulation n = 8: 50000000 Runden (400000000 Haende), seed 1, 15.5 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021803  0.000370   4.9453   20.9580 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   hand_ohne     -0.023688  0.000372   4.9478   21.0276 -0.001884  0.000013  37.71% 21.27% 22.93% 18.10%
@@ -69,8 +111,14 @@ Simulation n = 8: 50000000 Runden (400000000 Haende), seed 1, 12.5 s. Werte in A
   hand_merk     -0.024048  0.000374   4.9546   21.1834 -0.002245  0.000021  37.71% 21.27% 25.19% 15.84%
   karte_exakt   -0.021803  0.000370   4.9453   20.9580 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   wizard        -0.024485  0.000372   4.9492   21.0389 -0.002682  0.000014  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023323  0.000371   4.9457   21.0084 -0.001520  0.000013  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.023690  0.000374   4.9525   21.1645 -0.001887  0.000020  37.71% 20.89% 25.55% 15.85%
+  fein_merk     -0.023690  0.000374   4.9525   21.1645 -0.001887  0.000020  37.71% 20.89% 25.55% 15.85%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.13 SE
-Simulation n = 9: 50000000 Runden (450000000 Haende), seed 1, 13.6 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000358 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000358 Antes je Hand (SE 0.000005)
+Simulation n = 9: 50000000 Runden (450000000 Haende), seed 1, 16.9 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.020929  0.000363   4.9536   23.1067 +0.000000  0.000000  37.70% 21.29% 21.83% 19.18%
   hand_ohne     -0.022822  0.000364   4.9561   23.1870 -0.001894  0.000013  37.70% 21.27% 22.93% 18.10%
@@ -78,8 +126,14 @@ Simulation n = 9: 50000000 Runden (450000000 Haende), seed 1, 13.6 s. Werte in A
   hand_merk     -0.027495  0.000369   4.9703   23.5130 -0.006567  0.000024  37.70% 21.27% 27.40% 13.63%
   karte_exakt   -0.020929  0.000363   4.9536   23.1067 +0.000000  0.000000  37.70% 21.29% 21.83% 19.18%
   wizard        -0.023614  0.000365   4.9575   23.1999 -0.002686  0.000013  37.70% 21.41% 22.91% 17.98%
+  fein_ohne     -0.022461  0.000364   4.9540   23.1651 -0.001532  0.000012  37.70% 20.89% 23.29% 18.11%
+  fein_karte    -0.027148  0.000369   4.9681   23.4917 -0.006220  0.000023  37.70% 20.89% 27.77% 13.64%
+  fein_merk     -0.027148  0.000369   4.9681   23.4917 -0.006220  0.000023  37.70% 20.89% 27.77% 13.64%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +2.54 SE
-Simulation n = 10: 50000000 Runden (500000000 Haende), seed 1, 14.2 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000362 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000347 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000347 Antes je Hand (SE 0.000004)
+Simulation n = 10: 50000000 Runden (500000000 Haende), seed 1, 18.3 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021419  0.000356   4.9320   25.1911 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   hand_ohne     -0.023289  0.000358   4.9345   25.2829 -0.001870  0.000012  37.71% 21.27% 22.93% 18.10%
@@ -87,8 +141,14 @@ Simulation n = 10: 50000000 Runden (500000000 Haende), seed 1, 14.2 s. Werte in 
   hand_merk     -0.035447  0.000365   4.9570   25.8141 -0.014028  0.000027  37.71% 21.27% 29.81% 11.21%
   karte_exakt   -0.021419  0.000356   4.9320   25.1911 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
   wizard        -0.024084  0.000358   4.9359   25.2972 -0.002665  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.022926  0.000357   4.9323   25.2584 -0.001507  0.000012  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.035110  0.000365   4.9549   25.7903 -0.013691  0.000027  37.71% 20.89% 30.18% 11.22%
+  fein_merk     -0.035110  0.000365   4.9549   25.7903 -0.013691  0.000027  37.71% 20.89% 30.18% 11.22%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +1.21 SE
-Simulation n = 11: 50000000 Runden (550000000 Haende), seed 1, 15.4 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000363 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000337 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000337 Antes je Hand (SE 0.000004)
+Simulation n = 11: 50000000 Runden (550000000 Haende), seed 1, 20.8 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.021522  0.000351   4.9300   27.3091 +0.000000  0.000000  37.71% 21.29% 21.82% 19.18%
   hand_ohne     -0.023392  0.000352   4.9325   27.4120 -0.001871  0.000012  37.71% 21.27% 22.93% 18.10%
@@ -96,8 +156,14 @@ Simulation n = 11: 50000000 Runden (550000000 Haende), seed 1, 15.4 s. Werte in 
   hand_merk     -0.046437  0.000362   4.9642   28.1737 -0.024916  0.000030  37.71% 21.27% 32.39%  8.64%
   karte_exakt   -0.021522  0.000351   4.9300   27.3091 +0.000000  0.000000  37.71% 21.29% 21.82% 19.18%
   wizard        -0.024185  0.000353   4.9339   27.4279 -0.002663  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023028  0.000352   4.9303   27.3849 -0.001507  0.000011  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.046111  0.000362   4.9621   28.1474 -0.024590  0.000030  37.71% 20.89% 32.75%  8.65%
+  fein_merk     -0.046111  0.000362   4.9621   28.1474 -0.024590  0.000030  37.71% 20.89% 32.75%  8.65%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.94 SE
-Simulation n = 12: 50000000 Runden (600000000 Haende), seed 1, 16.5 s. Werte in Antes je Hand.
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000326 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000326 Antes je Hand (SE 0.000004)
+Simulation n = 12: 50000000 Runden (600000000 Haende), seed 1, 22.0 s. Werte in Antes je Hand.
   Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
   basis_exakt   -0.022028  0.000347   4.9393   29.4411 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   hand_ohne     -0.023915  0.000348   4.9418   29.5549 -0.001887  0.000012  37.71% 21.27% 22.93% 18.10%
@@ -105,4 +171,10 @@ Simulation n = 12: 50000000 Runden (600000000 Haende), seed 1, 16.5 s. Werte in 
   hand_merk     -0.061157  0.000360   4.9830   30.5554 -0.039129  0.000033  37.71% 21.27% 35.00%  6.03%
   karte_exakt   -0.022028  0.000347   4.9393   29.4411 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
   wizard        -0.024713  0.000349   4.9432   29.5724 -0.002685  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023555  0.000348   4.9396   29.5253 -0.001527  0.000011  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.060846  0.000360   4.9809   30.5267 -0.038818  0.000033  37.71% 20.89% 35.37%  6.03%
+  fein_merk     -0.060846  0.000360   4.9809   30.5267 -0.038818  0.000033  37.71% 20.89% 35.37%  6.03%
   Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.51 SE
+  fein_ohne    minus hand_ohne    +0.000360 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000311 Antes je Hand (SE 0.000003)
+  fein_merk    minus hand_merk    +0.000311 Antes je Hand (SE 0.000003)

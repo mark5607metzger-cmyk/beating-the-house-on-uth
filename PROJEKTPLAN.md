@@ -1,6 +1,6 @@
 # Beating the House on Ultimate Texas Hold'em – Projektplan
 
-Stand: 6. Dezember 2026
+Stand: 6. Dezember 2026 (Verfeinerung und Abschlussbericht am selben Tag)
 
 ## 1. Forschungsfrage
 
@@ -41,6 +41,7 @@ Teilfragen:
 | 3 | Lösung mit offenen Mitspielerkarten, EV(n) | fertig |
 | 4 | Abweichungen als spielbare Regeln | fertig für n = 2 bis 6: Preflop-Karte, Merkregel, Flop- und River-Regeln |
 | 5 | Praxisbewertung: Euro pro Stunde, Varianz, Ruinrisiko | fertig |
+| – | Verfeinerung: feinere Flop-Regel, Preflop-Grenzen für das Weiterspiel nach Regeln, Abschlussbericht | fertig |
 
 ### Ergebnis Phase 2 (exakt, kein Monte Carlo)
 
@@ -435,6 +436,60 @@ N0 ist die Zahl der Runden, nach der der erwartete Gewinn so groß ist wie eine 
 
 Dateien: `results/phase5_sim_nNN.csv` (ganzzahlige Summen je Strategie), `results/phase5_hist_nNN.csv` (Ergebnisverteilung je Sitz und je Tisch), `results/phase5_summary.csv`, `results/phase5_sitzungen.csv`, `results/phase5_langfristig.csv`, Protokolle `results/phase5_sim.txt` und `results/phase5_praxis.txt`. Grafiken: `analysis/phase5_kosten.svg` (Ergebnis je Stunde nach n) und `analysis/phase5_sitzung.svg` (Verlauf einer Sitzung bei sechs Spielern).
 
+## 4a. Verfeinerung (fertig, Stand 6. Dezember 2026)
+
+Zwei offene Punkte aus Phase 4: Die einfache Flop-Regel verliert rund 0,08 % gegen die exakte Flop-Entscheidung, und Karte und Merkregel waren für das Weiterspiel nach der exakten Basis angepasst, nicht für das Weiterspiel nach den Regeln. `sh build.sh verfeinerung` rechnet beides neu (etwa 30 Minuten auf 12 Kernen), bewertet wird danach mit `sh build.sh phase5`.
+
+**Flop: exakt statt geschätzt.** Der Modus `flopdump` schreibt für einen Spieler ohne offene Karten jede Flop-Situation nach Check preflop mit dem exakten Wert von 2x und von Check mit River nach Regel: 3.312.400 Situationen (`results/fein/n01_flop.csv`, 145 MB, nicht versioniert), 6 Minuten. Das ist die ganze Grundgesamtheit, also gibt es keinen Stichprobenfehler. Gegenproben: Die Summen reproduzieren die exakten Werte aus dem Regeltest (−0,023744 und −0,022893). `analysis/verfeinerung.py flop` zerlegt den Verlust der Phase-4-Regel (0,0852 % der Ante): unteres verdecktes Paar 0,026, Flush-Draw 0,024, offener Straßen-Draw 0,011, zwei Paare oder besser 0,009 (ganz aus 22 auf gepaartem Board), Paar nur auf dem Board 0,007. Obergrenzen je Merkmalssatz: Ränge allein 0,020, mit Farbmerkmalen 0,050, alle Flopränge 0,082.
+
+Drei Änderungen, gefunden auf dieser Grundgesamtheit:
+
+| Änderung | Gewinn, % der Ante (exakt) |
+|---|---|
+| 22 nur mit Drilling oder besser | 0,009 |
+| Unteres Paar auf einfarbigem Flop ohne eigene Karte der Farbe: Check | 0,018 |
+| Flush-Draw: 2x, wenn höchstens 3 höhere Karten der Farbe ungesehen sind (mit Straßen-Draw 4) | 0,009 |
+| Alle drei | 0,037 |
+
+„Höher" heißt höher als die eigene höchste Karte der Farbe, „ungesehen" weder in der eigenen Hand noch auf dem Flop. Ohne offene Karten sinkt der Hausvorteil von Hand damit von 2,374 % auf 2,338 % (exakt, `results/regeltest_fein_n01.txt`). Der Restverlust am Flop ist 0,049 %. Die Preflop-Entscheidung ohne offene Karten ändert sich dadurch nicht (knappste Klassen: K2s +0,012, J8s +0,013, T9s −0,015 Antes).
+
+Verworfen: Offene Karten der Flush-Farbe als gesehen zu zählen und die Regel für das untere Paar auf Taschenpaare unter zwei Flopkarten auszudehnen, war im Simulator gleich gut oder schlechter. Offene Karten der Farbe nehmen auch eigene Outs weg. Die feine Flop-Regel benutzt die offenen Karten deshalb gar nicht und ist für jedes n gleich (`flop_fein` in `src/uth_collusion.c`, Zeile `FLOPFEIN 3 4` in `results/regeln_fein_nNN.txt`). `sh build.sh test3` prüft sie zusätzlich gegen die naive Enumeration.
+
+**Preflop neu angepasst.** Für das Weiterspiel nach den feinen Regeln braucht man je Preflop-Zelle (Startklasse, tote eigene Karten, tote höhere Karten) den Wert von 4x gegen Check mit Regelspiel. Den liefert der Simulator im Modus `sim … fit` (Startwert 11, je n rund 2 Milliarden Sitze, `results/fein/anpassung_fit_nNN.csv`). `analysis/verfeinerung.py preflop` passt darauf Grenztabelle und Merkregel mit denselben Funktionen wie in Phase 4 an. In der Anpassungsstichprobe bringt die neue Karte 0,003 bis 0,010 Prozentpunkte gegenüber der alten. Die besten River-Schwellen auf diesen Daten sind genau die aus Phase 4 (21/20, 19, 18, 17, 16/17), die River-Regel bleibt also.
+
+Merkregel je n nach der Neuanpassung (Gewicht der toten höheren Karten 1, suited +2):
+
+| n | Gewicht w | König | Dame | Bube | Zehn | Neun | Paare bei 0 / 1 / 2 toten eigenen Karten |
+|---|---|---|---|---|---|---|---|
+| 2 | 2 | 4 | 8 | 10 | 12 | – | ab 33 / 44 / 55 |
+| 3 | 2 | 4 | 8 | 10 | 12 | – | ab 33 / 44 / 55 |
+| 4 | 3 | 3 | 7 | 10 | 12 | – | ab 33 / 44 / 55 |
+| 5 | 3 | 2 | 6 | 9 | 12 | – | ab 22 / 44 / 55 |
+| 6 | 3 | 2 | 6 | 9 | 12 | 15 | ab 22 / 44 / 55 |
+
+**Bewertung** im Simulator mit Startwert 1 (200 Millionen Runden je n, dieselben Runden wie für die Phase-4-Regeln, also gepaart). Hausvorteil in Prozent der Ante:
+
+| n | Von Hand ohne offene Karten | Karte + Regeln vorher | Karte + Regeln verfeinert | Merkregel verfeinert | Gewinn gepaart (SE) | Volle Information |
+|---|---|---|---|---|---|---|
+| 1 | 2,374 → 2,338 (exakt) | | | | +0,037 (exakt) | |
+| 2 | 2,338 | 2,244 | 2,198 | 2,209 | +0,046 (0,001) | 1,98 |
+| 3 | 2,338 | 2,095 | 2,054 | 2,059 | +0,041 (0,001) | 1,76 |
+| 4 | 2,338 | 1,914 | 1,865 | 1,870 | +0,049 (0,001) | 1,54 |
+| 5 | 2,338 | 1,683 | 1,644 | 1,670 | +0,039 (0,001) | 1,22 |
+| 6 | 2,338 | 1,438 | 1,400 | 1,403 | +0,038 (0,001) | 0,88 |
+
+Standardfehler der Hausvorteile 0,003 Prozentpunkte. Gegenprobe: Die gepaarte Differenz „ohne offene Karten, verfeinert minus vorher" trifft für alle zwölf n den exakten Wert 0,000366 (höchstens 1,6 Standardfehler daneben), und „verfeinert minus Basis" bei n = 1 liegt 0,5 Standardfehler vom exakten Wert.
+
+- **Fast der ganze Gewinn kommt vom Flop.** Die Flop-Regel allein bringt 0,037. Die Neuanpassung der Karte legt auf den Bewertungsdaten bei n = 2 und n = 4 rund 0,01 drauf, sonst höchstens 0,004. Das bestätigt die Einschätzung aus Phase 4, Teil 3: Viel war preflop nicht zu holen.
+- **Sechs Spieler:** Hausvorteil von Hand 1,40 % (SE 0,003) statt 1,44 %. Die offenen Karten sind von Hand 0,94 % der Ante wert, 72 % dessen, was perfektes Spiel aus ihnen holt (1,30 %).
+- **Praxis:** Bei 5 € Ante und 30 Runden je Stunde verliert ein Sitz von Hand mit offenen Karten 2,10 € je Stunde, ohne 3,51 €. Die offenen Karten sind also 1,41 € je Stunde wert, bei 136 € Streuung. An der Antwort aus Phase 5 ändert die Verfeinerung nichts.
+
+**Strategiekarten:** `analysis/strategiekarte.py` zeichnet die Karten der verfeinerten Strategie für n = 2 bis 6 aus einer Funktion, deutsch (`analysis/strategiekarte_fein_nNN.svg`) und englisch (`docs/img/strategy_card_N_players.svg`). Flop- und River-Regeln stehen in Worten darauf, mit Erklärung der Dealer-Outs und je einem Rechenbeispiel (Q4 auf K-9-6-3-2: 19 Dealer-Outs, mit `src/eval.c` nachgezählt). Die Karten aus Phase 4 (`analysis/strategiekarte_nNN.svg`) bleiben als Stand von Phase 4 erhalten.
+
+**Abschlussbericht:** `docs/report.md` (englisch) fasst Frage, Methode, Ergebnisse, spielbare Strategie und Praxis als zusammenhängenden Text zusammen.
+
+Dateien: `results/verfeinerung_flop.csv`, `results/verfeinerung_preflop.csv`, `results/verfeinerung_grenzen_nNN.csv`, `results/verfeinerung_merkregel.csv`, `results/verfeinerung_bewertung.csv`, Regeldateien `results/regeln_fein_nNN.txt` und `results/regeln_preflop_fein_nNN.txt`, Protokolle `results/verfeinerung_preflop.txt`, `results/fein/anpassung.txt`.
+
 ## 5. Erwartung und offene Punkte
 
 - **Hypothese bestätigt:** Bei n ≤ 6 bleibt das Spiel negativ (siehe Ergebnis Phase 3). Positiv wird es erst ab n = 9, also jenseits realer Tische.
@@ -442,15 +497,13 @@ Dateien: `results/phase5_sim_nNN.csv` (ganzzahlige Summen je Strategie), `result
 - **Vorarbeit:** Stephen How, "Practical Collusion for Ultimate Texas Hold'em" (discountgambling.net, 15. Januar 2010). Der Artikel nennt keinen berechneten Gesamtwert, nur Werte für einzelne Entscheidungen und in einem Kommentar die grobe Schätzung, perfekte Information für zwei bis sechs Spieler halbiere den Hausvorteil. Unser Wert für n = 6 (Reduktion um rund 60 %) passt in der Größenordnung dazu. Der Vergleich der Einzelwerte (Q8o, K4o, 22 preflop) steht im Abschnitt zu Phase 4, Teil 1.
 - **Stichprobengröße:** Für ein 95-%-Intervall von ±0,05 % der Ante sind je nach n zwischen 2.500 (n = 2) und 29.000 (n = 12) Verteilungen nötig, zusammen etwa 4 Stunden Rechenzeit auf 12 Kernen. Die Zielgrößen stehen in `build.sh` (`sh build.sh nacht`); der Lauf ist am 4. und 5. Dezember 2026 gelaufen, n = 2 und n = 3 wurden am 6. Dezember aufgestockt, weil die erste Schätzung (900 und 1.900 Verteilungen) dort zu knapp war.
 - **Offen:** Die Zerlegung des Gewinns nach Preflop, Flop und River läuft über Hybridstrategien und ist deshalb von der Reihenfolge abhängig; sie ist als Größenordnung zu lesen.
-- **Von Hand erreichbar:** Mit Strategiekarte und den Regeln für Flop und River sinkt der Hausvorteil am Tisch mit sechs Spielern auf 1,44 % (SE 0,003), gegenüber 2,37 % für denselben Spieler ohne offene Karten und 0,88 % bei perfektem Spiel mit dem Rechner. Positiv wird das Spiel von Hand an realen Tischen also erst recht nicht.
-- **Praxis:** Bei 5 € Ante sind die offenen Karten am Sechsertisch 1,40 € je Stunde und Sitz wert, bei einer Streuung von 136 € je Stunde. Es lohnt sich nicht (Phase 5).
+- **Von Hand erreichbar:** Mit Strategiekarte und den verfeinerten Regeln für Flop und River sinkt der Hausvorteil am Tisch mit sechs Spielern auf 1,40 % (SE 0,003), gegenüber 2,34 % für denselben Spieler ohne offene Karten und 0,88 % bei perfektem Spiel mit dem Rechner. Positiv wird das Spiel von Hand an realen Tischen also erst recht nicht.
+- **Praxis:** Bei 5 € Ante sind die offenen Karten am Sechsertisch 1,41 € je Stunde und Sitz wert, bei einer Streuung von 136 € je Stunde. Es lohnt sich nicht (Phase 5).
 
 ## 6. Nächste Schritte (in VS Code)
 
-Alle fünf Phasen sind fertig. Was noch offen ist, ist optional:
+Alle fünf Phasen und die Verfeinerung sind fertig. Was noch offen ist, ist optional:
 
-1. Feinere Flop-Merkmale (Kicker, Straight-Draws), um die rund 0,08 % zu holen, die die einfache Flop-Regel gegen die exakte Basisstrategie verliert. Das kostet Spielbarkeit.
-2. Preflop-Grenzen direkt für das Weiterspiel nach Regeln anpassen. Dafür müssten die Suchdaten mit den Regeldateien neu gerechnet werden (etwa 4 Stunden).
-3. n = 4 in Phase 3 vergrößern (`THREADS=12 sh build.sh collusion 4 =5000`, danach `sh build.sh auswertung`), weil dort beide Stichproben am weitesten auseinanderliegen.
-4. Die Streuung bei voller Information exakt rechnen statt sie aus der Basisstrategie zu nähern. Dafür müsste der Solver zweite Momente mitführen.
-5. Ergebnisse als Bericht zusammenfassen.
+1. Der Flop verliert noch 0,049 % gegen die exakte Basis. Kicker und Straßen-Draws könnten davon einen Teil holen, aber nur mit deutlich längeren Regeln.
+2. n = 4 in Phase 3 vergrößern (`THREADS=12 sh build.sh collusion 4 =5000`, danach `sh build.sh auswertung`), weil dort beide Stichproben am weitesten auseinanderliegen.
+3. Die Streuung bei voller Information exakt rechnen statt sie aus der Basisstrategie zu nähern. Dafür müsste der Solver zweite Momente mitführen.

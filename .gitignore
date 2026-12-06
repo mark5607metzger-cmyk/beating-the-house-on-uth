@@ -13,3 +13,6 @@ results/phase4_test_alt_n*.csv
 # Merkmalssummen fuer die Flop- und River-Regeln (sh build.sh phase4spiel), ebenfalls reproduzierbar
 results/hist_flop_n*.csv
 results/hist_river_n*.csv
+# Alle Flop-Situationen eines Spielers aus dem Modus flopdump (145 MB, exakt reproduzierbar mit
+# sh build.sh verfeinerung). Die kleinen Anpassungssummen in results/fein/ bleiben versioniert.
+results/fein/n01_flop.csv

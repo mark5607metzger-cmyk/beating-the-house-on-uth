@@ -36,9 +36,9 @@ RANKS = p4.RANKS
 EV0 = -0.021850
 
 
-def karte_regel(n):
+def karte_regel(n, datei="phase4_grenzen_n{:02d}.csv"):
     """Strategiekarte: 4x genau dann, wenn die Zahl toter eigener Karten die Stufe der Hand nicht uebersteigt."""
-    stufe = gr.stufen_je_hand(n)
+    stufe = gr.stufen_je_hand(n, datei)
     if stufe is None:
         return None
 
@@ -48,9 +48,9 @@ def karte_regel(n):
     return f
 
 
-def merk_regel(n):
+def merk_regel(n, datei="phase4_merkregel.csv"):
     """Merkregel (Zaehlgrenze je hoher Karte, Paare nach toten eigenen Karten, sonst Basis)."""
-    m = gr.merkregel(n)
+    m = gr.merkregel(n, datei)
     if m is None:
         return None
     a, b, c = int(m["count_weight_higher"]), int(m["count_weight_own"]), int(m["count_suited_bonus"])

@@ -15,7 +15,9 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BILDER = [("docs/img/ev_by_players.svg", "ev_by_players.png"),
-          ("docs/img/strategy_card_6_players.svg", "strategy_card_6_players.png")]
+          ("docs/img/cost_per_hour.svg", "cost_per_hour.png"),
+          ("docs/img/session_6_players.svg", "session_6_players.png")] + \
+         [("docs/img/strategy_card_{}_players.svg".format(n), "strategy_card_{}_players.png".format(n)) for n in range(2, 7)]
 KANTE = 2000        # Pixel der laengeren Seite
 
 

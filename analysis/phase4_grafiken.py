@@ -96,9 +96,10 @@ def grenze(name, reihe_hi):
     return RANKS.index(name[1])
 
 
-def stufen_je_hand(n):
-    """Je Startklasse die Stufe 0..4: nie 4x, nur bei 0 toten eigenen Karten, bis 1, bis 2, immer."""
-    rows = {r["row"]: r for r in lies("phase4_grenzen_n{:02d}.csv".format(n))}
+def stufen_je_hand(n, datei="phase4_grenzen_n{:02d}.csv"):
+    """Je Startklasse die Stufe 0..4: nie 4x, nur bei 0 toten eigenen Karten, bis 1, bis 2, immer.
+    datei: Grenztabelle aus Phase 4 oder aus der Verfeinerung (verfeinerung_grenzen_nNN.csv)."""
+    rows = {r["row"]: r for r in lies(datei.format(n))}
     if not rows:
         return None
     stufe = {}
@@ -171,8 +172,8 @@ def flop_river(n):
     return None
 
 
-def merkregel(n):
-    for r in lies("phase4_merkregel.csv"):
+def merkregel(n, datei="phase4_merkregel.csv"):
+    for r in lies(datei):
         if int(r["n"]) == n:
             return r
     return None

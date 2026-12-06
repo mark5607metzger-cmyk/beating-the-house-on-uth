@@ -4,7 +4,9 @@
 
 **Question.** In Ultimate Texas Hold'em every player plays against the dealer, so players lose nothing by showing each other their hole cards. How many players have to do that before perfect play has a positive expected value?
 
-**Answer.** Nine. Real tables seat six, and there the game stays negative: using all ten visible cards perfectly cuts the house edge from 2.19 % to 0.88 % of the ante. A strategy that can be played by hand reaches 1.44 %. At a €5 ante that is worth about €1.40 per hour and seat, against swings of €136 per hour. It is not worth doing.
+**Answer.** Nine. Real tables seat six, and there the game stays negative: using all ten visible cards perfectly cuts the house edge from 2.19 % to 0.88 % of the ante. A strategy that can be played by hand reaches 1.40 %. At a €5 ante that is worth about €1.41 per hour and seat, against swings of €136 per hour. It is not worth doing.
+
+The full write-up is in the [report](docs/report.md).
 
 ![Expected value by number of players whose cards are visible](docs/img/ev_by_players.png)
 
@@ -12,12 +14,12 @@
 
 | Players at the table | Other hole cards visible | Expected value, perfect play | House edge, playable by hand |
 |---:|---:|---:|---:|
-| 1 | 0 | −2.185 % (exact) | 2.37 % (exact) |
-| 2 | 2 | −1.97 % | 2.24 % |
-| 3 | 4 | −1.74 % | 2.10 % |
-| 4 | 6 | −1.58 % | 1.91 % |
-| 5 | 8 | −1.21 % | 1.68 % |
-| 6 | 10 | −0.88 % | 1.44 % |
+| 1 | 0 | −2.185 % (exact) | 2.338 % (exact) |
+| 2 | 2 | −1.97 % | 2.198 % |
+| 3 | 4 | −1.74 % | 2.054 % |
+| 4 | 6 | −1.58 % | 1.865 % |
+| 5 | 8 | −1.21 % | 1.644 % |
+| 6 | 10 | −0.88 % | 1.400 % |
 | 7 | 12 | −0.52 % | |
 | 8 | 14 | −0.10 % | |
 | 9 | 16 | **+0.37 %** | |
@@ -31,7 +33,7 @@ Other findings:
 
 - **Where the information pays.** At six players, 83 % of the gain comes from the preflop decision, 4 % from the flop and 13 % from the river.
 - **What a visible card is worth.** A visible card that matches one of your own ranks lowers the value of the 4x raise by 0.16 to 0.18 antes. A visible card higher than your high card raises it by 0.04 to 0.05. Lower cards hardly matter.
-- **A better simple strategy without any extra information.** The hand-playable rules found here have a house edge of 2.374 %, computed exactly. The widely used simple rules from the Wizard of Odds come to 2.454 % under the same exact calculation.
+- **A better simple strategy without any extra information.** The hand-playable rules found here have a house edge of 2.338 %, computed exactly. The widely used simple rules from the Wizard of Odds come to 2.454 % under the same exact calculation.
 
 ## How the numbers are checked
 
@@ -57,24 +59,32 @@ The core is about 4,900 lines of C and Python with no dependencies beyond a C co
 
 ![Strategy card for six players](docs/img/strategy_card_6_players.png)
 
-The card covers the preflop decision for six players. A counting rule that fits in a few lines (right side of the card) performs the same. After the flop the rules are the same for every table size, and on the river one number changes with the number of players:
+**Before the flop**, look up your hand on the chart and count your *dead own cards*: the other players' visible cards that share a rank with one of your two cards. The number in the cell is how many of them still allow the 4x raise. If you prefer arithmetic to a chart, the counting rule on the right of the card performs the same.
 
-- **Flop:** bet 2x with two pair or better (not with trips that lie entirely on the board), with a hidden pair except deuces, or with four to a flush and a hidden ten or higher.
-- **River:** bet 1x with fewer than K live dealer outs, otherwise fold. K is 21, 19, 18, 17 and 16 for two to six players, and 21 without visible cards.
+**On the flop** (only if you checked before), bet 2x with:
+
+1. Two pair or better that uses at least one of your cards. With pocket deuces you need three of a kind.
+2. A pair that uses one of your cards: a pocket pair other than deuces, or one of your cards pairs the flop. Exception: if you pair the lowest flop card on a flop of one suit and hold no card of that suit, check.
+3. Four to a flush that includes your card, if at most three higher cards of that suit are still unseen (four if you also have a straight draw). *Example:* you hold J♥ 5♣, the flop is A♥ 8♥ 3♥. The higher hearts are Q, K, A; the ace is on the flop, so two are unseen: bet.
+
+Otherwise check. This rule is the same at every table size.
+
+**On the river** (after checking twice), count the dealer's *outs*: cards that would beat you if the dealer held one of them with the five board cards. Leave out outs you can see in other players' hands. Bet 1x if fewer than K are left, otherwise fold. K is 21 without visible cards and 21, 19, 18, 17 and 16 at two to six players, roughly 22 minus the number of players. *Example:* you hold Q 4 on K 9 6 3 2 with no flush possible. Every ace beats you, and so do the three remaining cards of each board rank: 19 outs. Alone you bet. At six players you bet only if at least four of those 19 cards are visible.
 
 House edge at a table of six, in percent of the ante:
 
 | Strategy | House edge |
 |---|---:|
-| Simple rules from the Wizard of Odds, no visible cards | 2.45 % (exact) |
-| By hand, no visible cards (rules from this project) | 2.37 % (exact) |
-| Computer: exact basic strategy, no visible cards | 2.19 % (exact) |
-| **By hand: strategy card + flop and river rules** | **1.44 %** |
-| By hand: counting rule + flop and river rules | 1.44 % |
-| Strategy card preflop, exact basic strategy afterwards | 1.32 % |
+| Simple rules from the Wizard of Odds, no visible cards | 2.454 % (exact) |
+| By hand, no visible cards (rules from this project) | 2.338 % (exact) |
+| Computer: exact basic strategy, no visible cards | 2.185 % (exact) |
+| **By hand: strategy chart + flop and river rules** | **1.400 %** |
+| By hand: counting rule + flop and river rules | 1.403 % |
 | Computer: perfect play with all visible cards | 0.88 % |
 
-The card shows the values from the control sample of 2,500 deals (1.45 % and 1.46 %, standard error 0.04). The table shows the simulation with 200 million rounds. Cards for two to five players are in [analysis/](analysis/) with German labels.
+Simulated values: 200 million rounds, standard error 0.003 percentage points. Cards for other table sizes: [two](docs/img/strategy_card_2_players.png), [three](docs/img/strategy_card_3_players.png), [four](docs/img/strategy_card_4_players.png) and [five](docs/img/strategy_card_5_players.png) players.
+
+**How the rules were found.** The first set was fitted on one sample of deals and scored on another. A second round then looked at every flop situation of a single player, 3.3 million of them with exact values, found where the simple flop rule lost 0.085 % of the ante, and fixed the three largest leaks. The preflop chart was then refitted for play by these rules on a separate simulation. Together this gains 0.04 percentage points at every table size.
 
 ## Is it worth it?
 
@@ -82,12 +92,16 @@ No. Assumptions: €5 ante and 30 rounds per hour at a full table of six.
 
 | Per hour and seat, six players | Expected result |
 |---|---:|
-| By hand, no visible cards | −€3.56 |
-| By hand, with visible cards | −€2.16 |
+| By hand, no visible cards | −€3.51 |
+| By hand, with visible cards | −€2.10 |
 | Perfect play with visible cards | −€1.33 |
 | Standard deviation of one hour | €136 |
 
+![Expected result per hour and seat](docs/img/cost_per_hour.png)
+
 After four hours, 46.2 % of sessions are ahead with visible cards and 45.8 % without. The difference is invisible in practice.
+
+![How a session goes at six players](docs/img/session_6_players.png)
 
 Tables with nine or more players do not exist. If they did, twelve players would earn €21 per hour between them, would need about 740 hours before the expected profit equals one standard deviation, and would need a bankroll of about €23,000 to keep the risk of ruin at 5 %. Showing cards is also against house rules in most casinos.
 
@@ -101,7 +115,7 @@ sh build.sh phase5   # simulator, about 15 minutes on 12 cores, ends with "GEGEN
 
 Requirements: a C compiler (clang or gcc), a POSIX shell and Python 3. Tested on macOS; the CI run builds and tests on Linux with gcc.
 
-The long runs behind the tables take several hours each: `sh build.sh nacht` for perfect play with 2 to 12 players and `sh build.sh phase4` for the playable rules. Both can be interrupted and resumed. Their raw per-hand data (over 100 MB) is not in the repository, because it is reproduced exactly from code and seed. All summaries are in [results/](results/).
+The long runs behind the tables take several hours each: `sh build.sh nacht` for perfect play with 2 to 12 players and `sh build.sh phase4` for the playable rules. `sh build.sh verfeinerung` (about 30 minutes) refines the flop rule and the preflop chart. Both can be interrupted and resumed. Their raw per-hand data (over 100 MB) is not in the repository, because it is reproduced exactly from code and seed. All summaries are in [results/](results/).
 
 ## Repository layout
 
@@ -114,17 +128,16 @@ The long runs behind the tables take several hours each: `sh build.sh nacht` for
 | [tests/](tests/) | Evaluator tests |
 | [analysis/](analysis/) | Evaluation scripts and figures (Python standard library only) |
 | [results/](results/) | Result tables, rule files and run logs |
-| [docs/](docs/) | Scripts and images for this page |
+| [docs/](docs/) | [Report](docs/report.md), scripts and images for this page |
 | [PROJEKTPLAN.md](PROJEKTPLAN.md) | Lab notebook in German: rules, method, every intermediate result and dead end |
 
 Code comments, program output and the lab notebook are in German.
 
 ## Limitations
 
-- The simple flop rule gives up about 0.08 % of the ante against the exact flop decision. Finer rules would recover part of it at the cost of playability.
-- The preflop card was fitted for exact play afterwards. Refitting it for play by the simple rules could gain a little more.
+- The flop rule still gives up about 0.05 % of the ante against the exact flop decision. Kickers and straight draws would recover part of it at the cost of playability.
 - Playable strategies exist for two to six players only. For seven or more, only perfect play was computed.
-- Perfect play with visible cards needs a computer at the table. The hand-playable strategy captures about 63 % of the possible gain at six players.
+- Perfect play with visible cards needs a computer at the table. The hand-playable strategy captures about 72 % of what perfect play gains from the visible cards at six players.
 - The model assumes that all players show all cards before the first decision. The Trips side bet and other side bets were not studied.
 - Showing cards or coordinating play is prohibited by the house rules of most casinos. This project is a mathematical analysis, not advice to play.
 

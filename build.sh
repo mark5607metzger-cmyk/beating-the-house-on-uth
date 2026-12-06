@@ -28,6 +28,12 @@
 #   phase5               Phase 5: ganze Runden ausspielen (n = 1 bis 12, etwa 15 Minuten auf 12 Kernen), danach
 #                        die Praxisauswertung (Euro je Stunde, Streuung, Sitzungen). Schreibt results/phase5_*.
 #   praxis               nur die Praxisauswertung und ihre Grafiken (etwa eine Minute). ANTE_EUR=5 aendert die Ante.
+#
+#   verfeinerung         nach Phase 5 (etwa 30 Minuten auf 12 Kernen): feinere Flop-Regel aus allen Flop-Situationen
+#                        eines Spielers (Modus flopdump, exakt), exakte Gegenprobe mit regeltest, dann Anpassungslaeufe
+#                        im Simulator (Startwert 11) und neue Preflop-Grenzen fuer das Weiterspiel nach Regeln.
+#                        Schreibt results/regeln_fein_nNN.txt und results/regeln_preflop_fein_nNN.txt; bewertet wird
+#                        danach mit sh build.sh phase5 (Startwert 1).
 # Umgebungsvariablen:  THREADS=8   SEED=1   NACHT_ZIELE="n:anzahl ..."   REGELDATEI=results/regeln_spiel_n06.txt
 set -e
 cd "$(dirname "$0")"
@@ -38,6 +44,7 @@ PHASE4_ZIELE="${PHASE4_ZIELE:-6:7600 5:5200 4:2900 3:3500 2:2500}"
 PHASE4_TEST="${PHASE4_TEST:-6:2500 5:2500 4:2000 3:2000 2:1500}"
 PHASE4_HIST1="${PHASE4_HIST1:-6:400 5:400 4:400 3:400 2:400}"
 PHASE4_HIST2="${PHASE4_HIST2:-6:2000 5:2000 4:2000 3:2000 2:1500}"
+FEIN_RUNDEN="${FEIN_RUNDEN:-2:1000000000 3:667000000 4:500000000 5:400000000 6:333000000}"
 PHASE5_RUNDEN="${PHASE5_RUNDEN:-1:1000000000 2:200000000 3:200000000 4:200000000 5:200000000 6:200000000 7:50000000 8:50000000 9:50000000 10:50000000 11:50000000 12:50000000}"
 REGELN="python3 analysis/phase4_preflop.py && python3 analysis/phase4_verdichten.py && python3 analysis/phase4_komplett.py && python3 analysis/phase4_grafiken.py"
 NACHT_ZIELE="${NACHT_ZIELE:-6:7600 5:5200 4:2900 3:3500 2:2500 7:10300 8:11000 9:15000 10:17100 11:22400 12:29100}"
@@ -61,7 +68,8 @@ case "${1:-all}" in
   test) ./bin/test_eval ;;
   run)  ./bin/uth_baseline "$THREADS" results/baseline_preflop.csv ;;
   all)  ./bin/test_eval && ./bin/uth_baseline "$THREADS" results/baseline_preflop.csv ;;
-  test3)     ./bin/uth_collusion test quick "$THREADS" && ./bin/uth_collusion check 6 3 && ./bin/uth_collusion check 10 7 ;;
+  test3)     ./bin/uth_collusion test quick "$THREADS" && ./bin/uth_collusion check 6 3 && ./bin/uth_collusion check 10 7 &&
+             ./bin/uth_collusion check 10 8 100 results/regeln_fein_n06.txt ;;
   test3full) ./bin/uth_collusion test full "$THREADS" ;;
   collusion)
         if [ -z "$2" ] || [ -z "$3" ]; then echo "Aufruf: sh build.sh collusion N ANZAHL  oder  N =ZIEL"; exit 1; fi
@@ -94,10 +102,23 @@ case "${1:-all}" in
         for spec in $PHASE5_RUNDEN; do
           n="${spec%%:*}"; nn=$(printf "%02d" "$n")
           regel="results/regeln_spiel_n$nn.txt"; [ -f "$regel" ] || regel="results/regeln_spiel_n06.txt"
-          pre="results/regeln_preflop_n$nn.txt"; [ "$n" -ge 2 ] && [ -f "$pre" ] || pre=""
-          ./bin/uth_collusion sim "$n" "${spec##*:}" "$THREADS" 1 results/phase5 "$regel" $pre
+          pre="results/regeln_preflop_n$nn.txt"; [ "$n" -ge 2 ] && [ -f "$pre" ] || pre="-"
+          fein="results/regeln_fein_n$nn.txt"; [ -f "$fein" ] || fein="results/regeln_fein_n06.txt"; [ -f "$fein" ] || fein="-"
+          prefein="results/regeln_preflop_fein_n$nn.txt"; [ "$n" -ge 2 ] && [ -f "$prefein" ] || prefein="-"
+          ./bin/uth_collusion sim "$n" "${spec##*:}" "$THREADS" 1 results/phase5 "$regel" "$pre" "$fein" "$prefein"
         done | tee results/phase5_sim.txt
         python3 analysis/phase5_praxis.py | tee results/phase5_praxis.txt ;;
   praxis) python3 analysis/phase5_praxis.py | tee results/phase5_praxis.txt ;;
-  *)    echo "Unbekannt: $1 (test|run|all|test3|test3full|collusion|nacht|auswertung|phase4|phase4spiel|regeltest|regeln|phase5|praxis)"; exit 1 ;;
+  verfeinerung)
+        mkdir -p results/fein
+        ./bin/uth_collusion flopdump "$THREADS" results/regeln_spiel_n06.txt results/fein/n01
+        python3 analysis/verfeinerung.py flop | tee results/verfeinerung_flop.txt
+        ./bin/uth_collusion regeltest "$THREADS" results/regeln_fein_n01.txt | tee results/regeltest_fein_n01.txt
+        for spec in $FEIN_RUNDEN; do
+          n="${spec%%:*}"; nn=$(printf "%02d" "$n")
+          ./bin/uth_collusion sim "$n" "${spec##*:}" "$THREADS" 11 results/fein/anpassung "results/regeln_spiel_n$nn.txt" \
+            "results/regeln_preflop_n$nn.txt" "results/regeln_fein_n$nn.txt" - fit
+        done | tee results/fein/anpassung.txt
+        python3 analysis/verfeinerung.py preflop | tee results/verfeinerung_preflop.txt ;;
+  *)    echo "Unbekannt: $1 (test|run|all|test3|test3full|collusion|nacht|auswertung|phase4|phase4spiel|regeltest|regeln|phase5|praxis|verfeinerung)"; exit 1 ;;
 esac

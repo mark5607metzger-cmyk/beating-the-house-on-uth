@@ -72,14 +72,14 @@
 <line class="ln" stroke-width="2" stroke-dasharray="6 5" x1="64" x2="710" y1="403.6" y2="403.6"/>
 <text class="ink lab" x="722" y="407.6">Basic strategy −2.19 %</text>
 <text class="ink lab" x="722" y="266.0">Break-even</text>
-<polyline class="l2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="90.9,415.9 144.8,407.4 198.6,397.8 252.4,386.0 306.2,371.1 360.1,355.2"/>
-<circle class="s2 ring" cx="90.9" cy="415.9" r="5"><title>By hand, 1 player: −2.37 % of the ante</title></circle>
-<circle class="s2 ring" cx="144.8" cy="407.4" r="5"><title>By hand, 2 players: −2.24 % of the ante</title></circle>
-<circle class="s2 ring" cx="198.6" cy="397.8" r="5"><title>By hand, 3 players: −2.10 % of the ante</title></circle>
-<circle class="s2 ring" cx="252.4" cy="386.0" r="5"><title>By hand, 4 players: −1.91 % of the ante</title></circle>
-<circle class="s2 ring" cx="306.2" cy="371.1" r="5"><title>By hand, 5 players: −1.68 % of the ante</title></circle>
-<circle class="s2 ring" cx="360.1" cy="355.2" r="5"><title>By hand, 6 players: −1.44 % of the ante</title></circle>
-<text class="ink lab" x="372.1" y="371.2">By hand −1.44 %</text>
+<polyline class="l2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="90.9,413.5 144.8,404.4 198.6,395.1 252.4,382.8 306.2,368.5 360.1,352.7"/>
+<circle class="s2 ring" cx="90.9" cy="413.5" r="5"><title>By hand, 1 player: −2.34 % of the ante</title></circle>
+<circle class="s2 ring" cx="144.8" cy="404.4" r="5"><title>By hand, 2 players: −2.20 % of the ante</title></circle>
+<circle class="s2 ring" cx="198.6" cy="395.1" r="5"><title>By hand, 3 players: −2.05 % of the ante</title></circle>
+<circle class="s2 ring" cx="252.4" cy="382.8" r="5"><title>By hand, 4 players: −1.86 % of the ante</title></circle>
+<circle class="s2 ring" cx="306.2" cy="368.5" r="5"><title>By hand, 5 players: −1.64 % of the ante</title></circle>
+<circle class="s2 ring" cx="360.1" cy="352.7" r="5"><title>By hand, 6 players: −1.40 % of the ante</title></circle>
+<text class="ink lab" x="372.1" y="368.7">By hand −1.40 %</text>
 <line class="l1" stroke-width="1.5" stroke-linecap="round" x1="144.8" x2="144.8" y1="386.9" y2="392.9"/>
 <line class="l1" stroke-width="1.5" stroke-linecap="round" x1="198.6" x2="198.6" y1="372.0" y2="377.8"/>
 <line class="l1" stroke-width="1.5" stroke-linecap="round" x1="252.4" x2="252.4" y1="360.7" y2="367.7"/>

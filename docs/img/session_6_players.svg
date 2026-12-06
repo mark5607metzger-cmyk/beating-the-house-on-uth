@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" width="820" height="440" role="img">
+<title>How a session goes: 6 players, playing by hand with visible cards</title>
+<style>
+  .bg{fill:#ffffff} .ink{fill:#191919} .ink2{fill:#666666}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1}
+  .rahmen{stroke:#191919;stroke-width:2.5;stroke-linecap:round;fill:none}
+  .f0{fill:#f3f3f3} .f1{fill:#84b9f3} .f2{fill:#338ced} .f3{fill:#1b64be} .f4{fill:#0e3d7e}
+  .t0{fill:#666666} .t1{fill:#191919} .t2{fill:#191919} .t3{fill:#ffffff} .t4{fill:#ffffff}
+  .s1{fill:#257de0} .s2{fill:#f47230} .s3{fill:#00b894} .s4{fill:#f2a600} .sn{fill:#c2c2c2}
+  .l1{stroke:#257de0;fill:none} .l2{stroke:#f47230;fill:none} .l3{stroke:#00b894;fill:none} .l4{stroke:#f2a600;fill:none}
+  .ln{stroke:#c2c2c2;fill:none}
+  .ring{stroke:#ffffff;stroke-width:2}
+  text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .t{font-size:16px;font-weight:600} .st{font-size:12px} .tick{font-size:12px;font-variant-numeric:tabular-nums}
+  .lab{font-size:12px;font-weight:600} .h{font-size:13px;font-weight:600}
+  .zh{font-size:11px;font-weight:600} .zr{font-size:11px}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .ink{fill:#efefef} .ink2{fill:#9c9c9c}
+    .grid{stroke:#303030} .axis{stroke:#474747} .rahmen{stroke:#efefef}
+    .f0{fill:#242424} .f1{fill:#1757ac} .f2{fill:#257de0} .f3{fill:#6aabf1} .f4{fill:#b6d5f8}
+    .t0{fill:#9c9c9c} .t1{fill:#ffffff} .t2{fill:#ffffff} .t3{fill:#0b0b0b} .t4{fill:#0b0b0b}
+    .s1{fill:#338ced} .s2{fill:#e76624} .s3{fill:#00a888} .s4{fill:#d28e05} .sn{fill:#474747}
+    .l1{stroke:#338ced} .l2{stroke:#e76624} .l3{stroke:#00a888} .l4{stroke:#d28e05} .ln{stroke:#474747}
+    .ring{stroke:#191919}
+  }
+</style>
+<rect class="bg" width="820" height="440"/>
+<text class="ink t" x="24" y="32">How a session goes: 6 players, playing by hand with visible cards</text>
+<text class="ink2 st" x="24" y="52">Result of one seat in euros at a €5 ante and 30 rounds per hour. 20,000 sampled sessions.</text>
+<rect class="f1" opacity="0.4" x="24" y="68" width="14" height="14" rx="2"/>
+<text class="ink2 st" x="44" y="79">90 % of sessions</text>
+<rect class="f1" opacity="0.9" x="162.4" y="68" width="14" height="14" rx="2"/>
+<text class="ink2 st" x="182.4" y="79">middle half</text>
+<line class="l1" stroke-width="2" x1="271.3" x2="289.3" y1="75" y2="75"/>
+<text class="ink2 st" x="295.3" y="79">Median</text>
+<line class="ln" stroke-width="2" stroke-dasharray="6 5" x1="354.70000000000005" x2="372.70000000000005" y1="75" y2="75"/>
+<text class="ink2 st" x="378.70000000000005" y="79">Expected value</text>
+<line class="grid" x1="72" x2="630" y1="384.0" y2="384.0"/>
+<text class="ink2 tick" x="64" y="388.0" text-anchor="end">−€600</text>
+<line class="grid" x1="72" x2="630" y1="336.0" y2="336.0"/>
+<text class="ink2 tick" x="64" y="340.0" text-anchor="end">−€400</text>
+<line class="grid" x1="72" x2="630" y1="288.0" y2="288.0"/>
+<text class="ink2 tick" x="64" y="292.0" text-anchor="end">−€200</text>
+<line class="axis" x1="72" x2="630" y1="240.0" y2="240.0"/>
+<text class="ink2 tick" x="64" y="244.0" text-anchor="end">€0</text>
+<line class="grid" x1="72" x2="630" y1="192.0" y2="192.0"/>
+<text class="ink2 tick" x="64" y="196.0" text-anchor="end">€200</text>
+<line class="grid" x1="72" x2="630" y1="144.0" y2="144.0"/>
+<text class="ink2 tick" x="64" y="148.0" text-anchor="end">€400</text>
+<line class="grid" x1="72" x2="630" y1="96.0" y2="96.0"/>
+<text class="ink2 tick" x="64" y="100.0" text-anchor="end">€600</text>
+<text class="ink2 tick" x="72.0" y="404" text-anchor="middle">0</text>
+<text class="ink2 tick" x="141.8" y="404" text-anchor="middle">1</text>
+<text class="ink2 tick" x="211.5" y="404" text-anchor="middle">2</text>
+<text class="ink2 tick" x="281.2" y="404" text-anchor="middle">3</text>
+<text class="ink2 tick" x="351.0" y="404" text-anchor="middle">4</text>
+<text class="ink2 tick" x="420.8" y="404" text-anchor="middle">5</text>
+<text class="ink2 tick" x="490.5" y="404" text-anchor="middle">6</text>
+<text class="ink2 tick" x="560.2" y="404" text-anchor="middle">7</text>
+<text class="ink2 tick" x="630.0" y="404" text-anchor="middle">8</text>
+<text class="ink2 st" x="351.0" y="428" text-anchor="middle">Hours at the table</text>
+<polygon class="f1" opacity="0.4" points="72.0,240.0 106.9,210.0 141.8,197.4 176.6,187.8 211.5,178.8 246.4,172.2 281.2,166.2 316.1,159.6 351.0,154.8 385.9,148.8 420.8,142.8 455.6,138.0 490.5,134.4 525.4,129.6 560.2,126.0 595.1,122.4 630.0,117.6 630.0,371.4 595.1,368.4 560.2,363.0 525.4,358.2 490.5,352.8 455.6,348.0 420.8,343.8 385.9,337.8 351.0,331.2 316.1,325.8 281.2,319.2 246.4,311.4 211.5,303.6 176.6,295.2 141.8,285.0 106.9,271.2 72.0,240.0"/>
+<polygon class="f1" opacity="0.9" points="72.0,240.0 106.9,228.0 141.8,223.2 176.6,219.6 211.5,217.2 246.4,214.8 281.2,213.0 316.1,210.6 351.0,208.2 385.9,206.4 420.8,205.2 455.6,203.4 490.5,202.2 525.4,201.0 560.2,198.6 595.1,198.0 630.0,196.8 630.0,298.8 595.1,296.4 560.2,294.6 525.4,292.2 490.5,289.8 455.6,287.4 420.8,285.6 385.9,282.6 351.0,280.8 316.1,277.8 281.2,274.2 246.4,270.6 211.5,267.6 176.6,264.0 141.8,259.2 106.9,253.8 72.0,240.0"/>
+<polyline class="ln" stroke-width="2" stroke-dasharray="6 5" points="72.0,240.0 106.9,240.6 141.8,240.7 176.6,241.0 211.5,241.2 246.4,241.3 281.2,241.7 316.1,242.0 351.0,242.2 385.9,242.3 420.8,242.5 455.6,242.6 490.5,242.7 525.4,243.0 560.2,243.1 595.1,243.4 630.0,243.6"/>
+<polyline class="l1" stroke-width="2" stroke-linejoin="round" points="72.0,240.0 106.9,241.2 141.8,241.2 176.6,242.4 211.5,242.4 246.4,243.0 281.2,243.6 316.1,244.2 351.0,244.8 385.9,245.4 420.8,246.0 455.6,246.6 490.5,246.6 525.4,247.2 560.2,246.6 595.1,247.8 630.0,247.8"/>
+<rect x="106.9" y="96" width="69.8" height="288" fill="transparent"><title>After 1 hours (30 rounds): median −€5, middle half −€80 to €70, 90 % between −€188 and €178, ahead 47 %</title></rect>
+<circle class="s1 ring" cx="141.8" cy="241.2" r="4"><title>After 1 hours (30 rounds): median −€5, middle half −€80 to €70, 90 % between −€188 and €178, ahead 47 %</title></circle>
+<rect x="176.6" y="96" width="69.8" height="288" fill="transparent"><title>After 2 hours (60 rounds): median −€10, middle half −€115 to €95, 90 % between −€265 and €255, ahead 47 %</title></rect>
+<circle class="s1 ring" cx="211.5" cy="242.4" r="4"><title>After 2 hours (60 rounds): median −€10, middle half −€115 to €95, 90 % between −€265 and €255, ahead 47 %</title></circle>
+<rect x="246.4" y="96" width="69.8" height="288" fill="transparent"><title>After 3 hours (90 rounds): median −€15, middle half −€142 to €112, 90 % between −€330 and €308, ahead 47 %</title></rect>
+<circle class="s1 ring" cx="281.2" cy="243.6" r="4"><title>After 3 hours (90 rounds): median −€15, middle half −€142 to €112, 90 % between −€330 and €308, ahead 47 %</title></circle>
+<rect x="316.1" y="96" width="69.8" height="288" fill="transparent"><title>After 4 hours (120 rounds): median −€20, middle half −€170 to €132, 90 % between −€380 and €355, ahead 46 %</title></rect>
+<circle class="s1 ring" cx="351.0" cy="244.8" r="4"><title>After 4 hours (120 rounds): median −€20, middle half −€170 to €132, 90 % between −€380 and €355, ahead 46 %</title></circle>
+<rect x="385.9" y="96" width="69.8" height="288" fill="transparent"><title>After 5 hours (150 rounds): median −€25, middle half −€190 to €145, 90 % between −€432 and €405, ahead 46 %</title></rect>
+<circle class="s1 ring" cx="420.8" cy="246.0" r="4"><title>After 5 hours (150 rounds): median −€25, middle half −€190 to €145, 90 % between −€432 and €405, ahead 46 %</title></circle>
+<rect x="455.6" y="96" width="69.8" height="288" fill="transparent"><title>After 6 hours (180 rounds): median −€28, middle half −€208 to €158, 90 % between −€470 and €440, ahead 46 %</title></rect>
+<circle class="s1 ring" cx="490.5" cy="246.6" r="4"><title>After 6 hours (180 rounds): median −€28, middle half −€208 to €158, 90 % between −€470 and €440, ahead 46 %</title></circle>
+<rect x="525.4" y="96" width="69.8" height="288" fill="transparent"><title>After 7 hours (210 rounds): median −€28, middle half −€228 to €172, 90 % between −€512 and €475, ahead 46 %</title></rect>
+<circle class="s1 ring" cx="560.2" cy="246.6" r="4"><title>After 7 hours (210 rounds): median −€28, middle half −€228 to €172, 90 % between −€512 and €475, ahead 46 %</title></circle>
+<rect x="595.1" y="96" width="69.8" height="288" fill="transparent"><title>After 8 hours (240 rounds): median −€32, middle half −€245 to €180, 90 % between −€548 and €510, ahead 46 %</title></rect>
+<circle class="s1 ring" cx="630.0" cy="247.8" r="4"><title>After 8 hours (240 rounds): median −€32, middle half −€245 to €180, 90 % between −€548 and €510, ahead 46 %</title></circle>
+<text class="ink lab" x="642" y="121.6">95 %: €510</text>
+<text class="ink lab" x="642" y="200.8">75 %: €180</text>
+<text class="ink lab" x="642" y="251.8">Median −€32</text>
+<text class="ink lab" x="642" y="302.8">25 %: −€245</text>
+<text class="ink lab" x="642" y="375.4">5 %: −€548</text>
+</svg>

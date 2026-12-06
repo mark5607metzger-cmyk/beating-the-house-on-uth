@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 908" width="994" height="908" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 1072" width="994" height="1072" role="img">
 <title>Strategy with visible cards: 6 players, 10 other hole cards visible</title>
 <style>
   .bg{fill:#ffffff} .ink{fill:#191919} .ink2{fill:#666666}
@@ -23,10 +23,10 @@
     .l1{stroke:#338ced} .l2{stroke:#e76624} .l3{stroke:#00a888} .l4{stroke:#d28e05} .ln{stroke:#474747}
     .ring{stroke:#191919}
   }
-</style>
-<rect class="bg" width="994" height="908"/>
+ .st2{font-size:12px;font-style:italic}</style>
+<rect class="bg" width="994" height="1072"/>
 <text class="ink t" x="24" y="32">Strategy with visible cards: 6 players, 10 other hole cards visible</text>
-<text class="ink2 st" x="24" y="52">Dead own cards = other players' visible cards with the rank of one of your two cards. Card: preflop. Flop and river: rules below.</text>
+<text class="ink2 st" x="24" y="52">Dead own cards = other players' visible cards with the rank of one of your two cards. Chart: preflop. Flop and river: rules below.</text>
 <rect class="f0" x="24" y="68" width="14" height="14" rx="3"/>
 <text class="ink2 st" x="44" y="80">never 4x</text>
 <rect class="f1" x="111.2" y="68" width="14" height="14" rx="3"/>
@@ -37,8 +37,8 @@
 <text class="ink2 st" x="464.90000000000003" y="80">with at most 2</text>
 <rect class="f4" x="567.5" y="68" width="14" height="14" rx="3"/>
 <text class="ink2 st" x="587.5" y="80">always 4x</text>
-<line class="rahmen" x1="660.6" x2="680.6" y1="75" y2="75"/>
-<text class="ink2 st" x="688.6" y="80">basic-strategy boundary</text>
+<line class="rahmen" x1="661" x2="681" y1="75" y2="75"/>
+<text class="ink2 st" x="689" y="80">basic-strategy boundary</text>
 <g><title>AA: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="105" width="44" height="44" rx="3"/>
 <text class="t4 zh" x="47.0" y="123" text-anchor="middle">AA</text>
 <text class="t4 zr" x="47.0" y="138" text-anchor="middle">4x</text></g>
@@ -75,9 +75,9 @@
 <g><title>A3s: always 4x (basic strategy: 4x)</title><rect class="f4" x="531" y="105" width="44" height="44" rx="3"/>
 <text class="t4 zh" x="553.0" y="123" text-anchor="middle">A3s</text>
 <text class="t4 zr" x="553.0" y="138" text-anchor="middle">4x</text></g>
-<g><title>A2s: always 4x (basic strategy: 4x)</title><rect class="f4" x="577" y="105" width="44" height="44" rx="3"/>
-<text class="t4 zh" x="599.0" y="123" text-anchor="middle">A2s</text>
-<text class="t4 zr" x="599.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A2s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="577" y="105" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="599.0" y="123" text-anchor="middle">A2s</text>
+<text class="t3 zr" x="599.0" y="138" text-anchor="middle">≤ 2</text></g>
 <g><title>AKo: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="151" width="44" height="44" rx="3"/>
 <text class="t4 zh" x="47.0" y="169" text-anchor="middle">AKo</text>
 <text class="t4 zr" x="47.0" y="184" text-anchor="middle">4x</text></g>
@@ -322,9 +322,9 @@
 <text class="t0 zh" x="553.0" y="453" text-anchor="middle">73s</text></g>
 <g><title>72s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="427" width="44" height="44" rx="3"/>
 <text class="t0 zh" x="599.0" y="453" text-anchor="middle">72s</text></g>
-<g><title>A6o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="473" width="44" height="44" rx="3"/>
-<text class="t3 zh" x="47.0" y="491" text-anchor="middle">A6o</text>
-<text class="t3 zr" x="47.0" y="506" text-anchor="middle">≤ 2</text></g>
+<g><title>A6o: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="473" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="491" text-anchor="middle">A6o</text>
+<text class="t4 zr" x="47.0" y="506" text-anchor="middle">4x</text></g>
 <g><title>K6o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="71" y="473" width="44" height="44" rx="3"/>
 <text class="t2 zh" x="93.0" y="491" text-anchor="middle">K6o</text>
 <text class="t2 zr" x="93.0" y="506" text-anchor="middle">≤ 1</text></g>
@@ -352,9 +352,9 @@
 <text class="t0 zh" x="553.0" y="499" text-anchor="middle">63s</text></g>
 <g><title>62s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="473" width="44" height="44" rx="3"/>
 <text class="t0 zh" x="599.0" y="499" text-anchor="middle">62s</text></g>
-<g><title>A5o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="519" width="44" height="44" rx="3"/>
-<text class="t3 zh" x="47.0" y="537" text-anchor="middle">A5o</text>
-<text class="t3 zr" x="47.0" y="552" text-anchor="middle">≤ 2</text></g>
+<g><title>A5o: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="519" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="537" text-anchor="middle">A5o</text>
+<text class="t4 zr" x="47.0" y="552" text-anchor="middle">4x</text></g>
 <g><title>K5o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="71" y="519" width="44" height="44" rx="3"/>
 <text class="t2 zh" x="93.0" y="537" text-anchor="middle">K5o</text>
 <text class="t2 zr" x="93.0" y="552" text-anchor="middle">≤ 1</text></g>
@@ -552,24 +552,24 @@
 <line class="rahmen" x1="70" y1="656" x2="70" y2="702"/>
 <text class="ink2 st" x="24" y="726">Upper right suited, lower left offsuit, diagonal pairs. Number = most dead own cards that still allow 4x.</text>
 <text class="ink h" x="654" y="116">House edge in % of the ante</text>
-<text class="ink2 st" x="654" y="142">By hand, no visible cards</text>
-<path class="sn" d="M654,148 h226.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-226.0 z"><title>By hand, no visible cards: house edge 2.37 %</title></path>
-<text class="ink lab" x="892.0" y="161">2.37 %</text>
-<text class="ink2 st" x="654" y="188">By hand: this card + rules below</text>
-<path class="s1" d="M654,194 h136.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-136.5 z"><title>By hand: this card + rules below: house edge 1.45 %, gain over basic strategy +0.73 % (SE 0.04)</title></path>
-<text class="ink lab" x="802.5" y="207">1.45 %</text>
+<text class="ink2 st" x="654" y="142">By hand, no visible cards (exact)</text>
+<path class="sn" d="M654,148 h226.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-226.0 z"><title>By hand, no visible cards (exact): house edge 2.34 %</title></path>
+<text class="ink lab" x="892.0" y="161">2.34 %</text>
+<text class="ink2 st" x="654" y="188">By hand: this chart + rules below</text>
+<path class="s1" d="M654,194 h133.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-133.7 z"><title>By hand: this chart + rules below: house edge 1.40 %, standard error 0.003</title></path>
+<text class="ink lab" x="799.7" y="207">1.40 %</text>
 <text class="ink2 st" x="654" y="234">By hand: counting rule + rules below</text>
-<path class="s1" d="M654,240 h137.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-137.7 z"><title>By hand: counting rule + rules below: house edge 1.46 %, gain over basic strategy +0.72 % (SE 0.04)</title></path>
-<text class="ink lab" x="803.7" y="253">1.46 %</text>
-<text class="ink2 st" x="654" y="280">Solver: exact basic strategy</text>
-<path class="sn" d="M654,286 h207.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-207.7 z"><title>Solver: exact basic strategy: house edge 2.19 %</title></path>
-<text class="ink lab" x="873.7" y="299">2.19 %</text>
-<text class="ink2 st" x="654" y="326">Solver: all visible cards used</text>
-<path class="sn" d="M654,332 h81.7 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-81.7 z"><title>Solver: all visible cards used: house edge 0.89 %, gain over basic strategy +1.30 % (SE 0.04)</title></path>
-<text class="ink lab" x="747.7" y="345">0.89 %</text>
-<text class="ink2 st" x="654" y="368">Control sample: 2,500 deals,</text>
-<text class="ink2 st" x="654" y="384">standard error 0.04 percentage points</text>
-<text class="ink h" x="654" y="424">Counting rule instead of the card (king- to ten-high)</text>
+<path class="s1" d="M654,240 h134.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-134.1 z"><title>By hand: counting rule + rules below: house edge 1.40 %, standard error 0.003</title></path>
+<text class="ink lab" x="800.1" y="253">1.40 %</text>
+<text class="ink2 st" x="654" y="280">Computer: exact basic strategy</text>
+<path class="sn" d="M654,286 h211.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-211.0 z"><title>Computer: exact basic strategy: house edge 2.19 %</title></path>
+<text class="ink lab" x="877.0" y="299">2.19 %</text>
+<text class="ink2 st" x="654" y="326">Computer: all visible cards used</text>
+<path class="sn" d="M654,332 h82.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-82.9 z"><title>Computer: all visible cards used: house edge 0.88 %, standard error 0.022</title></path>
+<text class="ink lab" x="748.9" y="345">0.88 %</text>
+<text class="ink2 st" x="654" y="368">Simulator: 200 million rounds,</text>
+<text class="ink2 st" x="654" y="384">standard error 0.003 percentage points</text>
+<text class="ink h" x="654" y="424">Counting rule instead of the chart (king-high and lower)</text>
 <text class="ink st" x="654" y="443">Points = kicker value (2 to 13 for deuce to king)</text>
 <text class="ink st" x="670" y="462">+ dead higher cards</text>
 <text class="ink st" x="670" y="481">− 3 × dead own cards</text>
@@ -577,20 +577,39 @@
 <text class="ink st" x="654" y="519">Raise 4x from this score:</text>
 <text class="ink st" x="670" y="538">king from 2,  queen from 6</text>
 <text class="ink st" x="670" y="557">jack from 9,  ten from 12</text>
-<text class="ink st" x="654" y="576">Pairs: with no dead own card 4x from 22,</text>
-<text class="ink st" x="670" y="595">with 1 dead from 44, with 2 dead from 55</text>
-<text class="ink st" x="654" y="614">Everything else as in basic strategy.</text>
-<text class="ink st" x="654" y="633">Ace-high: as in basic strategy (always 4x).</text>
-<line class="axis" x1="24" x2="970" y1="738" y2="738"/>
-<text class="ink h" x="24" y="760">Flop (after checking preflop): bet 2x with</text>
-<text class="ink st" x="24" y="778">• two pair or better, but not with trips that lie entirely on the board</text>
-<text class="ink st" x="24" y="796">• a hidden pair (a hole card pairs the board, or a pocket pair), except 22</text>
-<text class="ink st" x="24" y="814">• four to a flush with a hidden ten or higher</text>
-<text class="ink h" x="654" y="760">River (after two checks): bet 1x</text>
-<text class="ink st" x="654" y="778">• with fewer than 16 live dealer outs (with a hidden</text>
-<text class="ink st" x="678" y="796">pair or better: fewer than 17), otherwise fold</text>
-<text class="ink st" x="654" y="814">Dealer out = a card that, as one of the dealer's two</text>
-<text class="ink st" x="654" y="832">hole cards, beats your hand. Live = not among the</text>
-<text class="ink st" x="654" y="850">other players' visible cards.</text>
-<text class="ink st" x="654" y="868">Without visible cards: 1x with fewer than 21 outs.</text>
+<text class="ink st" x="670" y="576">nine from 15</text>
+<text class="ink st" x="654" y="595">Pairs: with no dead own card 4x from 22,</text>
+<text class="ink st" x="670" y="614">with 1 dead from 44, with 2 dead from 55</text>
+<text class="ink st" x="654" y="633">Everything else as in basic strategy.</text>
+<text class="ink st" x="654" y="652">Ace-high: as in basic strategy (always 4x).</text>
+<line class="axis" x1="24" x2="970" y1="742" y2="742"/>
+<text class="ink h" x="24" y="764">Flop (only after checking preflop): bet 2x with</text>
+<text class="ink st" x="24" y="786">1. two pair or better (straights and flushes included) that uses at least one of your cards. With a</text>
+<text class="ink st" x="40" y="804">pair of deuces in your hand you need three of a kind or better.</text>
+<text class="ink st" x="24" y="822">2. a pair that uses one of your cards: a pocket pair other than 22, or one of your cards pairs a flop</text>
+<text class="ink st" x="40" y="840">card. Exception: if you pair the lowest flop card, all three flop cards share a suit and you hold</text>
+<text class="ink st" x="40" y="858">no card of that suit, check.</text>
+<text class="ink st" x="24" y="876">3. four to a flush that includes at least one of your cards, if at most 3 higher cards of that suit</text>
+<text class="ink st" x="40" y="894">are unseen (at most 4 if you also have a straight draw). Higher means higher than your highest</text>
+<text class="ink st" x="40" y="912">card of that suit. Unseen means neither in your hand nor on the flop; the other players' visible</text>
+<text class="ink st" x="40" y="930">cards do not count here.</text>
+<text class="ink2 st2" x="24" y="948">Example: you hold J♥ 5♣, flop A♥ 8♥ 3♥. Higher hearts: Q, K, A. The ace is on the flop, so 2 are</text>
+<text class="ink2 st2" x="24" y="966">unseen: bet 2x.</text>
+<text class="ink st" x="24" y="984">Otherwise check.</text>
+<text class="ink h" x="654" y="764">River (only after checking twice): bet 1x with</text>
+<text class="ink st" x="654" y="786">fewer than 16 live dealer outs, otherwise fold.</text>
+<text class="ink st" x="654" y="804">With a hidden pair or better (a pocket pair, or one</text>
+<text class="ink st" x="654" y="822">of your cards pairs the board): fewer than 17.</text>
+<text class="ink2 st2" x="654" y="840">Dealer out = a card that beats you if the dealer</text>
+<text class="ink2 st2" x="654" y="858">holds it together with the five board cards. Live =</text>
+<text class="ink2 st2" x="654" y="876">neither in your hand nor among the other players'</text>
+<text class="ink2 st2" x="654" y="894">visible cards.</text>
+<text class="ink2 st2" x="654" y="912">Example: you hold Q 4, board K 9 6 3 2 (no flush</text>
+<text class="ink2 st2" x="654" y="930">possible). Outs: every ace (4) and three each of the</text>
+<text class="ink2 st2" x="654" y="948">deuces, threes, sixes, nines and kings (15), 19 in</text>
+<text class="ink2 st2" x="654" y="966">all. At 6 players the threshold is 16: bet 1x only if</text>
+<text class="ink2 st2" x="654" y="984">at least 4 of these 19 cards are among the visible</text>
+<text class="ink2 st2" x="654" y="1002">cards, otherwise fold.</text>
+<text class="ink2 st2" x="654" y="1020">Without visible cards: bet 1x with fewer than 21</text>
+<text class="ink2 st2" x="654" y="1038">outs.</text>
 </svg>

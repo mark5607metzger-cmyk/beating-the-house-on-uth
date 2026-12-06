@@ -1,0 +1,10 @@
+part,value
+22: 2x nur mit Drilling oder besser,0.000088
+unteres Paar auf einfarbigem Flop ohne eigene Karte der Farbe: Check,0.000184
+Flush-Draw nach hoeheren fehlenden Karten der Farbe,0.000094
+alle drei zusammen,0.000366
+k0,3
+k1,4
+ev_exact_no_information,-0.023378
+loss_vs_best_flop_before,0.000852
+loss_vs_best_flop_after,0.000486

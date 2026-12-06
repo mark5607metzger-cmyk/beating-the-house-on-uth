@@ -1,0 +1,600 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 994 1036" width="994" height="1036" role="img">
+<title>Strategy with visible cards: 4 players, 6 other hole cards visible</title>
+<style>
+  .bg{fill:#ffffff} .ink{fill:#191919} .ink2{fill:#666666}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1}
+  .rahmen{stroke:#191919;stroke-width:2.5;stroke-linecap:round;fill:none}
+  .f0{fill:#f3f3f3} .f1{fill:#84b9f3} .f2{fill:#338ced} .f3{fill:#1b64be} .f4{fill:#0e3d7e}
+  .t0{fill:#666666} .t1{fill:#191919} .t2{fill:#191919} .t3{fill:#ffffff} .t4{fill:#ffffff}
+  .s1{fill:#257de0} .s2{fill:#f47230} .s3{fill:#00b894} .s4{fill:#f2a600} .sn{fill:#c2c2c2}
+  .l1{stroke:#257de0;fill:none} .l2{stroke:#f47230;fill:none} .l3{stroke:#00b894;fill:none} .l4{stroke:#f2a600;fill:none}
+  .ln{stroke:#c2c2c2;fill:none}
+  .ring{stroke:#ffffff;stroke-width:2}
+  text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .t{font-size:16px;font-weight:600} .st{font-size:12px} .tick{font-size:12px;font-variant-numeric:tabular-nums}
+  .lab{font-size:12px;font-weight:600} .h{font-size:13px;font-weight:600}
+  .zh{font-size:11px;font-weight:600} .zr{font-size:11px}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .ink{fill:#efefef} .ink2{fill:#9c9c9c}
+    .grid{stroke:#303030} .axis{stroke:#474747} .rahmen{stroke:#efefef}
+    .f0{fill:#242424} .f1{fill:#1757ac} .f2{fill:#257de0} .f3{fill:#6aabf1} .f4{fill:#b6d5f8}
+    .t0{fill:#9c9c9c} .t1{fill:#ffffff} .t2{fill:#ffffff} .t3{fill:#0b0b0b} .t4{fill:#0b0b0b}
+    .s1{fill:#338ced} .s2{fill:#e76624} .s3{fill:#00a888} .s4{fill:#d28e05} .sn{fill:#474747}
+    .l1{stroke:#338ced} .l2{stroke:#e76624} .l3{stroke:#00a888} .l4{stroke:#d28e05} .ln{stroke:#474747}
+    .ring{stroke:#191919}
+  }
+ .st2{font-size:12px;font-style:italic}</style>
+<rect class="bg" width="994" height="1036"/>
+<text class="ink t" x="24" y="32">Strategy with visible cards: 4 players, 6 other hole cards visible</text>
+<text class="ink2 st" x="24" y="52">Dead own cards = other players' visible cards with the rank of one of your two cards. Chart: preflop. Flop and river: rules below.</text>
+<rect class="f0" x="24" y="68" width="14" height="14" rx="3"/>
+<text class="ink2 st" x="44" y="80">never 4x</text>
+<rect class="f1" x="111.2" y="68" width="14" height="14" rx="3"/>
+<text class="ink2 st" x="131.2" y="80">4x only with no dead own card</text>
+<rect class="f2" x="322.3" y="68" width="14" height="14" rx="3"/>
+<text class="ink2 st" x="342.3" y="80">with at most 1</text>
+<rect class="f3" x="444.90000000000003" y="68" width="14" height="14" rx="3"/>
+<text class="ink2 st" x="464.90000000000003" y="80">with at most 2</text>
+<rect class="f4" x="567.5" y="68" width="14" height="14" rx="3"/>
+<text class="ink2 st" x="587.5" y="80">always 4x</text>
+<line class="rahmen" x1="661" x2="681" y1="75" y2="75"/>
+<text class="ink2 st" x="689" y="80">basic-strategy boundary</text>
+<g><title>AA: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="123" text-anchor="middle">AA</text>
+<text class="t4 zr" x="47.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>AKs: always 4x (basic strategy: 4x)</title><rect class="f4" x="71" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="93.0" y="123" text-anchor="middle">AKs</text>
+<text class="t4 zr" x="93.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>AQs: always 4x (basic strategy: 4x)</title><rect class="f4" x="117" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="139.0" y="123" text-anchor="middle">AQs</text>
+<text class="t4 zr" x="139.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>AJs: always 4x (basic strategy: 4x)</title><rect class="f4" x="163" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="185.0" y="123" text-anchor="middle">AJs</text>
+<text class="t4 zr" x="185.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>ATs: always 4x (basic strategy: 4x)</title><rect class="f4" x="209" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="231.0" y="123" text-anchor="middle">ATs</text>
+<text class="t4 zr" x="231.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A9s: always 4x (basic strategy: 4x)</title><rect class="f4" x="255" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="277.0" y="123" text-anchor="middle">A9s</text>
+<text class="t4 zr" x="277.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A8s: always 4x (basic strategy: 4x)</title><rect class="f4" x="301" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="323.0" y="123" text-anchor="middle">A8s</text>
+<text class="t4 zr" x="323.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A7s: always 4x (basic strategy: 4x)</title><rect class="f4" x="347" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="369.0" y="123" text-anchor="middle">A7s</text>
+<text class="t4 zr" x="369.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A6s: always 4x (basic strategy: 4x)</title><rect class="f4" x="393" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="415.0" y="123" text-anchor="middle">A6s</text>
+<text class="t4 zr" x="415.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A5s: always 4x (basic strategy: 4x)</title><rect class="f4" x="439" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="461.0" y="123" text-anchor="middle">A5s</text>
+<text class="t4 zr" x="461.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A4s: always 4x (basic strategy: 4x)</title><rect class="f4" x="485" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="507.0" y="123" text-anchor="middle">A4s</text>
+<text class="t4 zr" x="507.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A3s: always 4x (basic strategy: 4x)</title><rect class="f4" x="531" y="105" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="553.0" y="123" text-anchor="middle">A3s</text>
+<text class="t4 zr" x="553.0" y="138" text-anchor="middle">4x</text></g>
+<g><title>A2s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="577" y="105" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="599.0" y="123" text-anchor="middle">A2s</text>
+<text class="t3 zr" x="599.0" y="138" text-anchor="middle">≤ 2</text></g>
+<g><title>AKo: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="151" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="169" text-anchor="middle">AKo</text>
+<text class="t4 zr" x="47.0" y="184" text-anchor="middle">4x</text></g>
+<g><title>KK: always 4x (basic strategy: 4x)</title><rect class="f4" x="71" y="151" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="93.0" y="169" text-anchor="middle">KK</text>
+<text class="t4 zr" x="93.0" y="184" text-anchor="middle">4x</text></g>
+<g><title>KQs: always 4x (basic strategy: 4x)</title><rect class="f4" x="117" y="151" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="139.0" y="169" text-anchor="middle">KQs</text>
+<text class="t4 zr" x="139.0" y="184" text-anchor="middle">4x</text></g>
+<g><title>KJs: always 4x (basic strategy: 4x)</title><rect class="f4" x="163" y="151" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="185.0" y="169" text-anchor="middle">KJs</text>
+<text class="t4 zr" x="185.0" y="184" text-anchor="middle">4x</text></g>
+<g><title>KTs: always 4x (basic strategy: 4x)</title><rect class="f4" x="209" y="151" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="231.0" y="169" text-anchor="middle">KTs</text>
+<text class="t4 zr" x="231.0" y="184" text-anchor="middle">4x</text></g>
+<g><title>K9s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="255" y="151" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="277.0" y="169" text-anchor="middle">K9s</text>
+<text class="t3 zr" x="277.0" y="184" text-anchor="middle">≤ 2</text></g>
+<g><title>K8s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="301" y="151" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="323.0" y="169" text-anchor="middle">K8s</text>
+<text class="t3 zr" x="323.0" y="184" text-anchor="middle">≤ 2</text></g>
+<g><title>K7s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="347" y="151" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="369.0" y="169" text-anchor="middle">K7s</text>
+<text class="t3 zr" x="369.0" y="184" text-anchor="middle">≤ 2</text></g>
+<g><title>K6s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="393" y="151" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="415.0" y="169" text-anchor="middle">K6s</text>
+<text class="t3 zr" x="415.0" y="184" text-anchor="middle">≤ 2</text></g>
+<g><title>K5s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="439" y="151" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="461.0" y="169" text-anchor="middle">K5s</text>
+<text class="t2 zr" x="461.0" y="184" text-anchor="middle">≤ 1</text></g>
+<g><title>K4s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="485" y="151" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="507.0" y="169" text-anchor="middle">K4s</text>
+<text class="t2 zr" x="507.0" y="184" text-anchor="middle">≤ 1</text></g>
+<g><title>K3s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="531" y="151" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="553.0" y="169" text-anchor="middle">K3s</text>
+<text class="t2 zr" x="553.0" y="184" text-anchor="middle">≤ 1</text></g>
+<g><title>K2s: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="577" y="151" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="599.0" y="169" text-anchor="middle">K2s</text>
+<text class="t1 zr" x="599.0" y="184" text-anchor="middle">0</text></g>
+<g><title>AQo: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="197" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="215" text-anchor="middle">AQo</text>
+<text class="t4 zr" x="47.0" y="230" text-anchor="middle">4x</text></g>
+<g><title>KQo: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="71" y="197" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="93.0" y="215" text-anchor="middle">KQo</text>
+<text class="t3 zr" x="93.0" y="230" text-anchor="middle">≤ 2</text></g>
+<g><title>QQ: always 4x (basic strategy: 4x)</title><rect class="f4" x="117" y="197" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="139.0" y="215" text-anchor="middle">QQ</text>
+<text class="t4 zr" x="139.0" y="230" text-anchor="middle">4x</text></g>
+<g><title>QJs: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="163" y="197" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="185.0" y="215" text-anchor="middle">QJs</text>
+<text class="t3 zr" x="185.0" y="230" text-anchor="middle">≤ 2</text></g>
+<g><title>QTs: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="209" y="197" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="231.0" y="215" text-anchor="middle">QTs</text>
+<text class="t3 zr" x="231.0" y="230" text-anchor="middle">≤ 2</text></g>
+<g><title>Q9s: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="255" y="197" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="277.0" y="215" text-anchor="middle">Q9s</text>
+<text class="t3 zr" x="277.0" y="230" text-anchor="middle">≤ 2</text></g>
+<g><title>Q8s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="301" y="197" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="323.0" y="215" text-anchor="middle">Q8s</text>
+<text class="t2 zr" x="323.0" y="230" text-anchor="middle">≤ 1</text></g>
+<g><title>Q7s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="347" y="197" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="369.0" y="215" text-anchor="middle">Q7s</text>
+<text class="t2 zr" x="369.0" y="230" text-anchor="middle">≤ 1</text></g>
+<g><title>Q6s: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="393" y="197" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="415.0" y="215" text-anchor="middle">Q6s</text>
+<text class="t1 zr" x="415.0" y="230" text-anchor="middle">0</text></g>
+<g><title>Q5s: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="439" y="197" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="461.0" y="215" text-anchor="middle">Q5s</text>
+<text class="t1 zr" x="461.0" y="230" text-anchor="middle">0</text></g>
+<g><title>Q4s: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="485" y="197" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="507.0" y="215" text-anchor="middle">Q4s</text>
+<text class="t1 zr" x="507.0" y="230" text-anchor="middle">0</text></g>
+<g><title>Q3s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="197" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="223" text-anchor="middle">Q3s</text></g>
+<g><title>Q2s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="197" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="223" text-anchor="middle">Q2s</text></g>
+<g><title>AJo: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="243" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="261" text-anchor="middle">AJo</text>
+<text class="t4 zr" x="47.0" y="276" text-anchor="middle">4x</text></g>
+<g><title>KJo: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="71" y="243" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="93.0" y="261" text-anchor="middle">KJo</text>
+<text class="t3 zr" x="93.0" y="276" text-anchor="middle">≤ 2</text></g>
+<g><title>QJo: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="117" y="243" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="139.0" y="261" text-anchor="middle">QJo</text>
+<text class="t2 zr" x="139.0" y="276" text-anchor="middle">≤ 1</text></g>
+<g><title>JJ: always 4x (basic strategy: 4x)</title><rect class="f4" x="163" y="243" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="185.0" y="261" text-anchor="middle">JJ</text>
+<text class="t4 zr" x="185.0" y="276" text-anchor="middle">4x</text></g>
+<g><title>JTs: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="209" y="243" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="231.0" y="261" text-anchor="middle">JTs</text>
+<text class="t2 zr" x="231.0" y="276" text-anchor="middle">≤ 1</text></g>
+<g><title>J9s: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="255" y="243" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="277.0" y="261" text-anchor="middle">J9s</text>
+<text class="t2 zr" x="277.0" y="276" text-anchor="middle">≤ 1</text></g>
+<g><title>J8s: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="301" y="243" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="323.0" y="261" text-anchor="middle">J8s</text>
+<text class="t1 zr" x="323.0" y="276" text-anchor="middle">0</text></g>
+<g><title>J7s: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="347" y="243" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="369.0" y="261" text-anchor="middle">J7s</text>
+<text class="t1 zr" x="369.0" y="276" text-anchor="middle">0</text></g>
+<g><title>J6s: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="243" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="269" text-anchor="middle">J6s</text></g>
+<g><title>J5s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="243" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="269" text-anchor="middle">J5s</text></g>
+<g><title>J4s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="243" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="269" text-anchor="middle">J4s</text></g>
+<g><title>J3s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="243" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="269" text-anchor="middle">J3s</text></g>
+<g><title>J2s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="243" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="269" text-anchor="middle">J2s</text></g>
+<g><title>ATo: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="289" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="307" text-anchor="middle">ATo</text>
+<text class="t4 zr" x="47.0" y="322" text-anchor="middle">4x</text></g>
+<g><title>KTo: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="71" y="289" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="93.0" y="307" text-anchor="middle">KTo</text>
+<text class="t3 zr" x="93.0" y="322" text-anchor="middle">≤ 2</text></g>
+<g><title>QTo: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="117" y="289" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="139.0" y="307" text-anchor="middle">QTo</text>
+<text class="t2 zr" x="139.0" y="322" text-anchor="middle">≤ 1</text></g>
+<g><title>JTo: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="163" y="289" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="185.0" y="307" text-anchor="middle">JTo</text>
+<text class="t2 zr" x="185.0" y="322" text-anchor="middle">≤ 1</text></g>
+<g><title>TT: always 4x (basic strategy: 4x)</title><rect class="f4" x="209" y="289" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="231.0" y="307" text-anchor="middle">TT</text>
+<text class="t4 zr" x="231.0" y="322" text-anchor="middle">4x</text></g>
+<g><title>T9s: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="255" y="289" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="277.0" y="307" text-anchor="middle">T9s</text>
+<text class="t1 zr" x="277.0" y="322" text-anchor="middle">0</text></g>
+<g><title>T8s: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="301" y="289" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="323.0" y="307" text-anchor="middle">T8s</text>
+<text class="t1 zr" x="323.0" y="322" text-anchor="middle">0</text></g>
+<g><title>T7s: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="315" text-anchor="middle">T7s</text></g>
+<g><title>T6s: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="315" text-anchor="middle">T6s</text></g>
+<g><title>T5s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="315" text-anchor="middle">T5s</text></g>
+<g><title>T4s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="315" text-anchor="middle">T4s</text></g>
+<g><title>T3s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="315" text-anchor="middle">T3s</text></g>
+<g><title>T2s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="289" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="315" text-anchor="middle">T2s</text></g>
+<g><title>A9o: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="335" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="353" text-anchor="middle">A9o</text>
+<text class="t4 zr" x="47.0" y="368" text-anchor="middle">4x</text></g>
+<g><title>K9o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="71" y="335" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="93.0" y="353" text-anchor="middle">K9o</text>
+<text class="t3 zr" x="93.0" y="368" text-anchor="middle">≤ 2</text></g>
+<g><title>Q9o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="117" y="335" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="139.0" y="353" text-anchor="middle">Q9o</text>
+<text class="t2 zr" x="139.0" y="368" text-anchor="middle">≤ 1</text></g>
+<g><title>J9o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="163" y="335" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="185.0" y="353" text-anchor="middle">J9o</text>
+<text class="t1 zr" x="185.0" y="368" text-anchor="middle">0</text></g>
+<g><title>T9o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="209" y="335" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="231.0" y="353" text-anchor="middle">T9o</text>
+<text class="t1 zr" x="231.0" y="368" text-anchor="middle">0</text></g>
+<g><title>99: always 4x (basic strategy: 4x)</title><rect class="f4" x="255" y="335" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="277.0" y="353" text-anchor="middle">99</text>
+<text class="t4 zr" x="277.0" y="368" text-anchor="middle">4x</text></g>
+<g><title>98s: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="361" text-anchor="middle">98s</text></g>
+<g><title>97s: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="361" text-anchor="middle">97s</text></g>
+<g><title>96s: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="361" text-anchor="middle">96s</text></g>
+<g><title>95s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="361" text-anchor="middle">95s</text></g>
+<g><title>94s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="361" text-anchor="middle">94s</text></g>
+<g><title>93s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="361" text-anchor="middle">93s</text></g>
+<g><title>92s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="335" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="361" text-anchor="middle">92s</text></g>
+<g><title>A8o: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="381" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="399" text-anchor="middle">A8o</text>
+<text class="t4 zr" x="47.0" y="414" text-anchor="middle">4x</text></g>
+<g><title>K8o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="71" y="381" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="93.0" y="399" text-anchor="middle">K8o</text>
+<text class="t2 zr" x="93.0" y="414" text-anchor="middle">≤ 1</text></g>
+<g><title>Q8o: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="117" y="381" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="139.0" y="399" text-anchor="middle">Q8o</text>
+<text class="t1 zr" x="139.0" y="414" text-anchor="middle">0</text></g>
+<g><title>J8o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="163" y="381" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="185.0" y="399" text-anchor="middle">J8o</text>
+<text class="t1 zr" x="185.0" y="414" text-anchor="middle">0</text></g>
+<g><title>T8o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="407" text-anchor="middle">T8o</text></g>
+<g><title>98o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="407" text-anchor="middle">98o</text></g>
+<g><title>88: always 4x (basic strategy: 4x)</title><rect class="f4" x="301" y="381" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="323.0" y="399" text-anchor="middle">88</text>
+<text class="t4 zr" x="323.0" y="414" text-anchor="middle">4x</text></g>
+<g><title>87s: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="407" text-anchor="middle">87s</text></g>
+<g><title>86s: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="407" text-anchor="middle">86s</text></g>
+<g><title>85s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="407" text-anchor="middle">85s</text></g>
+<g><title>84s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="407" text-anchor="middle">84s</text></g>
+<g><title>83s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="407" text-anchor="middle">83s</text></g>
+<g><title>82s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="381" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="407" text-anchor="middle">82s</text></g>
+<g><title>A7o: always 4x (basic strategy: 4x)</title><rect class="f4" x="25" y="427" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="47.0" y="445" text-anchor="middle">A7o</text>
+<text class="t4 zr" x="47.0" y="460" text-anchor="middle">4x</text></g>
+<g><title>K7o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="71" y="427" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="93.0" y="445" text-anchor="middle">K7o</text>
+<text class="t2 zr" x="93.0" y="460" text-anchor="middle">≤ 1</text></g>
+<g><title>Q7o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="117" y="427" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="139.0" y="445" text-anchor="middle">Q7o</text>
+<text class="t1 zr" x="139.0" y="460" text-anchor="middle">0</text></g>
+<g><title>J7o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="453" text-anchor="middle">J7o</text></g>
+<g><title>T7o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="453" text-anchor="middle">T7o</text></g>
+<g><title>97o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="453" text-anchor="middle">97o</text></g>
+<g><title>87o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="453" text-anchor="middle">87o</text></g>
+<g><title>77: always 4x (basic strategy: 4x)</title><rect class="f4" x="347" y="427" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="369.0" y="445" text-anchor="middle">77</text>
+<text class="t4 zr" x="369.0" y="460" text-anchor="middle">4x</text></g>
+<g><title>76s: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="453" text-anchor="middle">76s</text></g>
+<g><title>75s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="453" text-anchor="middle">75s</text></g>
+<g><title>74s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="453" text-anchor="middle">74s</text></g>
+<g><title>73s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="453" text-anchor="middle">73s</text></g>
+<g><title>72s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="427" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="453" text-anchor="middle">72s</text></g>
+<g><title>A6o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="473" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="47.0" y="491" text-anchor="middle">A6o</text>
+<text class="t3 zr" x="47.0" y="506" text-anchor="middle">≤ 2</text></g>
+<g><title>K6o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="71" y="473" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="93.0" y="491" text-anchor="middle">K6o</text>
+<text class="t2 zr" x="93.0" y="506" text-anchor="middle">≤ 1</text></g>
+<g><title>Q6o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="117" y="473" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="139.0" y="491" text-anchor="middle">Q6o</text>
+<text class="t1 zr" x="139.0" y="506" text-anchor="middle">0</text></g>
+<g><title>J6o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="499" text-anchor="middle">J6o</text></g>
+<g><title>T6o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="499" text-anchor="middle">T6o</text></g>
+<g><title>96o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="499" text-anchor="middle">96o</text></g>
+<g><title>86o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="499" text-anchor="middle">86o</text></g>
+<g><title>76o: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="499" text-anchor="middle">76o</text></g>
+<g><title>66: always 4x (basic strategy: 4x)</title><rect class="f4" x="393" y="473" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="415.0" y="491" text-anchor="middle">66</text>
+<text class="t4 zr" x="415.0" y="506" text-anchor="middle">4x</text></g>
+<g><title>65s: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="499" text-anchor="middle">65s</text></g>
+<g><title>64s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="499" text-anchor="middle">64s</text></g>
+<g><title>63s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="499" text-anchor="middle">63s</text></g>
+<g><title>62s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="473" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="499" text-anchor="middle">62s</text></g>
+<g><title>A5o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="519" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="47.0" y="537" text-anchor="middle">A5o</text>
+<text class="t3 zr" x="47.0" y="552" text-anchor="middle">≤ 2</text></g>
+<g><title>K5o: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="71" y="519" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="93.0" y="537" text-anchor="middle">K5o</text>
+<text class="t1 zr" x="93.0" y="552" text-anchor="middle">0</text></g>
+<g><title>Q5o: never 4x (basic strategy: check)</title><rect class="f0" x="117" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="139.0" y="545" text-anchor="middle">Q5o</text></g>
+<g><title>J5o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="545" text-anchor="middle">J5o</text></g>
+<g><title>T5o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="545" text-anchor="middle">T5o</text></g>
+<g><title>95o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="545" text-anchor="middle">95o</text></g>
+<g><title>85o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="545" text-anchor="middle">85o</text></g>
+<g><title>75o: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="545" text-anchor="middle">75o</text></g>
+<g><title>65o: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="545" text-anchor="middle">65o</text></g>
+<g><title>55: always 4x (basic strategy: 4x)</title><rect class="f4" x="439" y="519" width="44" height="44" rx="3"/>
+<text class="t4 zh" x="461.0" y="537" text-anchor="middle">55</text>
+<text class="t4 zr" x="461.0" y="552" text-anchor="middle">4x</text></g>
+<g><title>54s: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="545" text-anchor="middle">54s</text></g>
+<g><title>53s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="545" text-anchor="middle">53s</text></g>
+<g><title>52s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="519" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="545" text-anchor="middle">52s</text></g>
+<g><title>A4o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="565" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="47.0" y="583" text-anchor="middle">A4o</text>
+<text class="t3 zr" x="47.0" y="598" text-anchor="middle">≤ 2</text></g>
+<g><title>K4o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="71" y="565" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="93.0" y="583" text-anchor="middle">K4o</text>
+<text class="t1 zr" x="93.0" y="598" text-anchor="middle">0</text></g>
+<g><title>Q4o: never 4x (basic strategy: check)</title><rect class="f0" x="117" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="139.0" y="591" text-anchor="middle">Q4o</text></g>
+<g><title>J4o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="591" text-anchor="middle">J4o</text></g>
+<g><title>T4o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="591" text-anchor="middle">T4o</text></g>
+<g><title>94o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="591" text-anchor="middle">94o</text></g>
+<g><title>84o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="591" text-anchor="middle">84o</text></g>
+<g><title>74o: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="591" text-anchor="middle">74o</text></g>
+<g><title>64o: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="591" text-anchor="middle">64o</text></g>
+<g><title>54o: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="591" text-anchor="middle">54o</text></g>
+<g><title>44: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="485" y="565" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="507.0" y="583" text-anchor="middle">44</text>
+<text class="t2 zr" x="507.0" y="598" text-anchor="middle">≤ 1</text></g>
+<g><title>43s: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="591" text-anchor="middle">43s</text></g>
+<g><title>42s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="565" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="591" text-anchor="middle">42s</text></g>
+<g><title>A3o: 4x with at most 2 dead own cards (basic strategy: 4x)</title><rect class="f3" x="25" y="611" width="44" height="44" rx="3"/>
+<text class="t3 zh" x="47.0" y="629" text-anchor="middle">A3o</text>
+<text class="t3 zr" x="47.0" y="644" text-anchor="middle">≤ 2</text></g>
+<g><title>K3o: 4x only if none of your ranks is dead (basic strategy: check)</title><rect class="f1" x="71" y="611" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="93.0" y="629" text-anchor="middle">K3o</text>
+<text class="t1 zr" x="93.0" y="644" text-anchor="middle">0</text></g>
+<g><title>Q3o: never 4x (basic strategy: check)</title><rect class="f0" x="117" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="139.0" y="637" text-anchor="middle">Q3o</text></g>
+<g><title>J3o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="637" text-anchor="middle">J3o</text></g>
+<g><title>T3o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="637" text-anchor="middle">T3o</text></g>
+<g><title>93o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="637" text-anchor="middle">93o</text></g>
+<g><title>83o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="637" text-anchor="middle">83o</text></g>
+<g><title>73o: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="637" text-anchor="middle">73o</text></g>
+<g><title>63o: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="637" text-anchor="middle">63o</text></g>
+<g><title>53o: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="637" text-anchor="middle">53o</text></g>
+<g><title>43o: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="637" text-anchor="middle">43o</text></g>
+<g><title>33: 4x only if none of your ranks is dead (basic strategy: 4x)</title><rect class="f1" x="531" y="611" width="44" height="44" rx="3"/>
+<text class="t1 zh" x="553.0" y="629" text-anchor="middle">33</text>
+<text class="t1 zr" x="553.0" y="644" text-anchor="middle">0</text></g>
+<g><title>32s: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="611" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="637" text-anchor="middle">32s</text></g>
+<g><title>A2o: 4x with at most 1 dead own card (basic strategy: 4x)</title><rect class="f2" x="25" y="657" width="44" height="44" rx="3"/>
+<text class="t2 zh" x="47.0" y="675" text-anchor="middle">A2o</text>
+<text class="t2 zr" x="47.0" y="690" text-anchor="middle">≤ 1</text></g>
+<g><title>K2o: never 4x (basic strategy: check)</title><rect class="f0" x="71" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="93.0" y="683" text-anchor="middle">K2o</text></g>
+<g><title>Q2o: never 4x (basic strategy: check)</title><rect class="f0" x="117" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="139.0" y="683" text-anchor="middle">Q2o</text></g>
+<g><title>J2o: never 4x (basic strategy: check)</title><rect class="f0" x="163" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="185.0" y="683" text-anchor="middle">J2o</text></g>
+<g><title>T2o: never 4x (basic strategy: check)</title><rect class="f0" x="209" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="231.0" y="683" text-anchor="middle">T2o</text></g>
+<g><title>92o: never 4x (basic strategy: check)</title><rect class="f0" x="255" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="277.0" y="683" text-anchor="middle">92o</text></g>
+<g><title>82o: never 4x (basic strategy: check)</title><rect class="f0" x="301" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="323.0" y="683" text-anchor="middle">82o</text></g>
+<g><title>72o: never 4x (basic strategy: check)</title><rect class="f0" x="347" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="369.0" y="683" text-anchor="middle">72o</text></g>
+<g><title>62o: never 4x (basic strategy: check)</title><rect class="f0" x="393" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="415.0" y="683" text-anchor="middle">62o</text></g>
+<g><title>52o: never 4x (basic strategy: check)</title><rect class="f0" x="439" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="461.0" y="683" text-anchor="middle">52o</text></g>
+<g><title>42o: never 4x (basic strategy: check)</title><rect class="f0" x="485" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="507.0" y="683" text-anchor="middle">42o</text></g>
+<g><title>32o: never 4x (basic strategy: check)</title><rect class="f0" x="531" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="553.0" y="683" text-anchor="middle">32o</text></g>
+<g><title>22: never 4x (basic strategy: check)</title><rect class="f0" x="577" y="657" width="44" height="44" rx="3"/>
+<text class="t0 zh" x="599.0" y="683" text-anchor="middle">22</text></g>
+<line class="rahmen" x1="24" y1="104" x2="70" y2="104"/>
+<line class="rahmen" x1="24" y1="104" x2="24" y2="150"/>
+<line class="rahmen" x1="70" y1="104" x2="116" y2="104"/>
+<line class="rahmen" x1="116" y1="104" x2="162" y2="104"/>
+<line class="rahmen" x1="162" y1="104" x2="208" y2="104"/>
+<line class="rahmen" x1="208" y1="104" x2="254" y2="104"/>
+<line class="rahmen" x1="254" y1="104" x2="300" y2="104"/>
+<line class="rahmen" x1="300" y1="104" x2="346" y2="104"/>
+<line class="rahmen" x1="346" y1="104" x2="392" y2="104"/>
+<line class="rahmen" x1="392" y1="104" x2="438" y2="104"/>
+<line class="rahmen" x1="438" y1="104" x2="484" y2="104"/>
+<line class="rahmen" x1="484" y1="104" x2="530" y2="104"/>
+<line class="rahmen" x1="530" y1="104" x2="576" y2="104"/>
+<line class="rahmen" x1="576" y1="104" x2="622" y2="104"/>
+<line class="rahmen" x1="622" y1="104" x2="622" y2="150"/>
+<line class="rahmen" x1="24" y1="150" x2="24" y2="196"/>
+<line class="rahmen" x1="438" y1="196" x2="484" y2="196"/>
+<line class="rahmen" x1="484" y1="196" x2="530" y2="196"/>
+<line class="rahmen" x1="530" y1="196" x2="576" y2="196"/>
+<line class="rahmen" x1="576" y1="196" x2="622" y2="196"/>
+<line class="rahmen" x1="622" y1="150" x2="622" y2="196"/>
+<line class="rahmen" x1="24" y1="196" x2="24" y2="242"/>
+<line class="rahmen" x1="346" y1="242" x2="392" y2="242"/>
+<line class="rahmen" x1="392" y1="242" x2="438" y2="242"/>
+<line class="rahmen" x1="438" y1="196" x2="438" y2="242"/>
+<line class="rahmen" x1="24" y1="242" x2="24" y2="288"/>
+<line class="rahmen" x1="254" y1="288" x2="300" y2="288"/>
+<line class="rahmen" x1="300" y1="288" x2="346" y2="288"/>
+<line class="rahmen" x1="346" y1="242" x2="346" y2="288"/>
+<line class="rahmen" x1="24" y1="288" x2="24" y2="334"/>
+<line class="rahmen" x1="162" y1="334" x2="208" y2="334"/>
+<line class="rahmen" x1="208" y1="334" x2="254" y2="334"/>
+<line class="rahmen" x1="254" y1="288" x2="254" y2="334"/>
+<line class="rahmen" x1="24" y1="334" x2="24" y2="380"/>
+<line class="rahmen" x1="162" y1="334" x2="162" y2="380"/>
+<line class="rahmen" x1="254" y1="334" x2="300" y2="334"/>
+<line class="rahmen" x1="254" y1="380" x2="300" y2="380"/>
+<line class="rahmen" x1="254" y1="334" x2="254" y2="380"/>
+<line class="rahmen" x1="300" y1="334" x2="300" y2="380"/>
+<line class="rahmen" x1="24" y1="380" x2="24" y2="426"/>
+<line class="rahmen" x1="116" y1="426" x2="162" y2="426"/>
+<line class="rahmen" x1="162" y1="380" x2="162" y2="426"/>
+<line class="rahmen" x1="300" y1="380" x2="346" y2="380"/>
+<line class="rahmen" x1="300" y1="426" x2="346" y2="426"/>
+<line class="rahmen" x1="300" y1="380" x2="300" y2="426"/>
+<line class="rahmen" x1="346" y1="380" x2="346" y2="426"/>
+<line class="rahmen" x1="24" y1="426" x2="24" y2="472"/>
+<line class="rahmen" x1="116" y1="426" x2="116" y2="472"/>
+<line class="rahmen" x1="346" y1="426" x2="392" y2="426"/>
+<line class="rahmen" x1="346" y1="472" x2="392" y2="472"/>
+<line class="rahmen" x1="346" y1="426" x2="346" y2="472"/>
+<line class="rahmen" x1="392" y1="426" x2="392" y2="472"/>
+<line class="rahmen" x1="24" y1="472" x2="24" y2="518"/>
+<line class="rahmen" x1="116" y1="472" x2="116" y2="518"/>
+<line class="rahmen" x1="392" y1="472" x2="438" y2="472"/>
+<line class="rahmen" x1="392" y1="518" x2="438" y2="518"/>
+<line class="rahmen" x1="392" y1="472" x2="392" y2="518"/>
+<line class="rahmen" x1="438" y1="472" x2="438" y2="518"/>
+<line class="rahmen" x1="24" y1="518" x2="24" y2="564"/>
+<line class="rahmen" x1="70" y1="564" x2="116" y2="564"/>
+<line class="rahmen" x1="116" y1="518" x2="116" y2="564"/>
+<line class="rahmen" x1="438" y1="518" x2="484" y2="518"/>
+<line class="rahmen" x1="438" y1="564" x2="484" y2="564"/>
+<line class="rahmen" x1="438" y1="518" x2="438" y2="564"/>
+<line class="rahmen" x1="484" y1="518" x2="484" y2="564"/>
+<line class="rahmen" x1="24" y1="564" x2="24" y2="610"/>
+<line class="rahmen" x1="70" y1="564" x2="70" y2="610"/>
+<line class="rahmen" x1="484" y1="564" x2="530" y2="564"/>
+<line class="rahmen" x1="484" y1="610" x2="530" y2="610"/>
+<line class="rahmen" x1="484" y1="564" x2="484" y2="610"/>
+<line class="rahmen" x1="530" y1="564" x2="530" y2="610"/>
+<line class="rahmen" x1="24" y1="610" x2="24" y2="656"/>
+<line class="rahmen" x1="70" y1="610" x2="70" y2="656"/>
+<line class="rahmen" x1="530" y1="610" x2="576" y2="610"/>
+<line class="rahmen" x1="530" y1="656" x2="576" y2="656"/>
+<line class="rahmen" x1="530" y1="610" x2="530" y2="656"/>
+<line class="rahmen" x1="576" y1="610" x2="576" y2="656"/>
+<line class="rahmen" x1="24" y1="702" x2="70" y2="702"/>
+<line class="rahmen" x1="24" y1="656" x2="24" y2="702"/>
+<line class="rahmen" x1="70" y1="656" x2="70" y2="702"/>
+<text class="ink2 st" x="24" y="726">Upper right suited, lower left offsuit, diagonal pairs. Number = most dead own cards that still allow 4x.</text>
+<text class="ink h" x="654" y="116">House edge in % of the ante</text>
+<text class="ink2 st" x="654" y="142">By hand, no visible cards (exact)</text>
+<path class="sn" d="M654,148 h226.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-226.0 z"><title>By hand, no visible cards (exact): house edge 2.34 %</title></path>
+<text class="ink lab" x="892.0" y="161">2.34 %</text>
+<text class="ink2 st" x="654" y="188">By hand: this chart + rules below</text>
+<path class="s1" d="M654,194 h179.4 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-179.4 z"><title>By hand: this chart + rules below: house edge 1.86 %, standard error 0.003</title></path>
+<text class="ink lab" x="845.4" y="207">1.86 %</text>
+<text class="ink2 st" x="654" y="234">By hand: counting rule + rules below</text>
+<path class="s1" d="M654,240 h179.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-179.9 z"><title>By hand: counting rule + rules below: house edge 1.87 %, standard error 0.003</title></path>
+<text class="ink lab" x="845.9" y="253">1.87 %</text>
+<text class="ink2 st" x="654" y="280">Computer: exact basic strategy</text>
+<path class="sn" d="M654,286 h211.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-211.0 z"><title>Computer: exact basic strategy: house edge 2.19 %</title></path>
+<text class="ink lab" x="877.0" y="299">2.19 %</text>
+<text class="ink2 st" x="654" y="326">Computer: all visible cards used</text>
+<path class="sn" d="M654,332 h147.9 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-147.9 z"><title>Computer: all visible cards used: house edge 1.54 %, standard error 0.022</title></path>
+<text class="ink lab" x="813.9" y="345">1.54 %</text>
+<text class="ink2 st" x="654" y="368">Simulator: 200 million rounds,</text>
+<text class="ink2 st" x="654" y="384">standard error 0.003 percentage points</text>
+<text class="ink h" x="654" y="424">Counting rule instead of the chart (king-high and lower)</text>
+<text class="ink st" x="654" y="443">Points = kicker value (2 to 13 for deuce to king)</text>
+<text class="ink st" x="670" y="462">+ dead higher cards</text>
+<text class="ink st" x="670" y="481">− 3 × dead own cards</text>
+<text class="ink st" x="670" y="500">+ 2 if suited</text>
+<text class="ink st" x="654" y="519">Raise 4x from this score:</text>
+<text class="ink st" x="670" y="538">king from 3,  queen from 7</text>
+<text class="ink st" x="670" y="557">jack from 10,  ten from 12</text>
+<text class="ink st" x="654" y="576">Pairs: with no dead own card 4x from 33,</text>
+<text class="ink st" x="670" y="595">with 1 dead from 44, with 2 dead from 55</text>
+<text class="ink st" x="654" y="614">Everything else as in basic strategy.</text>
+<text class="ink st" x="654" y="633">Ace-high: as in basic strategy (always 4x).</text>
+<line class="axis" x1="24" x2="970" y1="742" y2="742"/>
+<text class="ink h" x="24" y="764">Flop (only after checking preflop): bet 2x with</text>
+<text class="ink st" x="24" y="786">1. two pair or better (straights and flushes included) that uses at least one of your cards. With a</text>
+<text class="ink st" x="40" y="804">pair of deuces in your hand you need three of a kind or better.</text>
+<text class="ink st" x="24" y="822">2. a pair that uses one of your cards: a pocket pair other than 22, or one of your cards pairs a flop</text>
+<text class="ink st" x="40" y="840">card. Exception: if you pair the lowest flop card, all three flop cards share a suit and you hold</text>
+<text class="ink st" x="40" y="858">no card of that suit, check.</text>
+<text class="ink st" x="24" y="876">3. four to a flush that includes at least one of your cards, if at most 3 higher cards of that suit</text>
+<text class="ink st" x="40" y="894">are unseen (at most 4 if you also have a straight draw). Higher means higher than your highest</text>
+<text class="ink st" x="40" y="912">card of that suit. Unseen means neither in your hand nor on the flop; the other players' visible</text>
+<text class="ink st" x="40" y="930">cards do not count here.</text>
+<text class="ink2 st2" x="24" y="948">Example: you hold J♥ 5♣, flop A♥ 8♥ 3♥. Higher hearts: Q, K, A. The ace is on the flop, so 2 are</text>
+<text class="ink2 st2" x="24" y="966">unseen: bet 2x.</text>
+<text class="ink st" x="24" y="984">Otherwise check.</text>
+<text class="ink h" x="654" y="764">River (only after checking twice): bet 1x with</text>
+<text class="ink st" x="654" y="786">fewer than 18 live dealer outs, otherwise fold.</text>
+<text class="ink2 st2" x="654" y="804">Dealer out = a card that beats you if the dealer</text>
+<text class="ink2 st2" x="654" y="822">holds it together with the five board cards. Live =</text>
+<text class="ink2 st2" x="654" y="840">neither in your hand nor among the other players'</text>
+<text class="ink2 st2" x="654" y="858">visible cards.</text>
+<text class="ink2 st2" x="654" y="876">Example: you hold Q 4, board K 9 6 3 2 (no flush</text>
+<text class="ink2 st2" x="654" y="894">possible). Outs: every ace (4) and three each of the</text>
+<text class="ink2 st2" x="654" y="912">deuces, threes, sixes, nines and kings (15), 19 in</text>
+<text class="ink2 st2" x="654" y="930">all. At 4 players the threshold is 18: bet 1x only if</text>
+<text class="ink2 st2" x="654" y="948">at least 2 of these 19 cards are among the visible</text>
+<text class="ink2 st2" x="654" y="966">cards, otherwise fold.</text>
+<text class="ink2 st2" x="654" y="984">Without visible cards: bet 1x with fewer than 21</text>
+<text class="ink2 st2" x="654" y="1002">outs.</text>
+</svg>

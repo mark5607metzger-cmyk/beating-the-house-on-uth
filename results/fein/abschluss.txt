@@ -1,0 +1,478 @@
+Test 1: alle 5-Karten-Haende
+  Straight Flush            40  erwartet           40  ok
+  Vierling                 624  erwartet          624  ok
+  Full House              3744  erwartet         3744  ok
+  Flush                   5108  erwartet         5108  ok
+  Strasse                10200  erwartet        10200  ok
+  Drilling               54912  erwartet        54912  ok
+  Zwei Paare            123552  erwartet       123552  ok
+  Paar                 1098240  erwartet      1098240  ok
+  High Card            1302540  erwartet      1302540  ok
+Test 2: alle 7-Karten-Haende
+  Straight Flush         41584  erwartet        41584  ok
+  Vierling              224848  erwartet       224848  ok
+  Full House           3473184  erwartet      3473184  ok
+  Flush                4047644  erwartet      4047644  ok
+  Strasse              6180020  erwartet      6180020  ok
+  Drilling             6461620  erwartet      6461620  ok
+  Zwei Paare          31433400  erwartet     31433400  ok
+  Paar                58627800  erwartet     58627800  ok
+  High Card           23294460  erwartet     23294460  ok
+Test 3: 299999 Zufallsvergleiche gegen Referenz-Evaluator, Abweichungen: 0  ok
+
+ALLE TESTS BESTANDEN
+Kanonische Flops: 1755 (von 22100), Threads: 12
+  Flop 0 / 1755  Flop 100 / 1755  Flop 200 / 1755  Flop 300 / 1755  Flop 400 / 1755  Flop 500 / 1755  Flop 600 / 1755  Flop 700 / 1755  Flop 800 / 1755  Flop 900 / 1755  Flop 1000 / 1755  Flop 1100 / 1755  Flop 1200 / 1755  Flop 1300 / 1755  Flop 1400 / 1755  Flop 1500 / 1755  Flop 1600 / 1755  Flop 1700 / 1755  fertig.                
+
+Preflop-Strategie ('4' = 4x setzen, '.' = checken)
+Zeile/Spalte = Raenge; oberhalb der Diagonale suited, unterhalb offsuit
+
+    A K Q J T 9 8 7 6 5 4 3 2 
+  A 4 4 4 4 4 4 4 4 4 4 4 4 4 
+  K 4 4 4 4 4 4 4 4 4 4 4 4 4 
+  Q 4 4 4 4 4 4 4 4 4 . . . . 
+  J 4 4 4 4 4 4 4 . . . . . . 
+  T 4 4 4 4 4 . . . . . . . . 
+  9 4 4 4 . . 4 . . . . . . . 
+  8 4 4 4 . . . 4 . . . . . . 
+  7 4 4 . . . . . 4 . . . . . 
+  6 4 4 . . . . . . 4 . . . . 
+  5 4 4 . . . . . . . 4 . . . 
+  4 4 . . . . . . . . . 4 . . 
+  3 4 . . . . . . . . . . 4 . 
+  2 4 . . . . . . . . . . . . 
+
+Ergebnis (optimale Strategie, keine Zusatzinformation)
+  Erwartungswert je Hand:        -0.021850 Antes
+  Hausvorteil (bezogen auf Ante): 2.1850 %
+  Durchschnittlicher Einsatz:     4.1522 Antes
+  Element of Risk:                0.5262 %
+  Zum Vergleich: nie 4x preflop:  -0.154968 Antes
+
+Haeufigkeiten
+  4x preflop:  37.71 %
+  2x Flop:     21.28 %
+  1x River:    21.82 %
+  Fold:        19.19 %
+
+Preflop-Tabelle gespeichert in results/baseline_preflop.csv
+BASELINE IDENTISCH
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.0 s)
+  1 / 13 Verteilungen  2 / 13 Verteilungen  3 / 13 Verteilungen  4 / 13 Verteilungen  5 / 13 Verteilungen  6 / 13 Verteilungen  7 / 13 Verteilungen  8 / 13 Verteilungen  9 / 13 Verteilungen  10 / 13 Verteilungen  11 / 13 Verteilungen  12 / 13 Verteilungen  13 / 13 Verteilungen                                   Pflichttest n = 1: 13 Startklassen, je eine Hand, exakter Vergleich mit Phase 2
+  4x- und Check-Werte identisch mit Phase 2, Gewinn exakt null: 13 von 13 Klassen
+  Laufzeit 50.7 s, im Mittel 28.2 s je Verteilung und Kern
+TEST BESTANDEN
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (31.2 s)
+Pruefung n = 6, seed 3: schneller Solver 5.1 s, jetzt naive Enumeration ...
+  Spieler  1 7h 3s: Basis -0.778685  informiert -0.778307  Gewinn 0.000377  Check nach Regeln -0.784367 / -0.793566  ok
+  Spieler  2 4h 6c: Basis -0.527558  informiert -0.527184  Gewinn 0.000375  Check nach Regeln -0.532703 / -0.543411  ok
+  Spieler  3 4s Qh: Basis -0.596495  informiert -0.587179  Gewinn 0.009316  Check nach Regeln -0.600239 / -0.591689  ok
+  Spieler  4 9c Qs: Basis -0.351173  informiert -0.249668  Gewinn 0.101506  Check nach Regeln -0.259546 / -0.257314  ok
+  Spieler  5 Js 7s: Basis -0.105387  informiert -0.102319  Gewinn 0.003067  Check nach Regeln -0.105612 / -0.106524  ok
+  Spieler  6 8h 9d: Basis -0.271816  informiert -0.269002  Gewinn 0.002815  Check nach Regeln -0.275037 / -0.278028  ok
+  naive Enumeration: 36.3 s
+  Flop-Tabelle der Basisstrategie: 100 von 100 Stichproben stimmen mit direkter Rechnung
+PRUEFUNG BESTANDEN
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (31.5 s)
+Pruefung n = 10, seed 7: schneller Solver 1.2 s, jetzt naive Enumeration ...
+  Spieler  1 9d 9h: Basis +1.999300  informiert +1.999300  Gewinn 0.000000  Check nach Regeln +1.107291 / +1.106918  ok
+  Spieler  2 2c 5s: Basis -0.426467  informiert -0.424074  Gewinn 0.002393  Check nach Regeln -0.427329 / -0.472935  ok
+  Spieler  3 Td 7s: Basis +0.230003  informiert +0.377104  Gewinn 0.147101  Check nach Regeln +0.229954 / +0.210770  ok
+  Spieler  4 4d 5d: Basis +0.418929  informiert +0.423023  Gewinn 0.004095  Check nach Regeln +0.416636 / +0.379718  ok
+  Spieler  5 Qs Jd: Basis +0.462172  informiert +0.462172  Gewinn 0.000000  Check nach Regeln +0.175510 / +0.163069  ok
+  Spieler  6 3h 9c: Basis -0.618252  informiert -0.612098  Gewinn 0.006154  Check nach Regeln -0.619327 / -0.661077  ok
+  Spieler  7 6s Ks: Basis +0.271596  informiert +0.271596  Gewinn 0.000000  Check nach Regeln +0.068610 / +0.053423  ok
+  Spieler  8 6c As: Basis +0.590953  informiert +0.590953  Gewinn 0.000000  Check nach Regeln +0.192784 / +0.192070  ok
+  Spieler  9 8h Js: Basis -0.227312  informiert -0.222525  Gewinn 0.004787  Check nach Regeln -0.230911 / -0.265711  ok
+  Spieler 10 Jh 6h: Basis -0.547809  informiert -0.541461  Gewinn 0.006349  Check nach Regeln -0.548387 / -0.590938  ok
+  naive Enumeration: 15.9 s
+  Flop-Tabelle der Basisstrategie: 100 von 100 Stichproben stimmen mit direkter Rechnung
+PRUEFUNG BESTANDEN
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (31.2 s)
+Pruefung n = 10, seed 8: schneller Solver 1.2 s, jetzt naive Enumeration ...
+  Spieler  1 Qc 5c: Basis +0.087974  informiert +0.187317  Gewinn 0.099343  Check nach Regeln +0.085762 / +0.073219  ok
+  Spieler  2 Td Kd: Basis +0.116375  informiert +0.116375  Gewinn 0.000000  Check nach Regeln -0.050969 / -0.057889  ok
+  Spieler  3 Jh 2s: Basis -0.405944  informiert -0.398439  Gewinn 0.007506  Check nach Regeln -0.403446 / -0.442500  ok
+  Spieler  4 4c Qd: Basis -0.503359  informiert -0.492635  Gewinn 0.010724  Check nach Regeln -0.507472 / -0.530141  ok
+  Spieler  5 Kc Jc: Basis +0.570085  informiert +0.570085  Gewinn 0.000000  Check nach Regeln +0.265705 / +0.257917  ok
+  Spieler  6 As 9d: Basis +1.329446  informiert +1.329446  Gewinn 0.000000  Check nach Regeln +0.620652 / +0.619167  ok
+  Spieler  7 Ad 4d: Basis -0.178880  informiert -0.178880  Gewinn 0.000000  Check nach Regeln -0.211468 / -0.219183  ok
+  Spieler  8 7d Ts: Basis +0.305131  informiert +0.566887  Gewinn 0.261756  Check nach Regeln +0.306032 / +0.305368  ok
+  Spieler  9 5h Kh: Basis +0.096803  informiert +0.096803  Gewinn 0.000000  Check nach Regeln +0.009221 / +0.003845  ok
+  Spieler 10 4h 2d: Basis -1.029068  informiert -1.020393  Gewinn 0.008675  Check nach Regeln -1.028265 / -1.055168  ok
+  naive Enumeration: 16.2 s
+  Flop-Tabelle der Basisstrategie: 100 von 100 Stichproben stimmen mit direkter Rechnung
+PRUEFUNG BESTANDEN
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.1 s)
+  1 / 169 Verteilungen  2 / 169 Verteilungen  3 / 169 Verteilungen  4 / 169 Verteilungen  5 / 169 Verteilungen  6 / 169 Verteilungen  7 / 169 Verteilungen  8 / 169 Verteilungen  9 / 169 Verteilungen  10 / 169 Verteilungen  11 / 169 Verteilungen  12 / 169 Verteilungen  13 / 169 Verteilungen  14 / 169 Verteilungen  15 / 169 Verteilungen  16 / 169 Verteilungen  17 / 169 Verteilungen  18 / 169 Verteilungen  19 / 169 Verteilungen  20 / 169 Verteilungen  21 / 169 Verteilungen  22 / 169 Verteilungen  23 / 169 Verteilungen  24 / 169 Verteilungen  25 / 169 Verteilungen  26 / 169 Verteilungen  27 / 169 Verteilungen  28 / 169 Verteilungen  29 / 169 Verteilungen  30 / 169 Verteilungen  31 / 169 Verteilungen  32 / 169 Verteilungen  33 / 169 Verteilungen  34 / 169 Verteilungen  35 / 169 Verteilungen  36 / 169 Verteilungen  37 / 169 Verteilungen  38 / 169 Verteilungen  39 / 169 Verteilungen  40 / 169 Verteilungen  41 / 169 Verteilungen  42 / 169 Verteilungen  43 / 169 Verteilungen  44 / 169 Verteilungen  45 / 169 Verteilungen  46 / 169 Verteilungen  47 / 169 Verteilungen  48 / 169 Verteilungen  49 / 169 Verteilungen  50 / 169 Verteilungen  51 / 169 Verteilungen  52 / 169 Verteilungen  53 / 169 Verteilungen  54 / 169 Verteilungen  55 / 169 Verteilungen  56 / 169 Verteilungen  57 / 169 Verteilungen  58 / 169 Verteilungen  59 / 169 Verteilungen  60 / 169 Verteilungen  61 / 169 Verteilungen  62 / 169 Verteilungen  63 / 169 Verteilungen  64 / 169 Verteilungen  65 / 169 Verteilungen  66 / 169 Verteilungen  67 / 169 Verteilungen  68 / 169 Verteilungen  69 / 169 Verteilungen  70 / 169 Verteilungen  71 / 169 Verteilungen  72 / 169 Verteilungen  73 / 169 Verteilungen  74 / 169 Verteilungen  75 / 169 Verteilungen  76 / 169 Verteilungen  77 / 169 Verteilungen  78 / 169 Verteilungen  79 / 169 Verteilungen  80 / 169 Verteilungen  81 / 169 Verteilungen  82 / 169 Verteilungen  83 / 169 Verteilungen  84 / 169 Verteilungen  85 / 169 Verteilungen  86 / 169 Verteilungen  87 / 169 Verteilungen  88 / 169 Verteilungen  89 / 169 Verteilungen  90 / 169 Verteilungen  91 / 169 Verteilungen  92 / 169 Verteilungen  93 / 169 Verteilungen  94 / 169 Verteilungen  95 / 169 Verteilungen  96 / 169 Verteilungen  97 / 169 Verteilungen  98 / 169 Verteilungen  99 / 169 Verteilungen  100 / 169 Verteilungen  101 / 169 Verteilungen  102 / 169 Verteilungen  103 / 169 Verteilungen  104 / 169 Verteilungen  105 / 169 Verteilungen  106 / 169 Verteilungen  107 / 169 Verteilungen  108 / 169 Verteilungen  109 / 169 Verteilungen  110 / 169 Verteilungen  111 / 169 Verteilungen  112 / 169 Verteilungen  113 / 169 Verteilungen  114 / 169 Verteilungen  115 / 169 Verteilungen  116 / 169 Verteilungen  117 / 169 Verteilungen  118 / 169 Verteilungen  119 / 169 Verteilungen  120 / 169 Verteilungen  121 / 169 Verteilungen  122 / 169 Verteilungen  123 / 169 Verteilungen  124 / 169 Verteilungen  125 / 169 Verteilungen  126 / 169 Verteilungen  127 / 169 Verteilungen  128 / 169 Verteilungen  129 / 169 Verteilungen  130 / 169 Verteilungen  131 / 169 Verteilungen  132 / 169 Verteilungen  133 / 169 Verteilungen  134 / 169 Verteilungen  135 / 169 Verteilungen  136 / 169 Verteilungen  137 / 169 Verteilungen  138 / 169 Verteilungen  139 / 169 Verteilungen  140 / 169 Verteilungen  141 / 169 Verteilungen  142 / 169 Verteilungen  143 / 169 Verteilungen  144 / 169 Verteilungen  145 / 169 Verteilungen  146 / 169 Verteilungen  147 / 169 Verteilungen  148 / 169 Verteilungen  149 / 169 Verteilungen  150 / 169 Verteilungen  151 / 169 Verteilungen  152 / 169 Verteilungen  153 / 169 Verteilungen  154 / 169 Verteilungen  155 / 169 Verteilungen  156 / 169 Verteilungen  157 / 169 Verteilungen  158 / 169 Verteilungen  159 / 169 Verteilungen  160 / 169 Verteilungen  161 / 169 Verteilungen  162 / 169 Verteilungen  163 / 169 Verteilungen  164 / 169 Verteilungen  165 / 169 Verteilungen  166 / 169 Verteilungen  167 / 169 Verteilungen  168 / 169 Verteilungen  169 / 169 Verteilungen                                   Regeltest n = 1: alle 169 Startklassen exakt, Preflop nach Basisstrategie
+  Basisstrategie exakt:                                  -0.021850 Antes (Soll -0.021850)
+  Flop exakt, River nach Regel ohne Information:         -0.022893
+  Flop und River nach Regel ohne Information:            -0.023378
+  Flop und River nach Regel mit Information (n = 1):     -0.023378
+  Laufzeit 436.4 s
+REGELTEST BESTANDEN
+geschrieben: results/regeln_preflop_n02.txt
+geschrieben: results/regeln_preflop_n03.txt
+geschrieben: results/regeln_preflop_n04.txt
+geschrieben: results/regeln_preflop_n05.txt
+geschrieben: results/regeln_preflop_n06.txt
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.1 s)
+  16 / 15259 Pakete  32 / 15259 Pakete  48 / 15259 Pakete  64 / 15259 Pakete  80 / 15259 Pakete  96 / 15259 Pakete  112 / 15259 Pakete  128 / 15259 Pakete  144 / 15259 Pakete  160 / 15259 Pakete  176 / 15259 Pakete  192 / 15259 Pakete  208 / 15259 Pakete  224 / 15259 Pakete  240 / 15259 Pakete  256 / 15259 Pakete  272 / 15259 Pakete  288 / 15259 Pakete  304 / 15259 Pakete  320 / 15259 Pakete  336 / 15259 Pakete  352 / 15259 Pakete  368 / 15259 Pakete  384 / 15259 Pakete  400 / 15259 Pakete  416 / 15259 Pakete  432 / 15259 Pakete  448 / 15259 Pakete  464 / 15259 Pakete  480 / 15259 Pakete  496 / 15259 Pakete  512 / 15259 Pakete  528 / 15259 Pakete  544 / 15259 Pakete  560 / 15259 Pakete  576 / 15259 Pakete  592 / 15259 Pakete  608 / 15259 Pakete  624 / 15259 Pakete  640 / 15259 Pakete  656 / 15259 Pakete  672 / 15259 Pakete  688 / 15259 Pakete  704 / 15259 Pakete  720 / 15259 Pakete  736 / 15259 Pakete  752 / 15259 Pakete  768 / 15259 Pakete  784 / 15259 Pakete  800 / 15259 Pakete  816 / 15259 Pakete  832 / 15259 Pakete  848 / 15259 Pakete  864 / 15259 Pakete  880 / 15259 Pakete  896 / 15259 Pakete  912 / 15259 Pakete  928 / 15259 Pakete  944 / 15259 Pakete  960 / 15259 Pakete  976 / 15259 Pakete  992 / 15259 Pakete  1008 / 15259 Pakete  1024 / 15259 Pakete  1040 / 15259 Pakete  1056 / 15259 Pakete  1072 / 15259 Pakete  1088 / 15259 Pakete  1104 / 15259 Pakete  1120 / 15259 Pakete  1136 / 15259 Pakete  1152 / 15259 Pakete  1168 / 15259 Pakete  1184 / 15259 Pakete  1200 / 15259 Pakete  1216 / 15259 Pakete  1232 / 15259 Pakete  1248 / 15259 Pakete  1264 / 15259 Pakete  1280 / 15259 Pakete  1296 / 15259 Pakete  1312 / 15259 Pakete  1328 / 15259 Pakete  1344 / 15259 Pakete  1360 / 15259 Pakete  1376 / 15259 Pakete  1392 / 15259 Pakete  1408 / 15259 Pakete  1424 / 15259 Pakete  1440 / 15259 Pakete  1456 / 15259 Pakete  1472 / 15259 Pakete  1488 / 15259 Pakete  1504 / 15259 Pakete  1520 / 15259 Pakete  1536 / 15259 Pakete  1552 / 15259 Pakete  1568 / 15259 Pakete  1584 / 15259 Pakete  1600 / 15259 Pakete  1616 / 15259 Pakete  1632 / 15259 Pakete  1648 / 15259 Pakete  1664 / 15259 Pakete  1680 / 15259 Pakete  1696 / 15259 Pakete  1712 / 15259 Pakete  1728 / 15259 Pakete  1744 / 15259 Pakete  1760 / 15259 Pakete  1776 / 15259 Pakete  1792 / 15259 Pakete  1808 / 15259 Pakete  1824 / 15259 Pakete  1840 / 15259 Pakete  1856 / 15259 Pakete  1872 / 15259 Pakete  1888 / 15259 Pakete  1904 / 15259 Pakete  1920 / 15259 Pakete  1936 / 15259 Pakete  1952 / 15259 Pakete  1968 / 15259 Pakete  1984 / 15259 Pakete  2000 / 15259 Pakete  2016 / 15259 Pakete  2032 / 15259 Pakete  2048 / 15259 Pakete  2064 / 15259 Pakete  2080 / 15259 Pakete  2096 / 15259 Pakete  2112 / 15259 Pakete  2128 / 15259 Pakete  2144 / 15259 Pakete  2160 / 15259 Pakete  2176 / 15259 Pakete  2192 / 15259 Pakete  2208 / 15259 Pakete  2224 / 15259 Pakete  2240 / 15259 Pakete  2256 / 15259 Pakete  2272 / 15259 Pakete  2288 / 15259 Pakete  2304 / 15259 Pakete  2320 / 15259 Pakete  2336 / 15259 Pakete  2352 / 15259 Pakete  2368 / 15259 Pakete  2384 / 15259 Pakete  2400 / 15259 Pakete  2416 / 15259 Pakete  2432 / 15259 Pakete  2448 / 15259 Pakete  2464 / 15259 Pakete  2480 / 15259 Pakete  2496 / 15259 Pakete  2512 / 15259 Pakete  2528 / 15259 Pakete  2544 / 15259 Pakete  2560 / 15259 Pakete  2576 / 15259 Pakete  2592 / 15259 Pakete  2608 / 15259 Pakete  2624 / 15259 Pakete  2640 / 15259 Pakete  2656 / 15259 Pakete  2672 / 15259 Pakete  2688 / 15259 Pakete  2704 / 15259 Pakete  2720 / 15259 Pakete  2736 / 15259 Pakete  2752 / 15259 Pakete  2768 / 15259 Pakete  2784 / 15259 Pakete  2800 / 15259 Pakete  2816 / 15259 Pakete  2832 / 15259 Pakete  2848 / 15259 Pakete  2864 / 15259 Pakete  2880 / 15259 Pakete  2896 / 15259 Pakete  2912 / 15259 Pakete  2928 / 15259 Pakete  2944 / 15259 Pakete  2960 / 15259 Pakete  2976 / 15259 Pakete  2992 / 15259 Pakete  3008 / 15259 Pakete  3024 / 15259 Pakete  3040 / 15259 Pakete  3056 / 15259 Pakete  3072 / 15259 Pakete  3088 / 15259 Pakete  3104 / 15259 Pakete  3120 / 15259 Pakete  3136 / 15259 Pakete  3152 / 15259 Pakete  3168 / 15259 Pakete  3184 / 15259 Pakete  3200 / 15259 Pakete  3216 / 15259 Pakete  3232 / 15259 Pakete  3248 / 15259 Pakete  3264 / 15259 Pakete  3280 / 15259 Pakete  3296 / 15259 Pakete  3312 / 15259 Pakete  3328 / 15259 Pakete  3344 / 15259 Pakete  3360 / 15259 Pakete  3376 / 15259 Pakete  3392 / 15259 Pakete  3408 / 15259 Pakete  3424 / 15259 Pakete  3440 / 15259 Pakete  3456 / 15259 Pakete  3472 / 15259 Pakete  3488 / 15259 Pakete  3504 / 15259 Pakete  3520 / 15259 Pakete  3536 / 15259 Pakete  3552 / 15259 Pakete  3568 / 15259 Pakete  3584 / 15259 Pakete  3600 / 15259 Pakete  3616 / 15259 Pakete  3632 / 15259 Pakete  3648 / 15259 Pakete  3664 / 15259 Pakete  3680 / 15259 Pakete  3696 / 15259 Pakete  3712 / 15259 Pakete  3728 / 15259 Pakete  3744 / 15259 Pakete  3760 / 15259 Pakete  3776 / 15259 Pakete  3792 / 15259 Pakete  3808 / 15259 Pakete  3824 / 15259 Pakete  3840 / 15259 Pakete  3856 / 15259 Pakete  3872 / 15259 Pakete  3888 / 15259 Pakete  3904 / 15259 Pakete  3920 / 15259 Pakete  3936 / 15259 Pakete  3952 / 15259 Pakete  3968 / 15259 Pakete  3984 / 15259 Pakete  4000 / 15259 Pakete  4016 / 15259 Pakete  4032 / 15259 Pakete  4048 / 15259 Pakete  4064 / 15259 Pakete  4080 / 15259 Pakete  4096 / 15259 Pakete  4112 / 15259 Pakete  4128 / 15259 Pakete  4144 / 15259 Pakete  4160 / 15259 Pakete  4176 / 15259 Pakete  4192 / 15259 Pakete  4208 / 15259 Pakete  4224 / 15259 Pakete  4240 / 15259 Pakete  4256 / 15259 Pakete  4272 / 15259 Pakete  4288 / 15259 Pakete  4304 / 15259 Pakete  4320 / 15259 Pakete  4336 / 15259 Pakete  4352 / 15259 Pakete  4368 / 15259 Pakete  4384 / 15259 Pakete  4400 / 15259 Pakete  4416 / 15259 Pakete  4432 / 15259 Pakete  4448 / 15259 Pakete  4464 / 15259 Pakete  4480 / 15259 Pakete  4496 / 15259 Pakete  4512 / 15259 Pakete  4528 / 15259 Pakete  4544 / 15259 Pakete  4560 / 15259 Pakete  4576 / 15259 Pakete  4592 / 15259 Pakete  4608 / 15259 Pakete  4624 / 15259 Pakete  4640 / 15259 Pakete  4656 / 15259 Pakete  4672 / 15259 Pakete  4688 / 15259 Pakete  4704 / 15259 Pakete  4720 / 15259 Pakete  4736 / 15259 Pakete  4752 / 15259 Pakete  4768 / 15259 Pakete  4784 / 15259 Pakete  4800 / 15259 Pakete  4816 / 15259 Pakete  4832 / 15259 Pakete  4848 / 15259 Pakete  4864 / 15259 Pakete  4880 / 15259 Pakete  4896 / 15259 Pakete  4912 / 15259 Pakete  4928 / 15259 Pakete  4944 / 15259 Pakete  4960 / 15259 Pakete  4976 / 15259 Pakete  4992 / 15259 Pakete  5008 / 15259 Pakete  5024 / 15259 Pakete  5040 / 15259 Pakete  5056 / 15259 Pakete  5072 / 15259 Pakete  5088 / 15259 Pakete  5104 / 15259 Pakete  5120 / 15259 Pakete  5136 / 15259 Pakete  5152 / 15259 Pakete  5168 / 15259 Pakete  5184 / 15259 Pakete  5200 / 15259 Pakete  5216 / 15259 Pakete  5232 / 15259 Pakete  5248 / 15259 Pakete  5264 / 15259 Pakete  5280 / 15259 Pakete  5296 / 15259 Pakete  5312 / 15259 Pakete  5328 / 15259 Pakete  5344 / 15259 Pakete  5360 / 15259 Pakete  5376 / 15259 Pakete  5392 / 15259 Pakete  5408 / 15259 Pakete  5424 / 15259 Pakete  5440 / 15259 Pakete  5456 / 15259 Pakete  5472 / 15259 Pakete  5488 / 15259 Pakete  5504 / 15259 Pakete  5520 / 15259 Pakete  5536 / 15259 Pakete  5552 / 15259 Pakete  5568 / 15259 Pakete  5584 / 15259 Pakete  5600 / 15259 Pakete  5616 / 15259 Pakete  5632 / 15259 Pakete  5648 / 15259 Pakete  5664 / 15259 Pakete  5680 / 15259 Pakete  5696 / 15259 Pakete  5712 / 15259 Pakete  5728 / 15259 Pakete  5744 / 15259 Pakete  5760 / 15259 Pakete  5776 / 15259 Pakete  5792 / 15259 Pakete  5808 / 15259 Pakete  5824 / 15259 Pakete  5840 / 15259 Pakete  5856 / 15259 Pakete  5872 / 15259 Pakete  5888 / 15259 Pakete  5904 / 15259 Pakete  5920 / 15259 Pakete  5936 / 15259 Pakete  5952 / 15259 Pakete  5968 / 15259 Pakete  5984 / 15259 Pakete  6000 / 15259 Pakete  6016 / 15259 Pakete  6032 / 15259 Pakete  6048 / 15259 Pakete  6064 / 15259 Pakete  6080 / 15259 Pakete  6096 / 15259 Pakete  6112 / 15259 Pakete  6128 / 15259 Pakete  6144 / 15259 Pakete  6160 / 15259 Pakete  6176 / 15259 Pakete  6192 / 15259 Pakete  6208 / 15259 Pakete  6224 / 15259 Pakete  6240 / 15259 Pakete  6256 / 15259 Pakete  6272 / 15259 Pakete  6288 / 15259 Pakete  6304 / 15259 Pakete  6320 / 15259 Pakete  6336 / 15259 Pakete  6352 / 15259 Pakete  6368 / 15259 Pakete  6384 / 15259 Pakete  6400 / 15259 Pakete  6416 / 15259 Pakete  6432 / 15259 Pakete  6448 / 15259 Pakete  6464 / 15259 Pakete  6480 / 15259 Pakete  6496 / 15259 Pakete  6512 / 15259 Pakete  6528 / 15259 Pakete  6544 / 15259 Pakete  6560 / 15259 Pakete  6576 / 15259 Pakete  6592 / 15259 Pakete  6608 / 15259 Pakete  6624 / 15259 Pakete  6640 / 15259 Pakete  6656 / 15259 Pakete  6672 / 15259 Pakete  6688 / 15259 Pakete  6704 / 15259 Pakete  6720 / 15259 Pakete  6736 / 15259 Pakete  6752 / 15259 Pakete  6768 / 15259 Pakete  6784 / 15259 Pakete  6800 / 15259 Pakete  6816 / 15259 Pakete  6832 / 15259 Pakete  6848 / 15259 Pakete  6864 / 15259 Pakete  6880 / 15259 Pakete  6896 / 15259 Pakete  6912 / 15259 Pakete  6928 / 15259 Pakete  6944 / 15259 Pakete  6960 / 15259 Pakete  6976 / 15259 Pakete  6992 / 15259 Pakete  7008 / 15259 Pakete  7024 / 15259 Pakete  7040 / 15259 Pakete  7056 / 15259 Pakete  7072 / 15259 Pakete  7088 / 15259 Pakete  7104 / 15259 Pakete  7120 / 15259 Pakete  7136 / 15259 Pakete  7152 / 15259 Pakete  7168 / 15259 Pakete  7184 / 15259 Pakete  7200 / 15259 Pakete  7216 / 15259 Pakete  7232 / 15259 Pakete  7248 / 15259 Pakete  7264 / 15259 Pakete  7280 / 15259 Pakete  7296 / 15259 Pakete  7312 / 15259 Pakete  7328 / 15259 Pakete  7344 / 15259 Pakete  7360 / 15259 Pakete  7376 / 15259 Pakete  7392 / 15259 Pakete  7408 / 15259 Pakete  7424 / 15259 Pakete  7440 / 15259 Pakete  7456 / 15259 Pakete  7472 / 15259 Pakete  7488 / 15259 Pakete  7504 / 15259 Pakete  7520 / 15259 Pakete  7536 / 15259 Pakete  7552 / 15259 Pakete  7568 / 15259 Pakete  7584 / 15259 Pakete  7600 / 15259 Pakete  7616 / 15259 Pakete  7632 / 15259 Pakete  7648 / 15259 Pakete  7664 / 15259 Pakete  7680 / 15259 Pakete  7696 / 15259 Pakete  7712 / 15259 Pakete  7728 / 15259 Pakete  7744 / 15259 Pakete  7760 / 15259 Pakete  7776 / 15259 Pakete  7792 / 15259 Pakete  7808 / 15259 Pakete  7824 / 15259 Pakete  7840 / 15259 Pakete  7856 / 15259 Pakete  7872 / 15259 Pakete  7888 / 15259 Pakete  7904 / 15259 Pakete  7920 / 15259 Pakete  7936 / 15259 Pakete  7952 / 15259 Pakete  7968 / 15259 Pakete  7984 / 15259 Pakete  8000 / 15259 Pakete  8016 / 15259 Pakete  8032 / 15259 Pakete  8048 / 15259 Pakete  8064 / 15259 Pakete  8080 / 15259 Pakete  8096 / 15259 Pakete  8112 / 15259 Pakete  8128 / 15259 Pakete  8144 / 15259 Pakete  8160 / 15259 Pakete  8176 / 15259 Pakete  8192 / 15259 Pakete  8208 / 15259 Pakete  8224 / 15259 Pakete  8240 / 15259 Pakete  8256 / 15259 Pakete  8272 / 15259 Pakete  8288 / 15259 Pakete  8304 / 15259 Pakete  8320 / 15259 Pakete  8336 / 15259 Pakete  8352 / 15259 Pakete  8368 / 15259 Pakete  8384 / 15259 Pakete  8400 / 15259 Pakete  8416 / 15259 Pakete  8432 / 15259 Pakete  8448 / 15259 Pakete  8464 / 15259 Pakete  8480 / 15259 Pakete  8496 / 15259 Pakete  8512 / 15259 Pakete  8528 / 15259 Pakete  8544 / 15259 Pakete  8560 / 15259 Pakete  8576 / 15259 Pakete  8592 / 15259 Pakete  8608 / 15259 Pakete  8624 / 15259 Pakete  8640 / 15259 Pakete  8656 / 15259 Pakete  8672 / 15259 Pakete  8688 / 15259 Pakete  8704 / 15259 Pakete  8720 / 15259 Pakete  8736 / 15259 Pakete  8752 / 15259 Pakete  8768 / 15259 Pakete  8784 / 15259 Pakete  8800 / 15259 Pakete  8816 / 15259 Pakete  8832 / 15259 Pakete  8848 / 15259 Pakete  8864 / 15259 Pakete  8880 / 15259 Pakete  8896 / 15259 Pakete  8912 / 15259 Pakete  8928 / 15259 Pakete  8944 / 15259 Pakete  8960 / 15259 Pakete  8976 / 15259 Pakete  8992 / 15259 Pakete  9008 / 15259 Pakete  9024 / 15259 Pakete  9040 / 15259 Pakete  9056 / 15259 Pakete  9072 / 15259 Pakete  9088 / 15259 Pakete  9104 / 15259 Pakete  9120 / 15259 Pakete  9136 / 15259 Pakete  9152 / 15259 Pakete  9168 / 15259 Pakete  9184 / 15259 Pakete  9200 / 15259 Pakete  9216 / 15259 Pakete  9232 / 15259 Pakete  9248 / 15259 Pakete  9264 / 15259 Pakete  9280 / 15259 Pakete  9296 / 15259 Pakete  9312 / 15259 Pakete  9328 / 15259 Pakete  9344 / 15259 Pakete  9360 / 15259 Pakete  9376 / 15259 Pakete  9392 / 15259 Pakete  9408 / 15259 Pakete  9424 / 15259 Pakete  9440 / 15259 Pakete  9456 / 15259 Pakete  9472 / 15259 Pakete  9488 / 15259 Pakete  9504 / 15259 Pakete  9520 / 15259 Pakete  9536 / 15259 Pakete  9552 / 15259 Pakete  9568 / 15259 Pakete  9584 / 15259 Pakete  9600 / 15259 Pakete  9616 / 15259 Pakete  9632 / 15259 Pakete  9648 / 15259 Pakete  9664 / 15259 Pakete  9680 / 15259 Pakete  9696 / 15259 Pakete  9712 / 15259 Pakete  9728 / 15259 Pakete  9744 / 15259 Pakete  9760 / 15259 Pakete  9776 / 15259 Pakete  9792 / 15259 Pakete  9808 / 15259 Pakete  9824 / 15259 Pakete  9840 / 15259 Pakete  9856 / 15259 Pakete  9872 / 15259 Pakete  9888 / 15259 Pakete  9904 / 15259 Pakete  9920 / 15259 Pakete  9936 / 15259 Pakete  9952 / 15259 Pakete  9968 / 15259 Pakete  9984 / 15259 Pakete  10000 / 15259 Pakete  10016 / 15259 Pakete  10032 / 15259 Pakete  10048 / 15259 Pakete  10064 / 15259 Pakete  10080 / 15259 Pakete  10096 / 15259 Pakete  10112 / 15259 Pakete  10128 / 15259 Pakete  10144 / 15259 Pakete  10160 / 15259 Pakete  10176 / 15259 Pakete  10192 / 15259 Pakete  10208 / 15259 Pakete  10224 / 15259 Pakete  10240 / 15259 Pakete  10256 / 15259 Pakete  10272 / 15259 Pakete  10288 / 15259 Pakete  10304 / 15259 Pakete  10320 / 15259 Pakete  10336 / 15259 Pakete  10352 / 15259 Pakete  10368 / 15259 Pakete  10384 / 15259 Pakete  10400 / 15259 Pakete  10416 / 15259 Pakete  10432 / 15259 Pakete  10448 / 15259 Pakete  10464 / 15259 Pakete  10480 / 15259 Pakete  10496 / 15259 Pakete  10512 / 15259 Pakete  10528 / 15259 Pakete  10544 / 15259 Pakete  10560 / 15259 Pakete  10576 / 15259 Pakete  10592 / 15259 Pakete  10608 / 15259 Pakete  10624 / 15259 Pakete  10640 / 15259 Pakete  10656 / 15259 Pakete  10672 / 15259 Pakete  10688 / 15259 Pakete  10704 / 15259 Pakete  10720 / 15259 Pakete  10736 / 15259 Pakete  10752 / 15259 Pakete  10768 / 15259 Pakete  10784 / 15259 Pakete  10800 / 15259 Pakete  10816 / 15259 Pakete  10832 / 15259 Pakete  10848 / 15259 Pakete  10864 / 15259 Pakete  10880 / 15259 Pakete  10896 / 15259 Pakete  10912 / 15259 Pakete  10928 / 15259 Pakete  10944 / 15259 Pakete  10960 / 15259 Pakete  10976 / 15259 Pakete  10992 / 15259 Pakete  11008 / 15259 Pakete  11024 / 15259 Pakete  11040 / 15259 Pakete  11056 / 15259 Pakete  11072 / 15259 Pakete  11088 / 15259 Pakete  11104 / 15259 Pakete  11120 / 15259 Pakete  11136 / 15259 Pakete  11152 / 15259 Pakete  11168 / 15259 Pakete  11184 / 15259 Pakete  11200 / 15259 Pakete  11216 / 15259 Pakete  11232 / 15259 Pakete  11248 / 15259 Pakete  11264 / 15259 Pakete  11280 / 15259 Pakete  11296 / 15259 Pakete  11312 / 15259 Pakete  11328 / 15259 Pakete  11344 / 15259 Pakete  11360 / 15259 Pakete  11376 / 15259 Pakete  11392 / 15259 Pakete  11408 / 15259 Pakete  11424 / 15259 Pakete  11440 / 15259 Pakete  11456 / 15259 Pakete  11472 / 15259 Pakete  11488 / 15259 Pakete  11504 / 15259 Pakete  11520 / 15259 Pakete  11536 / 15259 Pakete  11552 / 15259 Pakete  11568 / 15259 Pakete  11584 / 15259 Pakete  11600 / 15259 Pakete  11616 / 15259 Pakete  11632 / 15259 Pakete  11648 / 15259 Pakete  11664 / 15259 Pakete  11680 / 15259 Pakete  11696 / 15259 Pakete  11712 / 15259 Pakete  11728 / 15259 Pakete  11744 / 15259 Pakete  11760 / 15259 Pakete  11776 / 15259 Pakete  11792 / 15259 Pakete  11808 / 15259 Pakete  11824 / 15259 Pakete  11840 / 15259 Pakete  11856 / 15259 Pakete  11872 / 15259 Pakete  11888 / 15259 Pakete  11904 / 15259 Pakete  11920 / 15259 Pakete  11936 / 15259 Pakete  11952 / 15259 Pakete  11968 / 15259 Pakete  11984 / 15259 Pakete  12000 / 15259 Pakete  12016 / 15259 Pakete  12032 / 15259 Pakete  12048 / 15259 Pakete  12064 / 15259 Pakete  12080 / 15259 Pakete  12096 / 15259 Pakete  12112 / 15259 Pakete  12128 / 15259 Pakete  12144 / 15259 Pakete  12160 / 15259 Pakete  12176 / 15259 Pakete  12192 / 15259 Pakete  12208 / 15259 Pakete  12224 / 15259 Pakete  12240 / 15259 Pakete  12256 / 15259 Pakete  12272 / 15259 Pakete  12288 / 15259 Pakete  12304 / 15259 Pakete  12320 / 15259 Pakete  12336 / 15259 Pakete  12352 / 15259 Pakete  12368 / 15259 Pakete  12384 / 15259 Pakete  12400 / 15259 Pakete  12416 / 15259 Pakete  12432 / 15259 Pakete  12448 / 15259 Pakete  12464 / 15259 Pakete  12480 / 15259 Pakete  12496 / 15259 Pakete  12512 / 15259 Pakete  12528 / 15259 Pakete  12544 / 15259 Pakete  12560 / 15259 Pakete  12576 / 15259 Pakete  12592 / 15259 Pakete  12608 / 15259 Pakete  12624 / 15259 Pakete  12640 / 15259 Pakete  12656 / 15259 Pakete  12672 / 15259 Pakete  12688 / 15259 Pakete  12704 / 15259 Pakete  12720 / 15259 Pakete  12736 / 15259 Pakete  12752 / 15259 Pakete  12768 / 15259 Pakete  12784 / 15259 Pakete  12800 / 15259 Pakete  12816 / 15259 Pakete  12832 / 15259 Pakete  12848 / 15259 Pakete  12864 / 15259 Pakete  12880 / 15259 Pakete  12896 / 15259 Pakete  12912 / 15259 Pakete  12928 / 15259 Pakete  12944 / 15259 Pakete  12960 / 15259 Pakete  12976 / 15259 Pakete  12992 / 15259 Pakete  13008 / 15259 Pakete  13024 / 15259 Pakete  13040 / 15259 Pakete  13056 / 15259 Pakete  13072 / 15259 Pakete  13088 / 15259 Pakete  13104 / 15259 Pakete  13120 / 15259 Pakete  13136 / 15259 Pakete  13152 / 15259 Pakete  13168 / 15259 Pakete  13184 / 15259 Pakete  13200 / 15259 Pakete  13216 / 15259 Pakete  13232 / 15259 Pakete  13248 / 15259 Pakete  13264 / 15259 Pakete  13280 / 15259 Pakete  13296 / 15259 Pakete  13312 / 15259 Pakete  13328 / 15259 Pakete  13344 / 15259 Pakete  13360 / 15259 Pakete  13376 / 15259 Pakete  13392 / 15259 Pakete  13408 / 15259 Pakete  13424 / 15259 Pakete  13440 / 15259 Pakete  13456 / 15259 Pakete  13472 / 15259 Pakete  13488 / 15259 Pakete  13504 / 15259 Pakete  13520 / 15259 Pakete  13536 / 15259 Pakete  13552 / 15259 Pakete  13568 / 15259 Pakete  13584 / 15259 Pakete  13600 / 15259 Pakete  13616 / 15259 Pakete  13632 / 15259 Pakete  13648 / 15259 Pakete  13664 / 15259 Pakete  13680 / 15259 Pakete  13696 / 15259 Pakete  13712 / 15259 Pakete  13728 / 15259 Pakete  13744 / 15259 Pakete  13760 / 15259 Pakete  13776 / 15259 Pakete  13792 / 15259 Pakete  13808 / 15259 Pakete  13824 / 15259 Pakete  13840 / 15259 Pakete  13856 / 15259 Pakete  13872 / 15259 Pakete  13888 / 15259 Pakete  13904 / 15259 Pakete  13920 / 15259 Pakete  13936 / 15259 Pakete  13952 / 15259 Pakete  13968 / 15259 Pakete  13984 / 15259 Pakete  14000 / 15259 Pakete  14016 / 15259 Pakete  14032 / 15259 Pakete  14048 / 15259 Pakete  14064 / 15259 Pakete  14080 / 15259 Pakete  14096 / 15259 Pakete  14112 / 15259 Pakete  14128 / 15259 Pakete  14144 / 15259 Pakete  14160 / 15259 Pakete  14176 / 15259 Pakete  14192 / 15259 Pakete  14208 / 15259 Pakete  14224 / 15259 Pakete  14240 / 15259 Pakete  14256 / 15259 Pakete  14272 / 15259 Pakete  14288 / 15259 Pakete  14304 / 15259 Pakete  14320 / 15259 Pakete  14336 / 15259 Pakete  14352 / 15259 Pakete  14368 / 15259 Pakete  14384 / 15259 Pakete  14400 / 15259 Pakete  14416 / 15259 Pakete  14432 / 15259 Pakete  14448 / 15259 Pakete  14464 / 15259 Pakete  14480 / 15259 Pakete  14496 / 15259 Pakete  14512 / 15259 Pakete  14528 / 15259 Pakete  14544 / 15259 Pakete  14560 / 15259 Pakete  14576 / 15259 Pakete  14592 / 15259 Pakete  14608 / 15259 Pakete  14624 / 15259 Pakete  14640 / 15259 Pakete  14656 / 15259 Pakete  14672 / 15259 Pakete  14688 / 15259 Pakete  14704 / 15259 Pakete  14720 / 15259 Pakete  14736 / 15259 Pakete  14752 / 15259 Pakete  14768 / 15259 Pakete  14784 / 15259 Pakete  14800 / 15259 Pakete  14816 / 15259 Pakete  14832 / 15259 Pakete  14848 / 15259 Pakete  14864 / 15259 Pakete  14880 / 15259 Pakete  14896 / 15259 Pakete  14912 / 15259 Pakete  14928 / 15259 Pakete  14944 / 15259 Pakete  14960 / 15259 Pakete  14976 / 15259 Pakete  14992 / 15259 Pakete  15008 / 15259 Pakete  15024 / 15259 Pakete  15040 / 15259 Pakete  15056 / 15259 Pakete  15072 / 15259 Pakete  15088 / 15259 Pakete  15104 / 15259 Pakete  15120 / 15259 Pakete  15136 / 15259 Pakete  15152 / 15259 Pakete  15168 / 15259 Pakete  15184 / 15259 Pakete  15200 / 15259 Pakete  15216 / 15259 Pakete  15232 / 15259 Pakete  15248 / 15259 Pakete                                   Simulation n = 1: 1000000000 Runden (1000000000 Haende), seed 1, 96.3 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021780  0.000156   4.9430    4.9430 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  hand_ohne     -0.023680  0.000156   4.9455    4.9455 -0.001899  0.000007  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.032477  0.000156   4.9280    4.9280 -0.010696  0.000014  37.71% 21.27% 17.20% 23.83%
+  hand_merk     -0.032477  0.000156   4.9280    4.9280 -0.010696  0.000014  37.71% 21.27% 17.20% 23.83%
+  karte_exakt   -0.021780  0.000156   4.9430    4.9430 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  wizard        -0.024470  0.000156   4.9469    4.9469 -0.002690  0.000007  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
+  fein_merk     -0.023312  0.000156   4.9434    4.9434 -0.001531  0.000006  37.71% 20.89% 23.29% 18.11%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.45 SE
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.009165 Antes je Hand (SE 0.000015)
+  fein_merk    minus hand_merk    +0.009165 Antes je Hand (SE 0.000015)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (28.9 s)
+  16 / 3052 Pakete  32 / 3052 Pakete  48 / 3052 Pakete  64 / 3052 Pakete  80 / 3052 Pakete  96 / 3052 Pakete  112 / 3052 Pakete  128 / 3052 Pakete  144 / 3052 Pakete  160 / 3052 Pakete  176 / 3052 Pakete  192 / 3052 Pakete  208 / 3052 Pakete  224 / 3052 Pakete  240 / 3052 Pakete  256 / 3052 Pakete  272 / 3052 Pakete  288 / 3052 Pakete  304 / 3052 Pakete  320 / 3052 Pakete  336 / 3052 Pakete  352 / 3052 Pakete  368 / 3052 Pakete  384 / 3052 Pakete  400 / 3052 Pakete  416 / 3052 Pakete  432 / 3052 Pakete  448 / 3052 Pakete  464 / 3052 Pakete  480 / 3052 Pakete  496 / 3052 Pakete  512 / 3052 Pakete  528 / 3052 Pakete  544 / 3052 Pakete  560 / 3052 Pakete  576 / 3052 Pakete  592 / 3052 Pakete  608 / 3052 Pakete  624 / 3052 Pakete  640 / 3052 Pakete  656 / 3052 Pakete  672 / 3052 Pakete  688 / 3052 Pakete  704 / 3052 Pakete  720 / 3052 Pakete  736 / 3052 Pakete  752 / 3052 Pakete  768 / 3052 Pakete  784 / 3052 Pakete  800 / 3052 Pakete  816 / 3052 Pakete  832 / 3052 Pakete  848 / 3052 Pakete  864 / 3052 Pakete  880 / 3052 Pakete  896 / 3052 Pakete  912 / 3052 Pakete  928 / 3052 Pakete  944 / 3052 Pakete  960 / 3052 Pakete  976 / 3052 Pakete  992 / 3052 Pakete  1008 / 3052 Pakete  1024 / 3052 Pakete  1040 / 3052 Pakete  1056 / 3052 Pakete  1072 / 3052 Pakete  1088 / 3052 Pakete  1104 / 3052 Pakete  1120 / 3052 Pakete  1136 / 3052 Pakete  1152 / 3052 Pakete  1168 / 3052 Pakete  1184 / 3052 Pakete  1200 / 3052 Pakete  1216 / 3052 Pakete  1232 / 3052 Pakete  1248 / 3052 Pakete  1264 / 3052 Pakete  1280 / 3052 Pakete  1296 / 3052 Pakete  1312 / 3052 Pakete  1328 / 3052 Pakete  1344 / 3052 Pakete  1360 / 3052 Pakete  1376 / 3052 Pakete  1392 / 3052 Pakete  1408 / 3052 Pakete  1424 / 3052 Pakete  1440 / 3052 Pakete  1456 / 3052 Pakete  1472 / 3052 Pakete  1488 / 3052 Pakete  1504 / 3052 Pakete  1520 / 3052 Pakete  1536 / 3052 Pakete  1552 / 3052 Pakete  1568 / 3052 Pakete  1584 / 3052 Pakete  1600 / 3052 Pakete  1616 / 3052 Pakete  1632 / 3052 Pakete  1648 / 3052 Pakete  1664 / 3052 Pakete  1680 / 3052 Pakete  1696 / 3052 Pakete  1712 / 3052 Pakete  1728 / 3052 Pakete  1744 / 3052 Pakete  1760 / 3052 Pakete  1776 / 3052 Pakete  1792 / 3052 Pakete  1808 / 3052 Pakete  1824 / 3052 Pakete  1840 / 3052 Pakete  1856 / 3052 Pakete  1872 / 3052 Pakete  1888 / 3052 Pakete  1904 / 3052 Pakete  1920 / 3052 Pakete  1936 / 3052 Pakete  1952 / 3052 Pakete  1968 / 3052 Pakete  1984 / 3052 Pakete  2000 / 3052 Pakete  2016 / 3052 Pakete  2032 / 3052 Pakete  2048 / 3052 Pakete  2064 / 3052 Pakete  2080 / 3052 Pakete  2096 / 3052 Pakete  2112 / 3052 Pakete  2128 / 3052 Pakete  2144 / 3052 Pakete  2160 / 3052 Pakete  2176 / 3052 Pakete  2192 / 3052 Pakete  2208 / 3052 Pakete  2224 / 3052 Pakete  2240 / 3052 Pakete  2256 / 3052 Pakete  2272 / 3052 Pakete  2288 / 3052 Pakete  2304 / 3052 Pakete  2320 / 3052 Pakete  2336 / 3052 Pakete  2352 / 3052 Pakete  2368 / 3052 Pakete  2384 / 3052 Pakete  2400 / 3052 Pakete  2416 / 3052 Pakete  2432 / 3052 Pakete  2448 / 3052 Pakete  2464 / 3052 Pakete  2480 / 3052 Pakete  2496 / 3052 Pakete  2512 / 3052 Pakete  2528 / 3052 Pakete  2544 / 3052 Pakete  2560 / 3052 Pakete  2576 / 3052 Pakete  2592 / 3052 Pakete  2608 / 3052 Pakete  2624 / 3052 Pakete  2640 / 3052 Pakete  2656 / 3052 Pakete  2672 / 3052 Pakete  2688 / 3052 Pakete  2704 / 3052 Pakete  2720 / 3052 Pakete  2736 / 3052 Pakete  2752 / 3052 Pakete  2768 / 3052 Pakete  2784 / 3052 Pakete  2800 / 3052 Pakete  2816 / 3052 Pakete  2832 / 3052 Pakete  2848 / 3052 Pakete  2864 / 3052 Pakete  2880 / 3052 Pakete  2896 / 3052 Pakete  2912 / 3052 Pakete  2928 / 3052 Pakete  2944 / 3052 Pakete  2960 / 3052 Pakete  2976 / 3052 Pakete  2992 / 3052 Pakete  3008 / 3052 Pakete  3024 / 3052 Pakete  3040 / 3052 Pakete                                   Simulation n = 2: 200000000 Runden (400000000 Haende), seed 1, 28.8 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.022193  0.000268   4.9276    7.5671 +0.000000  0.000000  37.70% 21.28% 21.82% 19.19%
+  hand_ohne     -0.024084  0.000268   4.9301    7.5768 -0.001890  0.000011  37.70% 21.26% 22.93% 18.10%
+  hand_karte    -0.022788  0.000268   4.9353    7.5775 -0.000594  0.000028  37.96% 21.14% 22.83% 18.06%
+  hand_merk     -0.022888  0.000268   4.9379    7.5890 -0.000695  0.000027  38.10% 21.14% 22.66% 18.11%
+  karte_exakt   -0.020857  0.000268   4.9328    7.5680 +0.001336  0.000026  37.96% 21.13% 21.79% 19.11%
+  wizard        -0.024877  0.000268   4.9315    7.5795 -0.002684  0.000012  37.70% 21.40% 22.91% 17.98%
+  fein_ohne     -0.023716  0.000268   4.9280    7.5725 -0.001522  0.000010  37.70% 20.89% 23.29% 18.12%
+  fein_karte    -0.022323  0.000268   4.9335    7.5730 -0.000130  0.000028  37.99% 20.73% 23.19% 18.09%
+  fein_merk     -0.022429  0.000268   4.9401    7.5923 -0.000236  0.000027  38.30% 20.65% 22.95% 18.10%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -1.28 SE
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000464 Antes je Hand (SE 0.000008)
+  fein_merk    minus hand_merk    +0.000459 Antes je Hand (SE 0.000008)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (28.7 s)
+  16 / 3052 Pakete  32 / 3052 Pakete  48 / 3052 Pakete  64 / 3052 Pakete  80 / 3052 Pakete  96 / 3052 Pakete  112 / 3052 Pakete  128 / 3052 Pakete  144 / 3052 Pakete  160 / 3052 Pakete  176 / 3052 Pakete  192 / 3052 Pakete  208 / 3052 Pakete  224 / 3052 Pakete  240 / 3052 Pakete  256 / 3052 Pakete  272 / 3052 Pakete  288 / 3052 Pakete  304 / 3052 Pakete  320 / 3052 Pakete  336 / 3052 Pakete  352 / 3052 Pakete  368 / 3052 Pakete  384 / 3052 Pakete  400 / 3052 Pakete  416 / 3052 Pakete  432 / 3052 Pakete  448 / 3052 Pakete  464 / 3052 Pakete  480 / 3052 Pakete  496 / 3052 Pakete  512 / 3052 Pakete  528 / 3052 Pakete  544 / 3052 Pakete  560 / 3052 Pakete  576 / 3052 Pakete  592 / 3052 Pakete  608 / 3052 Pakete  624 / 3052 Pakete  640 / 3052 Pakete  656 / 3052 Pakete  672 / 3052 Pakete  688 / 3052 Pakete  704 / 3052 Pakete  720 / 3052 Pakete  736 / 3052 Pakete  752 / 3052 Pakete  768 / 3052 Pakete  784 / 3052 Pakete  800 / 3052 Pakete  816 / 3052 Pakete  832 / 3052 Pakete  848 / 3052 Pakete  864 / 3052 Pakete  880 / 3052 Pakete  896 / 3052 Pakete  912 / 3052 Pakete  928 / 3052 Pakete  944 / 3052 Pakete  960 / 3052 Pakete  976 / 3052 Pakete  992 / 3052 Pakete  1008 / 3052 Pakete  1024 / 3052 Pakete  1040 / 3052 Pakete  1056 / 3052 Pakete  1072 / 3052 Pakete  1088 / 3052 Pakete  1104 / 3052 Pakete  1120 / 3052 Pakete  1136 / 3052 Pakete  1152 / 3052 Pakete  1168 / 3052 Pakete  1184 / 3052 Pakete  1200 / 3052 Pakete  1216 / 3052 Pakete  1232 / 3052 Pakete  1248 / 3052 Pakete  1264 / 3052 Pakete  1280 / 3052 Pakete  1296 / 3052 Pakete  1312 / 3052 Pakete  1328 / 3052 Pakete  1344 / 3052 Pakete  1360 / 3052 Pakete  1376 / 3052 Pakete  1392 / 3052 Pakete  1408 / 3052 Pakete  1424 / 3052 Pakete  1440 / 3052 Pakete  1456 / 3052 Pakete  1472 / 3052 Pakete  1488 / 3052 Pakete  1504 / 3052 Pakete  1520 / 3052 Pakete  1536 / 3052 Pakete  1552 / 3052 Pakete  1568 / 3052 Pakete  1584 / 3052 Pakete  1600 / 3052 Pakete  1616 / 3052 Pakete  1632 / 3052 Pakete  1648 / 3052 Pakete  1664 / 3052 Pakete  1680 / 3052 Pakete  1696 / 3052 Pakete  1712 / 3052 Pakete  1728 / 3052 Pakete  1744 / 3052 Pakete  1760 / 3052 Pakete  1776 / 3052 Pakete  1792 / 3052 Pakete  1808 / 3052 Pakete  1824 / 3052 Pakete  1840 / 3052 Pakete  1856 / 3052 Pakete  1872 / 3052 Pakete  1888 / 3052 Pakete  1904 / 3052 Pakete  1920 / 3052 Pakete  1936 / 3052 Pakete  1952 / 3052 Pakete  1968 / 3052 Pakete  1984 / 3052 Pakete  2000 / 3052 Pakete  2016 / 3052 Pakete  2032 / 3052 Pakete  2048 / 3052 Pakete  2064 / 3052 Pakete  2080 / 3052 Pakete  2096 / 3052 Pakete  2112 / 3052 Pakete  2128 / 3052 Pakete  2144 / 3052 Pakete  2160 / 3052 Pakete  2176 / 3052 Pakete  2192 / 3052 Pakete  2208 / 3052 Pakete  2224 / 3052 Pakete  2240 / 3052 Pakete  2256 / 3052 Pakete  2272 / 3052 Pakete  2288 / 3052 Pakete  2304 / 3052 Pakete  2320 / 3052 Pakete  2336 / 3052 Pakete  2352 / 3052 Pakete  2368 / 3052 Pakete  2384 / 3052 Pakete  2400 / 3052 Pakete  2416 / 3052 Pakete  2432 / 3052 Pakete  2448 / 3052 Pakete  2464 / 3052 Pakete  2480 / 3052 Pakete  2496 / 3052 Pakete  2512 / 3052 Pakete  2528 / 3052 Pakete  2544 / 3052 Pakete  2560 / 3052 Pakete  2576 / 3052 Pakete  2592 / 3052 Pakete  2608 / 3052 Pakete  2624 / 3052 Pakete  2640 / 3052 Pakete  2656 / 3052 Pakete  2672 / 3052 Pakete  2688 / 3052 Pakete  2704 / 3052 Pakete  2720 / 3052 Pakete  2736 / 3052 Pakete  2752 / 3052 Pakete  2768 / 3052 Pakete  2784 / 3052 Pakete  2800 / 3052 Pakete  2816 / 3052 Pakete  2832 / 3052 Pakete  2848 / 3052 Pakete  2864 / 3052 Pakete  2880 / 3052 Pakete  2896 / 3052 Pakete  2912 / 3052 Pakete  2928 / 3052 Pakete  2944 / 3052 Pakete  2960 / 3052 Pakete  2976 / 3052 Pakete  2992 / 3052 Pakete  3008 / 3052 Pakete  3024 / 3052 Pakete  3040 / 3052 Pakete                                   Simulation n = 3: 200000000 Runden (600000000 Haende), seed 1, 35.9 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.022008  0.000235   4.9412    9.9660 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  hand_ohne     -0.023906  0.000235   4.9437    9.9843 -0.001898  0.000009  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.021110  0.000235   4.9491    9.9746 +0.000898  0.000029  38.12% 21.01% 22.15% 18.71%
+  hand_merk     -0.021201  0.000235   4.9435    9.9723 +0.000807  0.000031  37.87% 21.10% 22.33% 18.71%
+  karte_exakt   -0.019188  0.000235   4.9490    9.9656 +0.002820  0.000027  38.12% 21.06% 21.69% 19.13%
+  wizard        -0.024692  0.000235   4.9451    9.9883 -0.002684  0.000010  37.71% 21.41% 22.90% 17.98%
+  fein_ohne     -0.023542  0.000235   4.9416    9.9777 -0.001534  0.000009  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.020702  0.000235   4.9427    9.9571 +0.001306  0.000029  37.92% 20.73% 22.59% 18.76%
+  fein_merk     -0.020746  0.000235   4.9435    9.9765 +0.001262  0.000027  37.94% 20.74% 22.60% 18.72%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.67 SE
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000407 Antes je Hand (SE 0.000007)
+  fein_merk    minus hand_merk    +0.000455 Antes je Hand (SE 0.000015)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.0 s)
+  16 / 3052 Pakete  32 / 3052 Pakete  48 / 3052 Pakete  64 / 3052 Pakete  80 / 3052 Pakete  96 / 3052 Pakete  112 / 3052 Pakete  128 / 3052 Pakete  144 / 3052 Pakete  160 / 3052 Pakete  176 / 3052 Pakete  192 / 3052 Pakete  208 / 3052 Pakete  224 / 3052 Pakete  240 / 3052 Pakete  256 / 3052 Pakete  272 / 3052 Pakete  288 / 3052 Pakete  304 / 3052 Pakete  320 / 3052 Pakete  336 / 3052 Pakete  352 / 3052 Pakete  368 / 3052 Pakete  384 / 3052 Pakete  400 / 3052 Pakete  416 / 3052 Pakete  432 / 3052 Pakete  448 / 3052 Pakete  464 / 3052 Pakete  480 / 3052 Pakete  496 / 3052 Pakete  512 / 3052 Pakete  528 / 3052 Pakete  544 / 3052 Pakete  560 / 3052 Pakete  576 / 3052 Pakete  592 / 3052 Pakete  608 / 3052 Pakete  624 / 3052 Pakete  640 / 3052 Pakete  656 / 3052 Pakete  672 / 3052 Pakete  688 / 3052 Pakete  704 / 3052 Pakete  720 / 3052 Pakete  736 / 3052 Pakete  752 / 3052 Pakete  768 / 3052 Pakete  784 / 3052 Pakete  800 / 3052 Pakete  816 / 3052 Pakete  832 / 3052 Pakete  848 / 3052 Pakete  864 / 3052 Pakete  880 / 3052 Pakete  896 / 3052 Pakete  912 / 3052 Pakete  928 / 3052 Pakete  944 / 3052 Pakete  960 / 3052 Pakete  976 / 3052 Pakete  992 / 3052 Pakete  1008 / 3052 Pakete  1024 / 3052 Pakete  1040 / 3052 Pakete  1056 / 3052 Pakete  1072 / 3052 Pakete  1088 / 3052 Pakete  1104 / 3052 Pakete  1120 / 3052 Pakete  1136 / 3052 Pakete  1152 / 3052 Pakete  1168 / 3052 Pakete  1184 / 3052 Pakete  1200 / 3052 Pakete  1216 / 3052 Pakete  1232 / 3052 Pakete  1248 / 3052 Pakete  1264 / 3052 Pakete  1280 / 3052 Pakete  1296 / 3052 Pakete  1312 / 3052 Pakete  1328 / 3052 Pakete  1344 / 3052 Pakete  1360 / 3052 Pakete  1376 / 3052 Pakete  1392 / 3052 Pakete  1408 / 3052 Pakete  1424 / 3052 Pakete  1440 / 3052 Pakete  1456 / 3052 Pakete  1472 / 3052 Pakete  1488 / 3052 Pakete  1504 / 3052 Pakete  1520 / 3052 Pakete  1536 / 3052 Pakete  1552 / 3052 Pakete  1568 / 3052 Pakete  1584 / 3052 Pakete  1600 / 3052 Pakete  1616 / 3052 Pakete  1632 / 3052 Pakete  1648 / 3052 Pakete  1664 / 3052 Pakete  1680 / 3052 Pakete  1696 / 3052 Pakete  1712 / 3052 Pakete  1728 / 3052 Pakete  1744 / 3052 Pakete  1760 / 3052 Pakete  1776 / 3052 Pakete  1792 / 3052 Pakete  1808 / 3052 Pakete  1824 / 3052 Pakete  1840 / 3052 Pakete  1856 / 3052 Pakete  1872 / 3052 Pakete  1888 / 3052 Pakete  1904 / 3052 Pakete  1920 / 3052 Pakete  1936 / 3052 Pakete  1952 / 3052 Pakete  1968 / 3052 Pakete  1984 / 3052 Pakete  2000 / 3052 Pakete  2016 / 3052 Pakete  2032 / 3052 Pakete  2048 / 3052 Pakete  2064 / 3052 Pakete  2080 / 3052 Pakete  2096 / 3052 Pakete  2112 / 3052 Pakete  2128 / 3052 Pakete  2144 / 3052 Pakete  2160 / 3052 Pakete  2176 / 3052 Pakete  2192 / 3052 Pakete  2208 / 3052 Pakete  2224 / 3052 Pakete  2240 / 3052 Pakete  2256 / 3052 Pakete  2272 / 3052 Pakete  2288 / 3052 Pakete  2304 / 3052 Pakete  2320 / 3052 Pakete  2336 / 3052 Pakete  2352 / 3052 Pakete  2368 / 3052 Pakete  2384 / 3052 Pakete  2400 / 3052 Pakete  2416 / 3052 Pakete  2432 / 3052 Pakete  2448 / 3052 Pakete  2464 / 3052 Pakete  2480 / 3052 Pakete  2496 / 3052 Pakete  2512 / 3052 Pakete  2528 / 3052 Pakete  2544 / 3052 Pakete  2560 / 3052 Pakete  2576 / 3052 Pakete  2592 / 3052 Pakete  2608 / 3052 Pakete  2624 / 3052 Pakete  2640 / 3052 Pakete  2656 / 3052 Pakete  2672 / 3052 Pakete  2688 / 3052 Pakete  2704 / 3052 Pakete  2720 / 3052 Pakete  2736 / 3052 Pakete  2752 / 3052 Pakete  2768 / 3052 Pakete  2784 / 3052 Pakete  2800 / 3052 Pakete  2816 / 3052 Pakete  2832 / 3052 Pakete  2848 / 3052 Pakete  2864 / 3052 Pakete  2880 / 3052 Pakete  2896 / 3052 Pakete  2912 / 3052 Pakete  2928 / 3052 Pakete  2944 / 3052 Pakete  2960 / 3052 Pakete  2976 / 3052 Pakete  2992 / 3052 Pakete  3008 / 3052 Pakete  3024 / 3052 Pakete  3040 / 3052 Pakete                                   Simulation n = 4: 200000000 Runden (800000000 Haende), seed 1, 41.9 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021663  0.000217   4.9451   12.2472 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  hand_ohne     -0.023546  0.000217   4.9476   12.2750 -0.001882  0.000008  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.018953  0.000215   4.9369   12.1882 +0.002710  0.000028  37.47% 21.16% 22.26% 19.11%
+  hand_merk     -0.018902  0.000216   4.9460   12.2444 +0.002761  0.000029  37.91% 21.03% 21.93% 19.13%
+  karte_exakt   -0.017163  0.000215   4.9387   12.1884 +0.004500  0.000026  37.47% 21.31% 22.08% 19.14%
+  wizard        -0.024337  0.000217   4.9490   12.2804 -0.002674  0.000009  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023181  0.000217   4.9455   12.2660 -0.001518  0.000008  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.018459  0.000216   4.9472   12.2187 +0.003204  0.000029  38.04% 20.58% 22.34% 19.04%
+  fein_merk     -0.018510  0.000216   4.9437   12.2349 +0.003153  0.000029  37.91% 20.67% 22.26% 19.16%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.86 SE
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000494 Antes je Hand (SE 0.000010)
+  fein_merk    minus hand_merk    +0.000392 Antes je Hand (SE 0.000004)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.1 s)
+  16 / 3052 Pakete  32 / 3052 Pakete  48 / 3052 Pakete  64 / 3052 Pakete  80 / 3052 Pakete  96 / 3052 Pakete  112 / 3052 Pakete  128 / 3052 Pakete  144 / 3052 Pakete  160 / 3052 Pakete  176 / 3052 Pakete  192 / 3052 Pakete  208 / 3052 Pakete  224 / 3052 Pakete  240 / 3052 Pakete  256 / 3052 Pakete  272 / 3052 Pakete  288 / 3052 Pakete  304 / 3052 Pakete  320 / 3052 Pakete  336 / 3052 Pakete  352 / 3052 Pakete  368 / 3052 Pakete  384 / 3052 Pakete  400 / 3052 Pakete  416 / 3052 Pakete  432 / 3052 Pakete  448 / 3052 Pakete  464 / 3052 Pakete  480 / 3052 Pakete  496 / 3052 Pakete  512 / 3052 Pakete  528 / 3052 Pakete  544 / 3052 Pakete  560 / 3052 Pakete  576 / 3052 Pakete  592 / 3052 Pakete  608 / 3052 Pakete  624 / 3052 Pakete  640 / 3052 Pakete  656 / 3052 Pakete  672 / 3052 Pakete  688 / 3052 Pakete  704 / 3052 Pakete  720 / 3052 Pakete  736 / 3052 Pakete  752 / 3052 Pakete  768 / 3052 Pakete  784 / 3052 Pakete  800 / 3052 Pakete  816 / 3052 Pakete  832 / 3052 Pakete  848 / 3052 Pakete  864 / 3052 Pakete  880 / 3052 Pakete  896 / 3052 Pakete  912 / 3052 Pakete  928 / 3052 Pakete  944 / 3052 Pakete  960 / 3052 Pakete  976 / 3052 Pakete  992 / 3052 Pakete  1008 / 3052 Pakete  1024 / 3052 Pakete  1040 / 3052 Pakete  1056 / 3052 Pakete  1072 / 3052 Pakete  1088 / 3052 Pakete  1104 / 3052 Pakete  1120 / 3052 Pakete  1136 / 3052 Pakete  1152 / 3052 Pakete  1168 / 3052 Pakete  1184 / 3052 Pakete  1200 / 3052 Pakete  1216 / 3052 Pakete  1232 / 3052 Pakete  1248 / 3052 Pakete  1264 / 3052 Pakete  1280 / 3052 Pakete  1296 / 3052 Pakete  1312 / 3052 Pakete  1328 / 3052 Pakete  1344 / 3052 Pakete  1360 / 3052 Pakete  1376 / 3052 Pakete  1392 / 3052 Pakete  1408 / 3052 Pakete  1424 / 3052 Pakete  1440 / 3052 Pakete  1456 / 3052 Pakete  1472 / 3052 Pakete  1488 / 3052 Pakete  1504 / 3052 Pakete  1520 / 3052 Pakete  1536 / 3052 Pakete  1552 / 3052 Pakete  1568 / 3052 Pakete  1584 / 3052 Pakete  1600 / 3052 Pakete  1616 / 3052 Pakete  1632 / 3052 Pakete  1648 / 3052 Pakete  1664 / 3052 Pakete  1680 / 3052 Pakete  1696 / 3052 Pakete  1712 / 3052 Pakete  1728 / 3052 Pakete  1744 / 3052 Pakete  1760 / 3052 Pakete  1776 / 3052 Pakete  1792 / 3052 Pakete  1808 / 3052 Pakete  1824 / 3052 Pakete  1840 / 3052 Pakete  1856 / 3052 Pakete  1872 / 3052 Pakete  1888 / 3052 Pakete  1904 / 3052 Pakete  1920 / 3052 Pakete  1936 / 3052 Pakete  1952 / 3052 Pakete  1968 / 3052 Pakete  1984 / 3052 Pakete  2000 / 3052 Pakete  2016 / 3052 Pakete  2032 / 3052 Pakete  2048 / 3052 Pakete  2064 / 3052 Pakete  2080 / 3052 Pakete  2096 / 3052 Pakete  2112 / 3052 Pakete  2128 / 3052 Pakete  2144 / 3052 Pakete  2160 / 3052 Pakete  2176 / 3052 Pakete  2192 / 3052 Pakete  2208 / 3052 Pakete  2224 / 3052 Pakete  2240 / 3052 Pakete  2256 / 3052 Pakete  2272 / 3052 Pakete  2288 / 3052 Pakete  2304 / 3052 Pakete  2320 / 3052 Pakete  2336 / 3052 Pakete  2352 / 3052 Pakete  2368 / 3052 Pakete  2384 / 3052 Pakete  2400 / 3052 Pakete  2416 / 3052 Pakete  2432 / 3052 Pakete  2448 / 3052 Pakete  2464 / 3052 Pakete  2480 / 3052 Pakete  2496 / 3052 Pakete  2512 / 3052 Pakete  2528 / 3052 Pakete  2544 / 3052 Pakete  2560 / 3052 Pakete  2576 / 3052 Pakete  2592 / 3052 Pakete  2608 / 3052 Pakete  2624 / 3052 Pakete  2640 / 3052 Pakete  2656 / 3052 Pakete  2672 / 3052 Pakete  2688 / 3052 Pakete  2704 / 3052 Pakete  2720 / 3052 Pakete  2736 / 3052 Pakete  2752 / 3052 Pakete  2768 / 3052 Pakete  2784 / 3052 Pakete  2800 / 3052 Pakete  2816 / 3052 Pakete  2832 / 3052 Pakete  2848 / 3052 Pakete  2864 / 3052 Pakete  2880 / 3052 Pakete  2896 / 3052 Pakete  2912 / 3052 Pakete  2928 / 3052 Pakete  2944 / 3052 Pakete  2960 / 3052 Pakete  2976 / 3052 Pakete  2992 / 3052 Pakete  3008 / 3052 Pakete  3024 / 3052 Pakete  3040 / 3052 Pakete                                   Simulation n = 5: 200000000 Runden (1000000000 Haende), seed 1, 47.1 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021931  0.000204   4.9307   14.4396 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  hand_ohne     -0.023834  0.000205   4.9332   14.4775 -0.001902  0.000008  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.016911  0.000204   4.9359   14.4044 +0.005021  0.000027  38.17% 20.82% 21.63% 19.37%
+  hand_merk     -0.017167  0.000204   4.9392   14.4555 +0.004764  0.000029  38.33% 20.83% 21.44% 19.40%
+  karte_exakt   -0.015406  0.000204   4.9394   14.4197 +0.006525  0.000024  38.17% 21.05% 21.70% 19.07%
+  wizard        -0.024623  0.000205   4.9346   14.4844 -0.002691  0.000008  37.71% 21.40% 22.91% 17.98%
+  fein_ohne     -0.023466  0.000205   4.9311   14.4659 -0.001535  0.000007  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.016522  0.000204   4.9452   14.4441 +0.005410  0.000026  38.67% 20.36% 21.62% 19.34%
+  fein_merk     -0.016779  0.000206   4.9739   14.5936 +0.005152  0.000028  40.03% 19.90% 20.82% 19.24%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.40 SE
+  fein_ohne    minus hand_ohne    +0.000368 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000389 Antes je Hand (SE 0.000008)
+  fein_merk    minus hand_merk    +0.000388 Antes je Hand (SE 0.000012)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.0 s)
+  16 / 3052 Pakete  32 / 3052 Pakete  48 / 3052 Pakete  64 / 3052 Pakete  80 / 3052 Pakete  96 / 3052 Pakete  112 / 3052 Pakete  128 / 3052 Pakete  144 / 3052 Pakete  160 / 3052 Pakete  176 / 3052 Pakete  192 / 3052 Pakete  208 / 3052 Pakete  224 / 3052 Pakete  240 / 3052 Pakete  256 / 3052 Pakete  272 / 3052 Pakete  288 / 3052 Pakete  304 / 3052 Pakete  320 / 3052 Pakete  336 / 3052 Pakete  352 / 3052 Pakete  368 / 3052 Pakete  384 / 3052 Pakete  400 / 3052 Pakete  416 / 3052 Pakete  432 / 3052 Pakete  448 / 3052 Pakete  464 / 3052 Pakete  480 / 3052 Pakete  496 / 3052 Pakete  512 / 3052 Pakete  528 / 3052 Pakete  544 / 3052 Pakete  560 / 3052 Pakete  576 / 3052 Pakete  592 / 3052 Pakete  608 / 3052 Pakete  624 / 3052 Pakete  640 / 3052 Pakete  656 / 3052 Pakete  672 / 3052 Pakete  688 / 3052 Pakete  704 / 3052 Pakete  720 / 3052 Pakete  736 / 3052 Pakete  752 / 3052 Pakete  768 / 3052 Pakete  784 / 3052 Pakete  800 / 3052 Pakete  816 / 3052 Pakete  832 / 3052 Pakete  848 / 3052 Pakete  864 / 3052 Pakete  880 / 3052 Pakete  896 / 3052 Pakete  912 / 3052 Pakete  928 / 3052 Pakete  944 / 3052 Pakete  960 / 3052 Pakete  976 / 3052 Pakete  992 / 3052 Pakete  1008 / 3052 Pakete  1024 / 3052 Pakete  1040 / 3052 Pakete  1056 / 3052 Pakete  1072 / 3052 Pakete  1088 / 3052 Pakete  1104 / 3052 Pakete  1120 / 3052 Pakete  1136 / 3052 Pakete  1152 / 3052 Pakete  1168 / 3052 Pakete  1184 / 3052 Pakete  1200 / 3052 Pakete  1216 / 3052 Pakete  1232 / 3052 Pakete  1248 / 3052 Pakete  1264 / 3052 Pakete  1280 / 3052 Pakete  1296 / 3052 Pakete  1312 / 3052 Pakete  1328 / 3052 Pakete  1344 / 3052 Pakete  1360 / 3052 Pakete  1376 / 3052 Pakete  1392 / 3052 Pakete  1408 / 3052 Pakete  1424 / 3052 Pakete  1440 / 3052 Pakete  1456 / 3052 Pakete  1472 / 3052 Pakete  1488 / 3052 Pakete  1504 / 3052 Pakete  1520 / 3052 Pakete  1536 / 3052 Pakete  1552 / 3052 Pakete  1568 / 3052 Pakete  1584 / 3052 Pakete  1600 / 3052 Pakete  1616 / 3052 Pakete  1632 / 3052 Pakete  1648 / 3052 Pakete  1664 / 3052 Pakete  1680 / 3052 Pakete  1696 / 3052 Pakete  1712 / 3052 Pakete  1728 / 3052 Pakete  1744 / 3052 Pakete  1760 / 3052 Pakete  1776 / 3052 Pakete  1792 / 3052 Pakete  1808 / 3052 Pakete  1824 / 3052 Pakete  1840 / 3052 Pakete  1856 / 3052 Pakete  1872 / 3052 Pakete  1888 / 3052 Pakete  1904 / 3052 Pakete  1920 / 3052 Pakete  1936 / 3052 Pakete  1952 / 3052 Pakete  1968 / 3052 Pakete  1984 / 3052 Pakete  2000 / 3052 Pakete  2016 / 3052 Pakete  2032 / 3052 Pakete  2048 / 3052 Pakete  2064 / 3052 Pakete  2080 / 3052 Pakete  2096 / 3052 Pakete  2112 / 3052 Pakete  2128 / 3052 Pakete  2144 / 3052 Pakete  2160 / 3052 Pakete  2176 / 3052 Pakete  2192 / 3052 Pakete  2208 / 3052 Pakete  2224 / 3052 Pakete  2240 / 3052 Pakete  2256 / 3052 Pakete  2272 / 3052 Pakete  2288 / 3052 Pakete  2304 / 3052 Pakete  2320 / 3052 Pakete  2336 / 3052 Pakete  2352 / 3052 Pakete  2368 / 3052 Pakete  2384 / 3052 Pakete  2400 / 3052 Pakete  2416 / 3052 Pakete  2432 / 3052 Pakete  2448 / 3052 Pakete  2464 / 3052 Pakete  2480 / 3052 Pakete  2496 / 3052 Pakete  2512 / 3052 Pakete  2528 / 3052 Pakete  2544 / 3052 Pakete  2560 / 3052 Pakete  2576 / 3052 Pakete  2592 / 3052 Pakete  2608 / 3052 Pakete  2624 / 3052 Pakete  2640 / 3052 Pakete  2656 / 3052 Pakete  2672 / 3052 Pakete  2688 / 3052 Pakete  2704 / 3052 Pakete  2720 / 3052 Pakete  2736 / 3052 Pakete  2752 / 3052 Pakete  2768 / 3052 Pakete  2784 / 3052 Pakete  2800 / 3052 Pakete  2816 / 3052 Pakete  2832 / 3052 Pakete  2848 / 3052 Pakete  2864 / 3052 Pakete  2880 / 3052 Pakete  2896 / 3052 Pakete  2912 / 3052 Pakete  2928 / 3052 Pakete  2944 / 3052 Pakete  2960 / 3052 Pakete  2976 / 3052 Pakete  2992 / 3052 Pakete  3008 / 3052 Pakete  3024 / 3052 Pakete  3040 / 3052 Pakete                                   Simulation n = 6: 200000000 Runden (1200000000 Haende), seed 1, 52.8 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021884  0.000196   4.9420   16.6435 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  hand_ohne     -0.023787  0.000197   4.9445   16.6917 -0.001903  0.000007  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.014410  0.000196   4.9590   16.6445 +0.007474  0.000027  38.79% 20.52% 21.23% 19.46%
+  hand_merk     -0.014479  0.000197   4.9625   16.7105 +0.007406  0.000027  38.97% 20.52% 20.98% 19.53%
+  karte_exakt   -0.013229  0.000196   4.9630   16.6721 +0.008655  0.000024  38.79% 20.72% 21.53% 18.96%
+  wizard        -0.024585  0.000197   4.9458   16.7000 -0.002701  0.000008  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023417  0.000197   4.9423   16.6776 -0.001532  0.000007  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.014031  0.000196   4.9601   16.6506 +0.007853  0.000027  38.92% 20.18% 21.43% 19.47%
+  fein_merk     -0.014069  0.000197   4.9626   16.7068 +0.007815  0.000027  39.05% 20.17% 21.25% 19.52%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.17 SE
+  fein_ohne    minus hand_ohne    +0.000371 Antes je Hand (SE 0.000003)
+  fein_karte   minus hand_karte   +0.000379 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000410 Antes je Hand (SE 0.000004)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.0 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 7: 50000000 Runden (350000000 Haende), seed 1, 13.9 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.022195  0.000380   4.9338   18.7876 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  hand_ohne     -0.024087  0.000381   4.9363   18.8464 -0.001892  0.000014  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.022774  0.000381   4.9367   18.8726 -0.000579  0.000019  37.71% 21.27% 23.22% 17.81%
+  hand_merk     -0.022774  0.000381   4.9367   18.8726 -0.000579  0.000019  37.71% 21.27% 23.22% 17.81%
+  karte_exakt   -0.022195  0.000380   4.9338   18.7876 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  wizard        -0.024879  0.000381   4.9377   18.8562 -0.002684  0.000015  37.71% 21.41% 22.90% 17.98%
+  fein_ohne     -0.023721  0.000380   4.9341   18.8298 -0.001527  0.000013  37.71% 20.89% 23.29% 18.12%
+  fein_karte    -0.022403  0.000381   4.9346   18.8560 -0.000208  0.000019  37.71% 20.89% 23.58% 17.82%
+  fein_merk     -0.022403  0.000381   4.9346   18.8560 -0.000208  0.000019  37.71% 20.89% 23.58% 17.82%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.91 SE
+  fein_ohne    minus hand_ohne    +0.000366 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000371 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000371 Antes je Hand (SE 0.000005)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.1 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 8: 50000000 Runden (400000000 Haende), seed 1, 15.5 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021803  0.000370   4.9453   20.9580 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  hand_ohne     -0.023688  0.000372   4.9478   21.0276 -0.001884  0.000013  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.024048  0.000374   4.9546   21.1834 -0.002245  0.000021  37.71% 21.27% 25.19% 15.84%
+  hand_merk     -0.024048  0.000374   4.9546   21.1834 -0.002245  0.000021  37.71% 21.27% 25.19% 15.84%
+  karte_exakt   -0.021803  0.000370   4.9453   20.9580 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  wizard        -0.024485  0.000372   4.9492   21.0389 -0.002682  0.000014  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023323  0.000371   4.9457   21.0084 -0.001520  0.000013  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.023690  0.000374   4.9525   21.1645 -0.001887  0.000020  37.71% 20.89% 25.55% 15.85%
+  fein_merk     -0.023690  0.000374   4.9525   21.1645 -0.001887  0.000020  37.71% 20.89% 25.55% 15.85%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.13 SE
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000358 Antes je Hand (SE 0.000005)
+  fein_merk    minus hand_merk    +0.000358 Antes je Hand (SE 0.000005)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.2 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 9: 50000000 Runden (450000000 Haende), seed 1, 16.9 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.020929  0.000363   4.9536   23.1067 +0.000000  0.000000  37.70% 21.29% 21.83% 19.18%
+  hand_ohne     -0.022822  0.000364   4.9561   23.1870 -0.001894  0.000013  37.70% 21.27% 22.93% 18.10%
+  hand_karte    -0.027495  0.000369   4.9703   23.5130 -0.006567  0.000024  37.70% 21.27% 27.40% 13.63%
+  hand_merk     -0.027495  0.000369   4.9703   23.5130 -0.006567  0.000024  37.70% 21.27% 27.40% 13.63%
+  karte_exakt   -0.020929  0.000363   4.9536   23.1067 +0.000000  0.000000  37.70% 21.29% 21.83% 19.18%
+  wizard        -0.023614  0.000365   4.9575   23.1999 -0.002686  0.000013  37.70% 21.41% 22.91% 17.98%
+  fein_ohne     -0.022461  0.000364   4.9540   23.1651 -0.001532  0.000012  37.70% 20.89% 23.29% 18.11%
+  fein_karte    -0.027148  0.000369   4.9681   23.4917 -0.006220  0.000023  37.70% 20.89% 27.77% 13.64%
+  fein_merk     -0.027148  0.000369   4.9681   23.4917 -0.006220  0.000023  37.70% 20.89% 27.77% 13.64%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +2.54 SE
+  fein_ohne    minus hand_ohne    +0.000362 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000347 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000347 Antes je Hand (SE 0.000004)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (29.0 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 10: 50000000 Runden (500000000 Haende), seed 1, 18.3 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021419  0.000356   4.9320   25.1911 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  hand_ohne     -0.023289  0.000358   4.9345   25.2829 -0.001870  0.000012  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.035447  0.000365   4.9570   25.8141 -0.014028  0.000027  37.71% 21.27% 29.81% 11.21%
+  hand_merk     -0.035447  0.000365   4.9570   25.8141 -0.014028  0.000027  37.71% 21.27% 29.81% 11.21%
+  karte_exakt   -0.021419  0.000356   4.9320   25.1911 +0.000000  0.000000  37.71% 21.29% 21.82% 19.19%
+  wizard        -0.024084  0.000358   4.9359   25.2972 -0.002665  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.022926  0.000357   4.9323   25.2584 -0.001507  0.000012  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.035110  0.000365   4.9549   25.7903 -0.013691  0.000027  37.71% 20.89% 30.18% 11.22%
+  fein_merk     -0.035110  0.000365   4.9549   25.7903 -0.013691  0.000027  37.71% 20.89% 30.18% 11.22%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +1.21 SE
+  fein_ohne    minus hand_ohne    +0.000363 Antes je Hand (SE 0.000005)
+  fein_karte   minus hand_karte   +0.000337 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000337 Antes je Hand (SE 0.000004)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (23.6 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 11: 50000000 Runden (550000000 Haende), seed 1, 20.8 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.021522  0.000351   4.9300   27.3091 +0.000000  0.000000  37.71% 21.29% 21.82% 19.18%
+  hand_ohne     -0.023392  0.000352   4.9325   27.4120 -0.001871  0.000012  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.046437  0.000362   4.9642   28.1737 -0.024916  0.000030  37.71% 21.27% 32.39%  8.64%
+  hand_merk     -0.046437  0.000362   4.9642   28.1737 -0.024916  0.000030  37.71% 21.27% 32.39%  8.64%
+  karte_exakt   -0.021522  0.000351   4.9300   27.3091 +0.000000  0.000000  37.71% 21.29% 21.82% 19.18%
+  wizard        -0.024185  0.000353   4.9339   27.4279 -0.002663  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023028  0.000352   4.9303   27.3849 -0.001507  0.000011  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.046111  0.000362   4.9621   28.1474 -0.024590  0.000030  37.71% 20.89% 32.75%  8.65%
+  fein_merk     -0.046111  0.000362   4.9621   28.1474 -0.024590  0.000030  37.71% 20.89% 32.75%  8.65%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung +0.94 SE
+  fein_ohne    minus hand_ohne    +0.000364 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000326 Antes je Hand (SE 0.000004)
+  fein_merk    minus hand_merk    +0.000326 Antes je Hand (SE 0.000004)
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (30.7 s)
+  16 / 763 Pakete  32 / 763 Pakete  48 / 763 Pakete  64 / 763 Pakete  80 / 763 Pakete  96 / 763 Pakete  112 / 763 Pakete  128 / 763 Pakete  144 / 763 Pakete  160 / 763 Pakete  176 / 763 Pakete  192 / 763 Pakete  208 / 763 Pakete  224 / 763 Pakete  240 / 763 Pakete  256 / 763 Pakete  272 / 763 Pakete  288 / 763 Pakete  304 / 763 Pakete  320 / 763 Pakete  336 / 763 Pakete  352 / 763 Pakete  368 / 763 Pakete  384 / 763 Pakete  400 / 763 Pakete  416 / 763 Pakete  432 / 763 Pakete  448 / 763 Pakete  464 / 763 Pakete  480 / 763 Pakete  496 / 763 Pakete  512 / 763 Pakete  528 / 763 Pakete  544 / 763 Pakete  560 / 763 Pakete  576 / 763 Pakete  592 / 763 Pakete  608 / 763 Pakete  624 / 763 Pakete  640 / 763 Pakete  656 / 763 Pakete  672 / 763 Pakete  688 / 763 Pakete  704 / 763 Pakete  720 / 763 Pakete  736 / 763 Pakete  752 / 763 Pakete                                   Simulation n = 12: 50000000 Runden (600000000 Haende), seed 1, 22.0 s. Werte in Antes je Hand.
+  Strategie            EV      (SE)  SD Hand  SD Tisch  EV-Basis      (SE)      4x     2x     1x   Fold
+  basis_exakt   -0.022028  0.000347   4.9393   29.4411 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  hand_ohne     -0.023915  0.000348   4.9418   29.5549 -0.001887  0.000012  37.71% 21.27% 22.93% 18.10%
+  hand_karte    -0.061157  0.000360   4.9830   30.5554 -0.039129  0.000033  37.71% 21.27% 35.00%  6.03%
+  hand_merk     -0.061157  0.000360   4.9830   30.5554 -0.039129  0.000033  37.71% 21.27% 35.00%  6.03%
+  karte_exakt   -0.022028  0.000347   4.9393   29.4411 +0.000000  0.000000  37.71% 21.28% 21.82% 19.19%
+  wizard        -0.024713  0.000349   4.9432   29.5724 -0.002685  0.000013  37.71% 21.41% 22.91% 17.98%
+  fein_ohne     -0.023555  0.000348   4.9396   29.5253 -0.001527  0.000011  37.71% 20.89% 23.29% 18.11%
+  fein_karte    -0.060846  0.000360   4.9809   30.5267 -0.038818  0.000033  37.71% 20.89% 35.37%  6.03%
+  fein_merk     -0.060846  0.000360   4.9809   30.5267 -0.038818  0.000033  37.71% 20.89% 35.37%  6.03%
+  Gegenprobe basis_exakt: Soll -0.021850, Abweichung -0.51 SE
+  fein_ohne    minus hand_ohne    +0.000360 Antes je Hand (SE 0.000004)
+  fein_karte   minus hand_karte   +0.000311 Antes je Hand (SE 0.000003)
+  fein_merk    minus hand_merk    +0.000311 Antes je Hand (SE 0.000003)
+1. Gegenproben des Simulators (Werte in Antes je Hand)
+   n = 1, 1.000.000.000 Runden
+   Größe                                                Simulation       Soll     Abw.
+   EV exakte Basisstrategie                              -0.021780  -0.021850   +0.4 SE
+   Von Hand ohne offene Karten minus Basis               -0.001899  -0.001894   -0.8 SE
+   Von Hand, Regeln des Wizard of Odds minus Basis       -0.002690  -0.002686   -0.6 SE
+   Anteil 4x preflop                                        0.3771     0.3771
+   Anteil 2x am Flop                                        0.2129     0.2128
+   Anteil 1x am River                                       0.2182     0.2182
+   Anteil Fold                                              0.1919     0.1919
+   Durchschnittlicher Gesamteinsatz                         4.1522     4.1522
+   Standardabweichung je Hand                               4.9430 4,94 (Lit.)
+
+   Von Hand mit offenen Karten: Simulation gegen die exakt enumerierte Kontrollstichprobe aus Phase 4
+    n Strategie                            Simulation      (SE)      Phase 4      (SE)     Abw.
+    2 Von Hand: Karte + Regeln               -0.0594%   0.0028       -0.054%    0.026    -0.2 SE
+    2 Von Hand: Merkregel + Regeln           -0.0695%   0.0027       -0.063%    0.025    -0.2 SE
+    2 Karte, danach exakte Basis (Rechner)     +0.1336%   0.0026       +0.143%    0.027    -0.4 SE
+    3 Von Hand: Karte + Regeln               +0.0898%   0.0029       +0.065%    0.026    +0.9 SE
+    3 Von Hand: Merkregel + Regeln           +0.0807%   0.0031       +0.060%    0.027    +0.8 SE
+    3 Karte, danach exakte Basis (Rechner)     +0.2820%   0.0027       +0.271%    0.030    +0.4 SE
+    4 Von Hand: Karte + Regeln               +0.2710%   0.0028       +0.305%    0.038    -0.9 SE
+    4 Von Hand: Merkregel + Regeln           +0.2761%   0.0029       +0.310%    0.038    -0.9 SE
+    4 Karte, danach exakte Basis (Rechner)     +0.4500%   0.0026       +0.489%    0.039    -1.0 SE
+    5 Von Hand: Karte + Regeln               +0.5021%   0.0027       +0.472%    0.037    +0.8 SE
+    5 Von Hand: Merkregel + Regeln           +0.4764%   0.0029       +0.481%    0.038    -0.1 SE
+    5 Karte, danach exakte Basis (Rechner)     +0.6525%   0.0024       +0.619%    0.037    +0.9 SE
+    6 Von Hand: Karte + Regeln               +0.7474%   0.0027       +0.735%    0.043    +0.3 SE
+    6 Von Hand: Merkregel + Regeln           +0.7406%   0.0027       +0.722%    0.043    +0.4 SE
+    6 Karte, danach exakte Basis (Rechner)     +0.8655%   0.0024       +0.856%    0.043    +0.2 SE
+
+   Verfeinerung: ohne offene Karten gegen die Regeln aus Phase 4, gepaart auf denselben Runden.
+   Exakt (Regeltest, gilt fuer jedes n, weil beide die offenen Karten nicht benutzen): +0.000366
+    n   Simulation      (SE)     Abw.
+    1    +0.000368  0.000003   +0.7 SE
+    2    +0.000368  0.000005   +0.4 SE
+    3    +0.000364  0.000004   -0.5 SE
+    4    +0.000364  0.000003   -0.5 SE
+    5    +0.000368  0.000003   +0.5 SE
+    6    +0.000371  0.000003   +1.6 SE
+    7    +0.000366  0.000005   -0.1 SE
+    8    +0.000364  0.000005   -0.3 SE
+    9    +0.000362  0.000005   -0.9 SE
+   10    +0.000363  0.000005   -0.7 SE
+   11    +0.000364  0.000004   -0.5 SE
+   12    +0.000360  0.000004   -1.5 SE
+   n = 1, Verfeinerung minus Basis: Simulation -0.001531, exakt -0.001528, -0.5 SE
+   GEGENPROBEN BESTANDEN
+
+   Verfeinerung gegen die Regeln aus Phase 4 mit offenen Karten (gepaart, % der Ante; positiv = besser):
+    n         Karte + Regeln     Merkregel + Regeln  Hausv. vorher   Hausv. jetzt
+    2       +0.0464 (0.0008)       +0.0459 (0.0008)        2.244 %        2.198 %
+    3       +0.0407 (0.0007)       +0.0455 (0.0015)        2.095 %        2.054 %
+    4       +0.0494 (0.0010)       +0.0392 (0.0004)        1.914 %        1.865 %
+    5       +0.0389 (0.0008)       +0.0388 (0.0012)        1.683 %        1.644 %
+    6       +0.0379 (0.0005)       +0.0410 (0.0004)        1.438 %        1.400 %
+
+2. Streuung je Runde (Antes)
+    n Strategie                      SD Sitz      Korr.     SD Tisch    SD Tisch/√n
+    1 Hand ohne offene Karten, verfeinert     4.943      0.000        4.943          4.943
+    2 Hand ohne offene Karten, verfeinert     4.928      0.181        7.573          5.355
+    2 Hand mit Karten, verfeinert      4.934      0.178        7.573          5.355
+    3 Hand ohne offene Karten, verfeinert     4.942      0.179        9.978          5.761
+    3 Hand mit Karten, verfeinert      4.943      0.176        9.957          5.749
+    4 Hand ohne offene Karten, verfeinert     4.945      0.179       12.266          6.133
+    4 Hand mit Karten, verfeinert      4.947      0.175       12.219          6.109
+    5 Hand ohne offene Karten, verfeinert     4.931      0.180       14.466          6.469
+    5 Hand mit Karten, verfeinert      4.945      0.177       14.444          6.460
+    6 Hand ohne offene Karten, verfeinert     4.942      0.180       16.678          6.809
+    6 Hand mit Karten, verfeinert      4.960      0.176       16.651          6.798
+    7 Hand ohne offene Karten, verfeinert     4.934      0.180       18.830          7.117
+    8 Hand ohne offene Karten, verfeinert     4.946      0.179       21.008          7.428
+    9 Hand ohne offene Karten, verfeinert     4.954      0.179       23.165          7.722
+   10 Hand ohne offene Karten, verfeinert     4.932      0.180       25.258          7.987
+   11 Hand ohne offene Karten, verfeinert     4.930      0.180       27.385          8.257
+   12 Hand ohne offene Karten, verfeinert     4.940      0.180       29.525          8.523
+   Royal Flush (Ergebnis ab 400 Antes): eine von 32.334 Händen, 32 % der Varianz. Ohne sie: SD 4.07 Antes.
+
+3. Je Stunde und Sitz bei 5 € Ante (Tempo 60 − 5 n Runden je Stunde)
+    n  Runden Strategie                                 EV/Hand      (SE)  Euro/Stunde    SD/Stunde
+    1      55 Rechner: exakte Basisstrategie            -2.185%    0.000        -6.01          183
+    1      55 Von Hand ohne offene Karten               -2.375%    0.001        -6.53          183
+    1      55 Von Hand ohne offene Karten, verfeinert    -2.338%    0.001        -6.43          183
+    2      50 Rechner: exakte Basisstrategie            -2.185%    0.000        -5.46          174
+    2      50 Von Hand ohne offene Karten               -2.374%    0.001        -5.94          174
+    2      50 Von Hand: Karte + Regeln                  -2.244%    0.003        -5.61          174
+    2      50 Karte, danach exakte Basis (Rechner)      -2.051%    0.003        -5.13          174
+    2      50 Von Hand ohne offene Karten, verfeinert    -2.337%    0.001        -5.84          174
+    2      50 Von Hand: Karte + Regeln, verfeinert      -2.198%    0.003        -5.49          174
+    2      50 Rechner: volle Information                -1.981%    0.018        -4.95          174
+    3      45 Rechner: exakte Basisstrategie            -2.185%    0.000        -4.92          166
+    3      45 Von Hand ohne offene Karten               -2.375%    0.001        -5.34          166
+    3      45 Von Hand: Karte + Regeln                  -2.095%    0.003        -4.71          166
+    3      45 Karte, danach exakte Basis (Rechner)      -1.903%    0.003        -4.28          166
+    3      45 Von Hand ohne offene Karten, verfeinert    -2.338%    0.001        -5.26          166
+    3      45 Von Hand: Karte + Regeln, verfeinert      -2.054%    0.003        -4.62          166
+    3      45 Rechner: volle Information                -1.758%    0.018        -3.96          166
+    4      40 Rechner: exakte Basisstrategie            -2.185%    0.000        -4.37          156
+    4      40 Von Hand ohne offene Karten               -2.373%    0.001        -4.75          156
+    4      40 Von Hand: Karte + Regeln                  -1.914%    0.003        -3.83          156
+    4      40 Karte, danach exakte Basis (Rechner)      -1.735%    0.003        -3.47          156
+    4      40 Von Hand ohne offene Karten, verfeinert    -2.337%    0.001        -4.67          156
+    4      40 Von Hand: Karte + Regeln, verfeinert      -1.865%    0.003        -3.73          156
+    4      40 Rechner: volle Information                -1.544%    0.022        -3.09          156
+    5      35 Rechner: exakte Basisstrategie            -2.185%    0.000        -3.82          146
+    5      35 Von Hand ohne offene Karten               -2.375%    0.001        -4.16          146
+    5      35 Von Hand: Karte + Regeln                  -1.683%    0.003        -2.95          146
+    5      35 Karte, danach exakte Basis (Rechner)      -1.532%    0.002        -2.68          146
+    5      35 Von Hand ohne offene Karten, verfeinert    -2.338%    0.001        -4.09          146
+    5      35 Von Hand: Karte + Regeln, verfeinert      -1.644%    0.003        -2.88          146
+    5      35 Rechner: volle Information                -1.216%    0.022        -2.13          146
+    6      30 Rechner: exakte Basisstrategie            -2.185%    0.000        -3.28          135
+    6      30 Von Hand ohne offene Karten               -2.375%    0.001        -3.56          135
+    6      30 Von Hand: Karte + Regeln                  -1.438%    0.003        -2.16          136
+    6      30 Karte, danach exakte Basis (Rechner)      -1.320%    0.002        -1.98          136
+    6      30 Von Hand ohne offene Karten, verfeinert    -2.338%    0.001        -3.51          135
+    6      30 Von Hand: Karte + Regeln, verfeinert      -1.400%    0.003        -2.10          136
+    6      30 Rechner: volle Information                -0.883%    0.022        -1.33          136
+
+   Team auf allen Sitzen (von Hand mit offenen Karten), je Stunde:
+    n  Euro/Stunde    SD/Stunde   Ersparnis gegen ohne
+    2       -10.99          268                  +0.70
+    3       -13.87          334                  +1.92
+    4       -14.92          386                  +3.79
+    5       -14.39          427                  +6.07
+    6       -12.60          456                  +8.45
+
+4. Sitzungen eines Sitzes (20.000 gezogene Sitzungen je Zeile, Zufallsfehler der Anteile bis ±0.7 Prozentpunkte)
+   Beträge in Euro bei 5 € Ante. Budget verloren = es reicht nicht mehr für eine volle Hand (6 Antes).
+    n Strategie              Std. im Plus      5 %   Median     95 %   Mittel   Budget verloren: 250 € / 500 € / 1000 €
+    1 ohne offene Karten        2   45.9%     -365      -20      340    -10.2   31.4% / 3.0% / 0.0%
+    1 ohne offene Karten        4   43.8%     -532      -45      478    -23.7   49.7% / 13.5% / 0.2%
+    1 ohne offene Karten        8   43.0%     -790      -78      685    -47.5   65.0% / 32.0% / 3.2%
+    6 ohne offene Karten        2   46.3%     -265      -12      250     -7.0   15.8% / 0.2% / 0.0%
+    6 ohne offene Karten        4   45.8%     -382      -22      355    -13.4   33.7% / 3.8% / 0.0%
+    6 ohne offene Karten        8   43.5%     -562      -50      492    -33.2   51.6% / 15.9% / 0.3%
+    2 mit offenen Karten        2   46.3%     -352      -18      325    -12.3   28.8% / 2.2% / 0.0%
+    2 mit offenen Karten        4   45.1%     -512      -35      460    -21.0   47.3% / 11.8% / 0.1%
+    2 mit offenen Karten        8   43.4%     -748      -70      658    -40.5   63.3% / 29.1% / 2.4%
+    3 mit offenen Karten        2   45.9%     -328      -18      312     -8.3   25.9% / 1.3% / 0.0%
+    3 mit offenen Karten        4   45.0%     -475      -35      435    -17.8   44.1% / 9.3% / 0.0%
+    3 mit offenen Karten        8   43.7%     -695      -60      625    -35.6   60.5% / 25.8% / 1.6%
+    4 mit offenen Karten        2   46.2%     -310      -18      290     -8.1   23.0% / 0.9% / 0.0%
+    4 mit offenen Karten        4   45.1%     -442      -30      415    -13.9   41.1% / 7.3% / 0.0%
+    4 mit offenen Karten        8   44.0%     -660      -52      595    -29.3   58.1% / 22.7% / 1.1%
+    5 mit offenen Karten        2   46.8%     -288      -12      268     -7.8   19.2% / 0.5% / 0.0%
+    5 mit offenen Karten        4   46.1%     -412      -22      382    -14.0   37.2% / 5.3% / 0.0%
+    5 mit offenen Karten        8   44.5%     -595      -42      548    -25.0   54.4% / 18.6% / 0.6%
+    6 mit offenen Karten        2   47.2%     -265      -10      255     -4.9   15.8% / 0.2% / 0.0%
+    6 mit offenen Karten        4   46.2%     -380      -20      355     -9.1   32.8% / 3.6% / 0.0%
+    6 mit offenen Karten        8   45.7%     -548      -32      510    -14.9   50.6% / 14.9% / 0.3%
+
+5. Hypothetische Tische mit positivem Erwartungswert (perfektes Spiel mit Rechner, Team auf allen Sitzen)
+   Streuung und Zusammenhang der Sitze aus der Simulation der Basisstrategie; das ist eine Näherung.
+    n   EV/Hand Runden/h     Euro/h      SD Euro/h    N0 Runden       N0 Stunden    Kapital 5 %
+    9    +0.37%       15      +2.53            447      469.989           31.333      118.638 €
+   10    +0.97%       15      +7.28            488       67.348            4.490       48.961 €
+   11    +1.62%       15     +13.38            529       23.448            1.563       31.319 €
+   12    +2.33%       15     +21.01            570       11.049              737       23.177 €
+   N0 = Runden, nach denen der erwartete Gewinn so groß ist wie eine Standardabweichung.
+   Kapital 5 % = Startkapital des Teams für 5 % Ruinrisiko auf Dauer (Näherung σ² · ln 20 / (2 μ)).
+
+geschrieben: results/phase5_summary.csv
+geschrieben: results/phase5_sitzungen.csv
+geschrieben: results/phase5_langfristig.csv
+geschrieben: analysis/phase5_kosten.svg
+geschrieben: analysis/phase5_sitzung.svg
+ENDE 0

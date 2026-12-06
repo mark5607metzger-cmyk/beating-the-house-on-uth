@@ -5,8 +5,10 @@ Grafiken fuer das README (englisch beschriftet).
     docs/img/ev_by_players.svg            Erwartungswert nach Zahl der Spieler mit offenen Karten, aus
                                           results/collusion_summary.csv (perfektes Spiel, Phase 3) und
                                           results/phase5_summary.csv (von Hand spielbare Strategie, Phase 5)
-    docs/img/strategy_card_6_players.svg  Strategiekarte fuer den Sechsertisch: dieselben Daten und derselbe
-                                          Aufbau wie analysis/strategiekarte_n06.svg, nur englisch beschriftet
+    docs/img/strategy_card_N_players.svg  Strategiekarten fuer 2 bis 6 Spieler (analysis/strategiekarte.py,
+                                          englisch; die deutschen stehen in analysis/strategiekarte_fein_nNN.svg)
+    docs/img/cost_per_hour.svg            Euro je Stunde und Sitz (phase5_praxis.grafik_kosten, englisch)
+    docs/img/session_6_players.svg        Verlauf einer Sitzung am Sechsertisch (phase5_praxis.grafik_sitzung)
 
 PNG-Fassungen erzeugt docs/export_png.py (nur macOS).
 
@@ -18,6 +20,8 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "analysis"))
 import phase4_grafiken as gr     # noqa: E402
+import phase5_praxis as pr       # noqa: E402
+import strategiekarte as sk      # noqa: E402
 
 EV0 = -0.021850
 
@@ -34,8 +38,10 @@ def ev_kurve():
     hand = {}
     for r in gr.lies("phase5_summary.csv"):
         n = int(r["n"])
-        if r["unit"] == "seat" and n <= 6 and r["strategy"] == ("hand_ohne" if n == 1 else "hand_karte"):
-            hand[n] = 100 * float(r["ev_per_hand"])
+        if r["unit"] == "seat" and n <= 6:
+            hand.setdefault(n, {})[r["strategy"]] = 100 * float(r["ev_per_hand"])
+    pre = "fein_" if any("fein_ohne" in d for d in hand.values()) else "hand_"
+    hand = {n: d[pre + ("ohne" if n == 1 else "karte")] for n, d in hand.items()}
     ns = sorted(perfekt)
     W, H, L, R, T, B = 860, 480, 64, 150, 100, 56
     pw, ph = W - L - R, H - T - B
@@ -99,174 +105,40 @@ def ev_kurve():
     print("geschrieben:", os.path.relpath(path, ROOT))
 
 
-# ---------------------------------------------------------------- Strategiekarte, englisch
+# ---------------------------------------------------------------- Praxisgrafiken, englisch
 
-LEGEND = ["never 4x", "4x only with no dead own card", "with at most 1", "with at most 2", "always 4x"]
-TIP = ["never 4x", "4x only if none of your ranks is dead", "4x with at most 1 dead own card",
-       "4x with at most 2 dead own cards", "always 4x"]
-RANKNAME = {"T": "ten", "J": "jack", "Q": "queen", "K": "king"}
-DRILLING = "nur Drilling auf dem Board: Check"
-
-
-def counting_rule(m):
-    """Die Merkregel als englische Textzeilen (wie phase4_grafiken.zeilen_merkregel)."""
-    a, b, c = int(m["count_weight_higher"]), int(m["count_weight_own"]), int(m["count_suited_bonus"])
-    z = ["Points = kicker value (2 to 13 for deuce to king)"]
-    if a:
-        z.append("    + {}dead higher cards".format("" if a == 1 else "{} × ".format(a)))
-    z.append("    − {} × dead own cards".format(b))
-    if c:
-        z.append("    + {} if suited".format(c))
-    schw = []
-    for key in ("T_K", "T_Q", "T_J", "T_T"):
-        v = m.get(key, "")
-        if v != "":
-            schw.append("{} {}".format(RANKNAME[key[2]], "never" if v == "never" else "from " + pct(float(v), 0)))
-    z.append("Raise 4x from this score:")
-    for i in range(0, len(schw), 2):
-        z.append("    " + ",  ".join(schw[i:i + 2]))
-    ab = lambda name: "never" if name == "nie" else "from " + name.rstrip("+")
-    z.append("Pairs: with no dead own card 4x {},".format(ab(m["pairs_dead0"])))
-    z.append("    with 1 dead {}, with 2 dead {}".format(ab(m["pairs_dead1"]), ab(m["pairs_dead2"])))
-    z.append("Everything else as in basic strategy.")
-    z.append("Ace-high: as in basic strategy (always 4x).")
-    return z
-
-
-def flop_river_rules(fr, breite_links, breite_rechts):
-    """Flop- und River-Regeln englisch. Bricht ab, wenn die Regeldaten Ausnahmen enthalten, die hier
-    nicht uebersetzt sind: die englische Karte darf nie stillschweigend von den Regeln abweichen."""
-    ohne = [a for a in fr["flop_exceptions_no_information"].split(" | ") if a]
-    mit = [a for a in fr["flop_exceptions_dead_cards"].split(" | ") if a]
-    if [a for a in ohne if a != DRILLING] or mit:
-        raise SystemExit("Flop-Ausnahmen ohne englische Fassung: {}".format(ohne + mit))
-    links = ["Flop (after checking preflop): bet 2x with"]
-    for g in ("two pair or better" + (", but not with trips that lie entirely on the board" if DRILLING in ohne else ""),
-              "a hidden pair (a hole card pairs the board, or a pocket pair), except 22",
-              "four to a flush with a hidden ten or higher"):
-        links += gr.umbruch("  • " + g, breite_links)
-
-    def satz(k, kp, was):
-        if kp >= 40:
-            return "always with a hidden pair or better, otherwise with fewer than {} {}".format(k, was)
-        if k == kp:
-            return "with fewer than {} {}".format(k, was)
-        return "with fewer than {} {} (with a hidden pair or better: fewer than {})".format(k, was, kp)
-    rechts = ["River (after two checks): bet 1x"]
-    rechts += gr.umbruch("  • " + satz(int(fr["river_live_K"]), int(fr["river_live_K_hidden_pair"]), "live dealer outs")
-                         + ", otherwise fold", breite_rechts)
-    rechts += gr.umbruch("Dealer out = a card that, as one of the dealer's two hole cards, beats your hand. "
-                         "Live = not among the other players' visible cards.", breite_rechts, "")
-    rechts += gr.umbruch("Without visible cards: 1x " + satz(int(fr["river_45_K"]), int(fr["river_45_K_hidden_pair"]), "outs")
-                         + ".", breite_rechts, "")
-    return links, rechts
-
-
-def strategy_card(n):
-    stufe, basis = gr.stufen_je_hand(n), gr.basis_4x()
-    kom, deals = gr.komplett(n)
-    fr, m = gr.flop_river(n), gr.merkregel(n)
-    if stufe is None or not kom or fr is None or m is None:
-        raise SystemExit("Regeltabellen fuer n = {} fehlen. Erst erzeugen: sh build.sh regeln".format(n))
-    Z, X0, Y0 = 46, 24, 104
-    PX = X0 + 13 * Z + 32
-    YR = Y0 + 13 * Z + 44
-    block = flop_river_rules(fr, PX - X0 - 24, 320)
-    W, H = PX + 340, YR + 36 + 18 * max(len(block[0]), len(block[1]))
-    s = gr.svg_kopf(W, H, "Strategy with visible cards: {} players, {} other hole cards visible".format(n, 2 * (n - 1)),
-                    "Dead own cards = other players' visible cards with the rank of one of your two cards. "
-                    "Card: preflop. Flop and river: rules below.")
-    x = X0
-    for lv, text in enumerate(LEGEND):
-        s.append('<rect class="f{}" x="{}" y="68" width="14" height="14" rx="3"/>'.format(lv, x))
-        s.append('<text class="ink2 st" x="{}" y="80">{}</text>'.format(x + 20, gr.esc(text)))
-        x += 20 + 5.9 * len(text) + 20
-    s.append('<line class="rahmen" x1="{0}" x2="{1}" y1="75" y2="75"/>'.format(x, x + 20))
-    s.append('<text class="ink2 st" x="{}" y="80">basic-strategy boundary</text>'.format(x + 28))
-
-    def klasse(i, j):
-        hi, lo = 12 - min(i, j), 12 - max(i, j)
-        return gr.RANKS[hi] * 2 if i == j else gr.RANKS[hi] + gr.RANKS[lo] + ("s" if j > i else "o")
-
-    for i in range(13):
-        for j in range(13):
-            cls = klasse(i, j)
-            lv = stufe[cls]
-            x, y = X0 + j * Z, Y0 + i * Z
-            tip = "{}: {} (basic strategy: {})".format(cls, TIP[lv], "4x" if basis[cls] else "check")
-            s.append('<g><title>{}</title><rect class="f{}" x="{}" y="{}" width="{}" height="{}" rx="3"/>'.format(
-                gr.esc(tip), lv, x + 1, y + 1, Z - 2, Z - 2))
-            if gr.ZELLTEXT[lv]:
-                s.append('<text class="t{} zh" x="{}" y="{}" text-anchor="middle">{}</text>'.format(lv, x + Z / 2, y + 19, cls))
-                s.append('<text class="t{} zr" x="{}" y="{}" text-anchor="middle">{}</text></g>'.format(
-                    lv, x + Z / 2, y + 34, gr.ZELLTEXT[lv]))
-            else:
-                s.append('<text class="t{} zh" x="{}" y="{}" text-anchor="middle">{}</text></g>'.format(lv, x + Z / 2, y + 27, cls))
-
-    def b4(i, j):
-        return 0 <= i < 13 and 0 <= j < 13 and basis[klasse(i, j)]
-    for i in range(13):
-        for j in range(13):
-            if not b4(i, j):
-                continue
-            x, y = X0 + j * Z, Y0 + i * Z
-            for di, dj, seg in ((-1, 0, (x, y, x + Z, y)), (1, 0, (x, y + Z, x + Z, y + Z)),
-                                (0, -1, (x, y, x, y + Z)), (0, 1, (x + Z, y, x + Z, y + Z))):
-                if not b4(i + di, j + dj):
-                    s.append('<line class="rahmen" x1="{}" y1="{}" x2="{}" y2="{}"/>'.format(*seg))
-    s.append('<text class="ink2 st" x="{}" y="{}">Upper right suited, lower left offsuit, diagonal pairs. '
-             'Number = most dead own cards that still allow 4x.</text>'.format(X0, Y0 + 13 * Z + 24))
-
-    # rechte Spalte: Hausvorteil je Strategie; von Hand spielbar farbig, Massstaebe grau
-    y = Y0 + 12
-    s.append('<text class="ink h" x="{}" y="{}">House edge in % of the ante</text>'.format(PX, y))
-    ohne = kom.get("ohne_exakt", kom.get("hand_ohne"))
-    balken = [("By hand, no visible cards", ohne[0], None, "sn"),
-              ("By hand: this card + rules below", kom["komplett_karte"][0], kom["komplett_karte"][1], "s1"),
-              ("By hand: counting rule + rules below", kom["komplett_merk"][0], kom["komplett_merk"][1], "s1"),
-              ("Solver: exact basic strategy", 0.0, None, "sn"),
-              ("Solver: all visible cards used", kom["voll"][0], kom["voll"][1], "sn")]
-    vmax = max(-(EV0 + b[1]) * 100 for b in balken)
-    BW = 230
-    y += 14
-    for name, g, se, farbe in balken:
-        v = -(EV0 + g) * 100
-        tip = "{}: house edge {} %".format(name, pct(v))
-        if se is not None:
-            tip += ", gain over basic strategy {} % (SE {})".format(pct(g * 100, 2, True), pct(se * 100))
-        s.append('<text class="ink2 st" x="{}" y="{}">{}</text>'.format(PX, y + 12, gr.esc(name)))
-        bw = max(BW * v / vmax, 4)
-        s.append('<path class="{}" d="M{x},{y0} h{w} a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-{w} z"><title>{}</title></path>'.format(
-            farbe, gr.esc(tip), x=PX, y0=y + 18, w="{:.1f}".format(bw - 4)))
-        s.append('<text class="ink lab" x="{:.1f}" y="{}">{} %</text>'.format(PX + bw + 8, y + 31, pct(v)))
-        y += 46
-    s.append('<text class="ink2 st" x="{}" y="{}">Control sample: {:,} deals,</text>'.format(PX, y + 8, deals))
-    s.append('<text class="ink2 st" x="{}" y="{}">standard error {} percentage points</text>'.format(
-        PX, y + 24, pct(kom["komplett_karte"][1] * 100)))
-    y += 64
-    s.append('<text class="ink h" x="{}" y="{}">Counting rule instead of the card (king- to ten-high)</text>'.format(PX, y))
-    for zeile in counting_rule(m):
-        y += 19
-        einzug = len(zeile) - len(zeile.lstrip())
-        s.append('<text class="ink st" x="{}" y="{}">{}</text>'.format(PX + 4 * einzug, y, gr.esc(zeile.strip())))
-    s.append('<line class="axis" x1="{}" x2="{}" y1="{}" y2="{}"/>'.format(X0, W - 24, YR - 8, YR - 8))
-    for x, zeilen in ((X0, block[0]), (PX, block[1])):
-        y = YR + 14
-        for k, zeile in enumerate(zeilen):
-            einzug = len(zeile) - len(zeile.lstrip())
-            s.append('<text class="{}" x="{}" y="{}">{}</text>'.format(
-                "ink h" if k == 0 else "ink st", x + 4 * einzug, y, gr.esc(zeile.strip())))
-            y += 18
-    s.append("</svg>")
-    path = os.path.join(ROOT, "docs", "img", "strategy_card_{}_players.svg".format(n))
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(s))
-    print("geschrieben:", os.path.relpath(path, ROOT))
+def praxis():
+    """Die Grafiken aus phase5_praxis.py englisch, rekonstruiert aus den geschriebenen Ergebnisdateien
+    (results/phase5_summary.csv und results/phase5_sitzungen.csv), ohne die Sitzungen neu zu ziehen."""
+    zeilen = []
+    for r in gr.lies("phase5_summary.csv"):
+        zeilen.append(dict(n=int(r["n"]), strategie=r["strategy"], einheit=r["unit"], rph=int(r["rounds_per_hour"]),
+                           ev=float(r["ev_per_hand"]), sd_eur_h=float(r["sd_eur_per_hour"]),
+                           eur_h=float(r["ev_per_hand"]) * int(r["seats"]) * int(r["rounds_per_hour"]) * float(r["ante_eur"])))
+    fein = any(z["strategie"] == "fein_karte" for z in zeilen)
+    ohne, karte = ("fein_ohne", "fein_karte") if fein else ("hand_ohne", "hand_karte")
+    p = pr.grafik_kosten(zeilen, (ohne, karte), "en", os.path.join(ROOT, "docs", "img", "cost_per_hour.svg"))
+    print("geschrieben:", os.path.relpath(p, ROOT))
+    verlauf, anz = [], 0
+    for r in gr.lies("phase5_sitzungen.csv"):
+        if int(r["n"]) == 6 and r["strategy"] == karte and r["unit"] == "seat":
+            anz = int(r["sessions"])
+            verlauf.append(dict(stunden=float(r["hours"]), runden=int(r["rounds"]), vorn=float(r["p_ahead"]),
+                                mittel=float(r["mean_antes"]), **{k: float(r[k]) for k in ("q05", "q25", "q50", "q75", "q95")}))
+    if verlauf:
+        pr.SITZUNGEN = anz
+        sd = next(z for z in zeilen if z["n"] == 6 and z["strategie"] == karte and z["einheit"] == "seat")
+        p = pr.grafik_sitzung(verlauf, 6, pr.runden_je_stunde(6), sd["sd_eur_h"], "en",
+                              os.path.join(ROOT, "docs", "img", "session_6_players.svg"))
+        print("geschrieben:", os.path.relpath(p, ROOT))
 
 
 def main():
     ev_kurve()
-    strategy_card(6)
+    praxis()
+    basis, runden = gr.basis_4x(), sk.runden_je_n()
+    for n in range(2, 7):
+        print("geschrieben:", os.path.relpath(sk.karte(n, "en", basis, runden.get(n, 0)), ROOT))
 
 
 if __name__ == "__main__":
