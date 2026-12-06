@@ -1,0 +1,8 @@
+Basistabellen: Flop (1755 kanonische Flops) und River (2598960 Boards), EV Basisstrategie -0.021850 Antes (63.3 s)
+Regeltest n = 1: alle 169 Startklassen exakt, Preflop nach Basisstrategie
+  Basisstrategie exakt:                                  -0.021850 Antes (Soll -0.021850)
+  Flop exakt, River nach Regel ohne Information:         -0.023255
+  Flop und River nach Regel ohne Information:            -0.024536
+  Flop und River nach Regel mit Information (n = 1):     -0.024536
+  Laufzeit 5123.8 s
+REGELTEST BESTANDEN

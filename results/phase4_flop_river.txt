@@ -1,0 +1,183 @@
+Merkmalssummen (seed 1): n = 2: 1500 Verteilungen, n = 3: 2000 Verteilungen, n = 4: 2000 Verteilungen, n = 5: 2000 Verteilungen, n = 6: 2000 Verteilungen
+Alle Werte in % der Ante je Hand, SE aus 10 Teilstichproben.
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+
+Flop ohne Information, Ausnahmen von der Regel des Wizard (alle n gemeinsam):
+    + nur Drilling auf dem Board: Check                                                                    +0.0515 % (SE 0.0004)
+==============================================================================================================
+n = 2 Spieler, 1500 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1398 (SE 0.0055)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1036 (SE 0.0038)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.1398 (SE 0.0055)
+    River mit toten Karten: < 21 lebende Outs, mit verdecktem Paar < 20      -0.1015 (SE 0.0036)
+    River informiert optimal (Obergrenze)                                    +0.0186
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1384 (SE 0.0041)
+    Flop ohne Information mit Ausnahmen (River nach Regel ohne Information)  -0.0858 (SE 0.0046)
+  Wo die Regel ohne Information Wert liegen laesst (River mit lebenden Outs):
+    Gruppe                                                d1  d2  d3   Anteil  Regel 2x  Basis 2x    Ertrag
+    nichts, Flush-Draw mit Zehn+                           0   2   0   0.008%      100%       55%   +0.0002
+    nichts, Flush-Draw mit Zehn+                           0   2   1   0.003%      100%       52%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   1   0.001%        0%       68%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   0   0.002%        0%       59%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  0   0   1   0.004%        0%       68%   +0.0000
+    nur Paar auf dem Board, Flush-Draw mit Zehn+           0   2   0   0.001%      100%       63%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   0   0.000%        0%       62%   +0.0000
+  Ausnahmen mit toten Karten (Fortsetzung: River nach der Regel mit lebenden Outs):
+    keine Ausnahme lohnt sich
+    Flop Ausnahmen mit toten Karten gegen die Regel ohne Information         +0.0000 (SE 0.0000)
+    Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst) +0.0015
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0084
+==============================================================================================================
+n = 3 Spieler, 2000 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1365 (SE 0.0032)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1017 (SE 0.0012)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.3302 (SE 0.0050)
+    River mit toten Karten: < 19 lebende Outs, mit verdecktem Paar < 19      -0.0928 (SE 0.0025)
+    River informiert optimal (Obergrenze)                                    +0.0483
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1360 (SE 0.0024)
+    Flop ohne Information mit Ausnahmen (River nach Regel ohne Information)  -0.0862 (SE 0.0019)
+  Wo die Regel ohne Information Wert liegen laesst (River mit lebenden Outs):
+    Gruppe                                                d1  d2  d3   Anteil  Regel 2x  Basis 2x    Ertrag
+    nichts, Flush-Draw mit Zehn+                           0   1   3   0.004%      100%       77%   +0.0002
+    nichts, Flush-Draw mit Zehn+                           0   1   2   0.023%      100%       75%   +0.0002
+    nichts, Flush-Draw mit Zehn+                           0   0   3   0.009%      100%       81%   +0.0001
+    nichts, Flush-Draw mit Zehn+                           1   1   3   0.002%      100%       71%   +0.0001
+    nichts, Flush-Draw mit Zehn+                           0   2   1   0.016%      100%       78%   +0.0000
+    nur Paar auf dem Board, Flush-Draw mit Zehn+           0   1   3   0.001%      100%       85%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   1   0.002%        0%       65%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   0   0.001%        0%       64%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   1   0.001%        0%       60%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   2   0.001%        0%       61%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   0   0.003%        0%       66%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  0   0   2   0.001%        0%       72%   +0.0000
+    nichts, Flush-Draw mit Zehn+                           0   2   2   0.004%      100%       87%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   0   0.000%        0%       57%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   1   0.000%        0%       58%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          3   0   0   0.000%        0%       23%   +0.0000
+  Ausnahmen mit toten Karten (Fortsetzung: River nach der Regel mit lebenden Outs):
+    keine Ausnahme lohnt sich
+    Flop Ausnahmen mit toten Karten gegen die Regel ohne Information         +0.0000 (SE 0.0000)
+    Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst) +0.0049
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0178
+==============================================================================================================
+n = 4 Spieler, 2000 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1362 (SE 0.0037)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1025 (SE 0.0029)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.7202 (SE 0.0092)
+    River mit toten Karten: < 18 lebende Outs, mit verdecktem Paar < 18      -0.0722 (SE 0.0024)
+    River informiert optimal (Obergrenze)                                    +0.0820
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1327 (SE 0.0021)
+    Flop ohne Information mit Ausnahmen (River nach Regel ohne Information)  -0.0810 (SE 0.0022)
+  Wo die Regel ohne Information Wert liegen laesst (River mit lebenden Outs):
+    Gruppe                                                d1  d2  d3   Anteil  Regel 2x  Basis 2x    Ertrag
+    nichts, Flush-Draw mit Zehn+                           0   2   2   0.012%      100%       73%   +0.0004
+    nichts, Flush-Draw mit Zehn+                           0   1   3   0.011%      100%       74%   +0.0003
+    nichts, Flush-Draw mit Zehn+                           0   2   3   0.003%      100%       72%   +0.0002
+    nichts, Flush-Draw mit Zehn+                           0   0   3   0.012%      100%       80%   +0.0001
+    nichts, Flush-Draw mit Zehn+                           1   1   3   0.012%      100%       79%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   1   0.001%        0%       64%   +0.0000
+    nichts, Flush-Draw mit Zehn+                           1   2   3   0.002%      100%       82%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   2   0.001%        0%       70%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   2   0.000%        0%       62%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   1   0.000%        0%       69%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   1   0.002%        0%       64%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          3   0   0   0.000%        0%       13%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   0   0.001%        0%       58%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   3   0.000%        0%       58%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   0   0.000%        0%       52%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   2   0.000%        0%       56%   +0.0000
+  Ausnahmen mit toten Karten (Fortsetzung: River nach der Regel mit lebenden Outs):
+    keine Ausnahme lohnt sich
+    Flop Ausnahmen mit toten Karten gegen die Regel ohne Information         +0.0000 (SE 0.0000)
+    Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst) +0.0057
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0286
+==============================================================================================================
+n = 5 Spieler, 2000 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1435 (SE 0.0020)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1080 (SE 0.0017)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -1.1710 (SE 0.0100)
+    River mit toten Karten: < 17 lebende Outs, mit verdecktem Paar < 17      -0.0486 (SE 0.0036)
+    River informiert optimal (Obergrenze)                                    +0.1165
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1366 (SE 0.0024)
+    Flop ohne Information mit Ausnahmen (River nach Regel ohne Information)  -0.0837 (SE 0.0028)
+  Wo die Regel ohne Information Wert liegen laesst (River mit lebenden Outs):
+    Gruppe                                                d1  d2  d3   Anteil  Regel 2x  Basis 2x    Ertrag
+    nichts, Flush-Draw mit Zehn+                           0   2   3   0.009%      100%       77%   +0.0006
+    nichts, Flush-Draw mit Zehn+                           1   2   3   0.013%      100%       76%   +0.0006
+    nichts, Flush-Draw mit Zehn+                           0   1   3   0.017%      100%       80%   +0.0004
+    nichts, Flush-Draw mit Zehn+                           0   2   2   0.014%      100%       75%   +0.0003
+    nichts, Flush-Draw mit Zehn+                           2   2   3   0.006%      100%       77%   +0.0001
+    nichts, Flush-Draw mit Zehn+                           0   0   3   0.008%      100%       78%   +0.0001
+    nur Paar auf dem Board, Flush-Draw unter Zehn          2   0   0   0.002%        0%       26%   +0.0001
+    nur Paar auf dem Board, Flush-Draw unter Zehn          1   0   0   0.002%        0%       27%   +0.0001
+    nur Paar auf dem Board, Flush-Draw mit Zehn+           0   2   3   0.002%      100%       90%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   1   0.001%        0%       67%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   2   0.001%        0%       67%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   1   0.002%        0%       68%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   2   0.000%        0%       69%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   3   0.001%        0%       68%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          3   0   0   0.000%        0%       30%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   3   0.001%        0%       65%   +0.0000
+  Ausnahmen mit toten Karten (Fortsetzung: River nach der Regel mit lebenden Outs):
+    keine Ausnahme lohnt sich
+    Flop Ausnahmen mit toten Karten gegen die Regel ohne Information         +0.0000 (SE 0.0000)
+    Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst) +0.0085
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0414
+==============================================================================================================
+n = 6 Spieler, 2000 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1371 (SE 0.0051)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1010 (SE 0.0037)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -1.8283 (SE 0.0182)
+    River mit toten Karten: < 16 lebende Outs, mit verdecktem Paar < 17      -0.0099 (SE 0.0033)
+    River informiert optimal (Obergrenze)                                    +0.1651
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1371 (SE 0.0024)
+    Flop ohne Information mit Ausnahmen (River nach Regel ohne Information)  -0.0861 (SE 0.0018)
+  Wo die Regel ohne Information Wert liegen laesst (River mit lebenden Outs):
+    Gruppe                                                d1  d2  d3   Anteil  Regel 2x  Basis 2x    Ertrag
+    nichts, Flush-Draw mit Zehn+                           1   2   3   0.033%      100%       78%   +0.0010
+    nichts, Flush-Draw mit Zehn+                           0   2   3   0.013%      100%       76%   +0.0007
+    nichts, Flush-Draw mit Zehn+                           0   1   3   0.012%      100%       80%   +0.0003
+    nichts, Flush-Draw mit Zehn+                           2   2   3   0.028%      100%       79%   +0.0003
+    nichts, Flush-Draw mit Zehn+                           0   2   2   0.013%      100%       77%   +0.0002
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   2   0.001%        0%       68%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   3   0.001%        0%       75%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   3   0.001%        0%       69%   +0.0001
+    Taschenpaar 22, Flush-Draw unter Zehn                  3   0   1   0.001%        0%       68%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  2   0   2   0.001%        0%       70%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          3   0   1   0.001%        0%       10%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          3   1   0   0.001%        0%       15%   +0.0000
+    Taschenpaar 22, Flush-Draw unter Zehn                  1   0   3   0.001%        0%       64%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          2   0   1   0.004%        0%       13%   +0.0000
+    nur Paar auf dem Board, Flush-Draw mit Zehn+           0   2   3   0.005%      100%       90%   +0.0000
+    nur Paar auf dem Board, Flush-Draw unter Zehn          2   1   0   0.002%        0%       18%   +0.0000
+  Ausnahmen mit toten Karten (Fortsetzung: River nach der Regel mit lebenden Outs):
+    keine Ausnahme lohnt sich
+    Flop Ausnahmen mit toten Karten gegen die Regel ohne Information         +0.0000 (SE 0.0000)
+    Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst) +0.0130
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0575
+
+geschrieben: results/regeln_spiel_nNN.txt, results/phase4_flop_river_summary.csv und results/phase4_flop_river_regeln.csv fuer n = 2, 3, 4, 5, 6

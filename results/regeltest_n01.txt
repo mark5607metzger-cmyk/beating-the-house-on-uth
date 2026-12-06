@@ -1,0 +1,7 @@
+Regeltest n = 1: alle 169 Startklassen exakt, Preflop nach Basisstrategie
+  Basisstrategie exakt:                                  -0.021850 Antes (Soll -0.021850)
+  Flop exakt, River nach Regel ohne Information:         -0.022893
+  Flop und River nach Regel ohne Information:            -0.023744
+  Flop und River nach Regel mit Information (n = 1):     -0.032548
+  Laufzeit 156.9 s
+REGELTEST BESTANDEN

@@ -46,7 +46,9 @@ def lade(path, n):
                 key = (int(r["seed"]), int(r["deal"]))
                 seat = int(r["seat"])
                 vals = (r["hand"], r["pre_base"] == "4x", float(r["ev_4x"]), float(r["ev_check_base"]),
-                        float(r["ev_check_inf"]), float(r["ev_base"]), float(r["ev_inf"]))
+                        float(r["ev_check_inf"]), float(r["ev_base"]), float(r["ev_inf"]),
+                        # nur in Dateien mit Regelspalten (Solver mit Regeldatei), sonst None
+                        tuple(float(r[k]) if r.get(k) else None for k in ("ev_check_wiz", "ev_check_bw", "ev_check_regel")))
             except (KeyError, ValueError, TypeError):
                 continue
             if int(r["n"]) == n and len(vals[0]) == 4:
@@ -68,7 +70,8 @@ def lade(path, n):
             hands.append(dict(deal=key, cls=cls, base4=v[1], t4=v[2], cb=v[3], ci=v[4], D=v[2] - v[3],
                               dhi=dhi, dlo=dlo, own=dhi + dlo, over=over, under=under,
                               punkte=-W_OWN * (dhi + dlo) + over,
-                              gain_all=v[6] - v[5]))
+                              gain_all=v[6] - v[5], ev_base=v[5],
+                              cw=v[7][0], cbw=v[7][1], cr=v[7][2]))
     return hands
 
 

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" width="820" height="480" role="img">
+<title>Erwartungswert je Strategie nach Zahl der Spieler mit offenen Karten</title>
+<style>
+  .bg{fill:#ffffff} .ink{fill:#191919} .ink2{fill:#666666}
+  .grid{stroke:#e7e7e7;stroke-width:1} .axis{stroke:#c2c2c2;stroke-width:1}
+  .rahmen{stroke:#191919;stroke-width:2.5;stroke-linecap:round;fill:none}
+  .f0{fill:#f3f3f3} .f1{fill:#84b9f3} .f2{fill:#338ced} .f3{fill:#1b64be} .f4{fill:#0e3d7e}
+  .t0{fill:#666666} .t1{fill:#191919} .t2{fill:#191919} .t3{fill:#ffffff} .t4{fill:#ffffff}
+  .s1{fill:#257de0} .s2{fill:#f47230} .s3{fill:#00b894} .s4{fill:#f2a600} .sn{fill:#c2c2c2}
+  .l1{stroke:#257de0;fill:none} .l2{stroke:#f47230;fill:none} .l3{stroke:#00b894;fill:none} .l4{stroke:#f2a600;fill:none}
+  .ln{stroke:#c2c2c2;fill:none}
+  .ring{stroke:#ffffff;stroke-width:2}
+  text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .t{font-size:16px;font-weight:600} .st{font-size:12px} .tick{font-size:12px;font-variant-numeric:tabular-nums}
+  .lab{font-size:12px;font-weight:600} .h{font-size:13px;font-weight:600}
+  .zh{font-size:11px;font-weight:600} .zr{font-size:11px}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#191919} .ink{fill:#efefef} .ink2{fill:#9c9c9c}
+    .grid{stroke:#303030} .axis{stroke:#474747} .rahmen{stroke:#efefef}
+    .f0{fill:#242424} .f1{fill:#1757ac} .f2{fill:#257de0} .f3{fill:#6aabf1} .f4{fill:#b6d5f8}
+    .t0{fill:#9c9c9c} .t1{fill:#ffffff} .t2{fill:#ffffff} .t3{fill:#0b0b0b} .t4{fill:#0b0b0b}
+    .s1{fill:#338ced} .s2{fill:#e76624} .s3{fill:#00a888} .s4{fill:#d28e05} .sn{fill:#474747}
+    .l1{stroke:#338ced} .l2{stroke:#e76624} .l3{stroke:#00a888} .l4{stroke:#d28e05} .ln{stroke:#474747}
+    .ring{stroke:#191919}
+  }
+</style>
+<rect class="bg" width="820" height="480"/>
+<text class="ink t" x="24" y="32">Erwartungswert je Strategie nach Zahl der Spieler mit offenen Karten</text>
+<text class="ink2 st" x="24" y="52">In % der Ante, gemessen auf der Kontrollstichprobe (seed 2). Striche: 95-%-Konfidenzintervall.</text>
+<circle class="s1" cx="29" cy="75" r="5"/>
+<text class="ink2 st" x="40" y="79">Von Hand: Merkregel + Flop- und River-Regeln</text>
+<circle class="s2" cx="324.6" cy="75" r="5"/>
+<text class="ink2 st" x="335.6" y="79">Von Hand: Karte + Flop- und River-Regeln</text>
+<circle class="s3" cx="29" cy="95" r="5"/>
+<text class="ink2 st" x="40" y="99">Karte, danach exakte Basis (Rechner)</text>
+<circle class="s4" cx="277.4" cy="95" r="5"/>
+<text class="ink2 st" x="288.4" y="99">Volle Information (Rechner)</text>
+<line class="grid" x1="64" x2="588" y1="424.0" y2="424.0"/>
+<text class="ink2 tick" x="56" y="428.0" text-anchor="end">−2,4 %</text>
+<line class="grid" x1="64" x2="588" y1="389.8" y2="389.8"/>
+<text class="ink2 tick" x="56" y="393.8" text-anchor="end">−2,2 %</text>
+<line class="grid" x1="64" x2="588" y1="355.6" y2="355.6"/>
+<text class="ink2 tick" x="56" y="359.6" text-anchor="end">−2,0 %</text>
+<line class="grid" x1="64" x2="588" y1="321.3" y2="321.3"/>
+<text class="ink2 tick" x="56" y="325.3" text-anchor="end">−1,8 %</text>
+<line class="grid" x1="64" x2="588" y1="287.1" y2="287.1"/>
+<text class="ink2 tick" x="56" y="291.1" text-anchor="end">−1,6 %</text>
+<line class="grid" x1="64" x2="588" y1="252.9" y2="252.9"/>
+<text class="ink2 tick" x="56" y="256.9" text-anchor="end">−1,4 %</text>
+<line class="grid" x1="64" x2="588" y1="218.7" y2="218.7"/>
+<text class="ink2 tick" x="56" y="222.7" text-anchor="end">−1,2 %</text>
+<line class="grid" x1="64" x2="588" y1="184.4" y2="184.4"/>
+<text class="ink2 tick" x="56" y="188.4" text-anchor="end">−1,0 %</text>
+<line class="grid" x1="64" x2="588" y1="150.2" y2="150.2"/>
+<text class="ink2 tick" x="56" y="154.2" text-anchor="end">−0,8 %</text>
+<line class="grid" x1="64" x2="588" y1="116.0" y2="116.0"/>
+<text class="ink2 tick" x="56" y="120.0" text-anchor="end">−0,6 %</text>
+<text class="ink2 tick" x="116.4" y="444" text-anchor="middle">2</text>
+<text class="ink2 tick" x="221.2" y="444" text-anchor="middle">3</text>
+<text class="ink2 tick" x="326.0" y="444" text-anchor="middle">4</text>
+<text class="ink2 tick" x="430.8" y="444" text-anchor="middle">5</text>
+<text class="ink2 tick" x="535.6" y="444" text-anchor="middle">6</text>
+<text class="ink2 st" x="326.0" y="468" text-anchor="middle">Spieler am Tisch (n), alle Karten offen</text>
+<line class="ln" stroke-width="2" x1="64" x2="588" y1="387.2" y2="387.2"/>
+<line class="ln" stroke-width="2" stroke-dasharray="6 5" x1="64" x2="588" y1="419.6" y2="419.6"/>
+<line class="l1" stroke-width="1.5" stroke-linecap="round" x1="108.9" x2="108.9" y1="389.8" y2="406.3"/>
+<line class="l1" stroke-width="1.5" stroke-linecap="round" x1="213.7" x2="213.7" y1="368.0" y2="385.9"/>
+<line class="l1" stroke-width="1.5" stroke-linecap="round" x1="318.5" x2="318.5" y1="321.3" y2="347.0"/>
+<line class="l1" stroke-width="1.5" stroke-linecap="round" x1="423.3" x2="423.3" y1="292.2" y2="317.5"/>
+<line class="l1" stroke-width="1.5" stroke-linecap="round" x1="528.1" x2="528.1" y1="249.2" y2="278.1"/>
+<polyline class="l1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="108.9,398.1 213.7,376.9 318.5,334.2 423.3,304.9 528.1,263.7"/>
+<circle class="s1 ring" cx="108.9" cy="398.1" r="5"><title>Von Hand: Merkregel + Flop- und River-Regeln, n = 2: EV −2,25 % der Ante, Gewinn gegenüber Basis −0,06 (SE 0,02)</title></circle>
+<circle class="s1 ring" cx="213.7" cy="376.9" r="5"><title>Von Hand: Merkregel + Flop- und River-Regeln, n = 3: EV −2,12 % der Ante, Gewinn gegenüber Basis +0,06 (SE 0,03)</title></circle>
+<circle class="s1 ring" cx="318.5" cy="334.2" r="5"><title>Von Hand: Merkregel + Flop- und River-Regeln, n = 4: EV −1,88 % der Ante, Gewinn gegenüber Basis +0,31 (SE 0,04)</title></circle>
+<circle class="s1 ring" cx="423.3" cy="304.9" r="5"><title>Von Hand: Merkregel + Flop- und River-Regeln, n = 5: EV −1,70 % der Ante, Gewinn gegenüber Basis +0,48 (SE 0,04)</title></circle>
+<circle class="s1 ring" cx="528.1" cy="263.7" r="5"><title>Von Hand: Merkregel + Flop- und River-Regeln, n = 6: EV −1,46 % der Ante, Gewinn gegenüber Basis +0,72 (SE 0,04)</title></circle>
+<line class="l2" stroke-width="1.5" stroke-linecap="round" x1="113.9" x2="113.9" y1="387.8" y2="405.1"/>
+<line class="l2" stroke-width="1.5" stroke-linecap="round" x1="218.7" x2="218.7" y1="367.3" y2="385.0"/>
+<line class="l2" stroke-width="1.5" stroke-linecap="round" x1="323.5" x2="323.5" y1="322.2" y2="347.9"/>
+<line class="l2" stroke-width="1.5" stroke-linecap="round" x1="428.3" x2="428.3" y1="294.1" y2="318.8"/>
+<line class="l2" stroke-width="1.5" stroke-linecap="round" x1="533.1" x2="533.1" y1="247.0" y2="275.9"/>
+<polyline class="l2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="113.9,396.4 218.7,376.1 323.5,335.0 428.3,306.4 533.1,261.5"/>
+<circle class="s2 ring" cx="113.9" cy="396.4" r="5"><title>Von Hand: Karte + Flop- und River-Regeln, n = 2: EV −2,24 % der Ante, Gewinn gegenüber Basis −0,05 (SE 0,03)</title></circle>
+<circle class="s2 ring" cx="218.7" cy="376.1" r="5"><title>Von Hand: Karte + Flop- und River-Regeln, n = 3: EV −2,12 % der Ante, Gewinn gegenüber Basis +0,06 (SE 0,03)</title></circle>
+<circle class="s2 ring" cx="323.5" cy="335.0" r="5"><title>Von Hand: Karte + Flop- und River-Regeln, n = 4: EV −1,88 % der Ante, Gewinn gegenüber Basis +0,31 (SE 0,04)</title></circle>
+<circle class="s2 ring" cx="428.3" cy="306.4" r="5"><title>Von Hand: Karte + Flop- und River-Regeln, n = 5: EV −1,71 % der Ante, Gewinn gegenüber Basis +0,47 (SE 0,04)</title></circle>
+<circle class="s2 ring" cx="533.1" cy="261.5" r="5"><title>Von Hand: Karte + Flop- und River-Regeln, n = 6: EV −1,45 % der Ante, Gewinn gegenüber Basis +0,73 (SE 0,04)</title></circle>
+<line class="l3" stroke-width="1.5" stroke-linecap="round" x1="118.9" x2="118.9" y1="353.8" y2="371.6"/>
+<line class="l3" stroke-width="1.5" stroke-linecap="round" x1="223.7" x2="223.7" y1="331.0" y2="350.9"/>
+<line class="l3" stroke-width="1.5" stroke-linecap="round" x1="328.5" x2="328.5" y1="290.6" y2="316.6"/>
+<line class="l3" stroke-width="1.5" stroke-linecap="round" x1="433.3" x2="433.3" y1="269.0" y2="293.7"/>
+<line class="l3" stroke-width="1.5" stroke-linecap="round" x1="538.1" x2="538.1" y1="226.3" y2="255.1"/>
+<polyline class="l3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="118.9,362.7 223.7,340.9 328.5,303.6 433.3,281.3 538.1,240.7"/>
+<circle class="s3 ring" cx="118.9" cy="362.7" r="5"><title>Karte, danach exakte Basis (Rechner), n = 2: EV −2,04 % der Ante, Gewinn gegenüber Basis +0,14 (SE 0,03)</title></circle>
+<circle class="s3 ring" cx="223.7" cy="340.9" r="5"><title>Karte, danach exakte Basis (Rechner), n = 3: EV −1,91 % der Ante, Gewinn gegenüber Basis +0,27 (SE 0,03)</title></circle>
+<circle class="s3 ring" cx="328.5" cy="303.6" r="5"><title>Karte, danach exakte Basis (Rechner), n = 4: EV −1,70 % der Ante, Gewinn gegenüber Basis +0,49 (SE 0,04)</title></circle>
+<circle class="s3 ring" cx="433.3" cy="281.3" r="5"><title>Karte, danach exakte Basis (Rechner), n = 5: EV −1,57 % der Ante, Gewinn gegenüber Basis +0,62 (SE 0,04)</title></circle>
+<circle class="s3 ring" cx="538.1" cy="240.7" r="5"><title>Karte, danach exakte Basis (Rechner), n = 6: EV −1,33 % der Ante, Gewinn gegenüber Basis +0,86 (SE 0,04)</title></circle>
+<line class="l4" stroke-width="1.5" stroke-linecap="round" x1="123.9" x2="123.9" y1="345.0" y2="362.7"/>
+<line class="l4" stroke-width="1.5" stroke-linecap="round" x1="228.7" x2="228.7" y1="308.5" y2="328.9"/>
+<line class="l4" stroke-width="1.5" stroke-linecap="round" x1="333.5" x2="333.5" y1="252.0" y2="278.7"/>
+<line class="l4" stroke-width="1.5" stroke-linecap="round" x1="438.3" x2="438.3" y1="211.8" y2="237.8"/>
+<line class="l4" stroke-width="1.5" stroke-linecap="round" x1="543.1" x2="543.1" y1="149.9" y2="179.7"/>
+<polyline class="l4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="123.9,353.9 228.7,318.7 333.5,265.3 438.3,224.8 543.1,164.8"/>
+<circle class="s4 ring" cx="123.9" cy="353.9" r="5"><title>Volle Information (Rechner), n = 2: EV −1,99 % der Ante, Gewinn gegenüber Basis +0,19 (SE 0,03)</title></circle>
+<circle class="s4 ring" cx="228.7" cy="318.7" r="5"><title>Volle Information (Rechner), n = 3: EV −1,78 % der Ante, Gewinn gegenüber Basis +0,40 (SE 0,03)</title></circle>
+<circle class="s4 ring" cx="333.5" cy="265.3" r="5"><title>Volle Information (Rechner), n = 4: EV −1,47 % der Ante, Gewinn gegenüber Basis +0,71 (SE 0,04)</title></circle>
+<circle class="s4 ring" cx="438.3" cy="224.8" r="5"><title>Volle Information (Rechner), n = 5: EV −1,24 % der Ante, Gewinn gegenüber Basis +0,95 (SE 0,04)</title></circle>
+<circle class="s4 ring" cx="543.1" cy="164.8" r="5"><title>Volle Information (Rechner), n = 6: EV −0,89 % der Ante, Gewinn gegenüber Basis +1,30 (SE 0,04)</title></circle>
+<text class="ink lab" x="600" y="168.8">Volle Information −0,89 %</text>
+<text class="ink lab" x="600" y="244.7">Karte + exakte Basis −1,33 %</text>
+<text class="ink lab" x="600" y="265.5">Hand, Karte −1,45 %</text>
+<text class="ink lab" x="600" y="281.5">Hand, Merkregel −1,46 %</text>
+<text class="ink lab" x="600" y="391.2">Exakte Basis −2,19 %</text>
+<text class="ink lab" x="600" y="423.6">Von Hand ohne Karten −2,37 %</text>
+</svg>

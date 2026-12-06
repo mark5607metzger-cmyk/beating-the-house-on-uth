@@ -1,0 +1,131 @@
+1. Gegenproben des Simulators (Werte in Antes je Hand)
+   n = 1, 1.000.000.000 Runden
+   Größe                                                Simulation       Soll     Abw.
+   EV exakte Basisstrategie                              -0.021780  -0.021850   +0.4 SE
+   Von Hand ohne offene Karten minus Basis               -0.001899  -0.001894   -0.8 SE
+   Von Hand, Regeln des Wizard of Odds minus Basis       -0.002690  -0.002686   -0.6 SE
+   Anteil 4x preflop                                        0.3771     0.3771
+   Anteil 2x am Flop                                        0.2129     0.2128
+   Anteil 1x am River                                       0.2182     0.2182
+   Anteil Fold                                              0.1919     0.1919
+   Durchschnittlicher Gesamteinsatz                         4.1522     4.1522
+   Standardabweichung je Hand                               4.9430 4,94 (Lit.)
+
+   Von Hand mit offenen Karten: Simulation gegen die exakt enumerierte Kontrollstichprobe aus Phase 4
+    n Strategie                            Simulation      (SE)      Phase 4      (SE)     Abw.
+    2 Von Hand: Karte + Regeln               -0.0594%   0.0028       -0.054%    0.026    -0.2 SE
+    2 Von Hand: Merkregel + Regeln           -0.0695%   0.0027       -0.063%    0.025    -0.2 SE
+    2 Karte, danach exakte Basis (Rechner)     +0.1336%   0.0026       +0.143%    0.027    -0.4 SE
+    3 Von Hand: Karte + Regeln               +0.0898%   0.0029       +0.065%    0.026    +0.9 SE
+    3 Von Hand: Merkregel + Regeln           +0.0807%   0.0031       +0.060%    0.027    +0.8 SE
+    3 Karte, danach exakte Basis (Rechner)     +0.2820%   0.0027       +0.271%    0.030    +0.4 SE
+    4 Von Hand: Karte + Regeln               +0.2710%   0.0028       +0.305%    0.038    -0.9 SE
+    4 Von Hand: Merkregel + Regeln           +0.2761%   0.0029       +0.310%    0.038    -0.9 SE
+    4 Karte, danach exakte Basis (Rechner)     +0.4500%   0.0026       +0.489%    0.039    -1.0 SE
+    5 Von Hand: Karte + Regeln               +0.5021%   0.0027       +0.472%    0.037    +0.8 SE
+    5 Von Hand: Merkregel + Regeln           +0.4764%   0.0029       +0.481%    0.038    -0.1 SE
+    5 Karte, danach exakte Basis (Rechner)     +0.6525%   0.0024       +0.619%    0.037    +0.9 SE
+    6 Von Hand: Karte + Regeln               +0.7474%   0.0027       +0.735%    0.043    +0.3 SE
+    6 Von Hand: Merkregel + Regeln           +0.7406%   0.0027       +0.722%    0.043    +0.4 SE
+    6 Karte, danach exakte Basis (Rechner)     +0.8655%   0.0024       +0.856%    0.043    +0.2 SE
+   GEGENPROBEN BESTANDEN
+
+2. Streuung je Runde (Antes)
+    n Strategie                      SD Sitz      Korr.     SD Tisch    SD Tisch/√n
+    1 Hand ohne offene Karten          4.946      0.000        4.946          4.946
+    2 Hand ohne offene Karten          4.930      0.181        7.577          5.358
+    2 Hand mit Karten                  4.935      0.179        7.577          5.358
+    3 Hand ohne offene Karten          4.944      0.180        9.984          5.764
+    3 Hand mit Karten                  4.949      0.177        9.975          5.759
+    4 Hand ohne offene Karten          4.948      0.180       12.275          6.138
+    4 Hand mit Karten                  4.937      0.175       12.188          6.094
+    5 Hand ohne offene Karten          4.933      0.181       14.478          6.475
+    5 Hand mit Karten                  4.936      0.176       14.404          6.442
+    6 Hand ohne offene Karten          4.944      0.180       16.692          6.814
+    6 Hand mit Karten                  4.959      0.176       16.645          6.795
+    7 Hand ohne offene Karten          4.936      0.180       18.846          7.123
+    8 Hand ohne offene Karten          4.948      0.180       21.028          7.434
+    9 Hand ohne offene Karten          4.956      0.179       23.187          7.729
+   10 Hand ohne offene Karten          4.934      0.181       25.283          7.995
+   11 Hand ohne offene Karten          4.932      0.181       27.412          8.265
+   12 Hand ohne offene Karten          4.942      0.180       29.555          8.532
+   Royal Flush (Ergebnis ab 400 Antes): eine von 32.334 Händen, 32 % der Varianz. Ohne sie: SD 4.07 Antes.
+
+3. Je Stunde und Sitz bei 5 € Ante (Tempo 60 − 5 n Runden je Stunde)
+    n  Runden Strategie                                 EV/Hand      (SE)  Euro/Stunde    SD/Stunde
+    1      55 Rechner: exakte Basisstrategie            -2.185%    0.000        -6.01          183
+    1      55 Von Hand ohne offene Karten               -2.375%    0.001        -6.53          183
+    2      50 Rechner: exakte Basisstrategie            -2.185%    0.000        -5.46          174
+    2      50 Von Hand ohne offene Karten               -2.374%    0.001        -5.94          174
+    2      50 Von Hand: Karte + Regeln                  -2.244%    0.003        -5.61          174
+    2      50 Karte, danach exakte Basis (Rechner)      -2.051%    0.003        -5.13          174
+    2      50 Rechner: volle Information                -1.981%    0.018        -4.95          174
+    3      45 Rechner: exakte Basisstrategie            -2.185%    0.000        -4.92          166
+    3      45 Von Hand ohne offene Karten               -2.375%    0.001        -5.34          166
+    3      45 Von Hand: Karte + Regeln                  -2.095%    0.003        -4.71          166
+    3      45 Karte, danach exakte Basis (Rechner)      -1.903%    0.003        -4.28          166
+    3      45 Rechner: volle Information                -1.758%    0.018        -3.96          166
+    4      40 Rechner: exakte Basisstrategie            -2.185%    0.000        -4.37          156
+    4      40 Von Hand ohne offene Karten               -2.373%    0.001        -4.75          156
+    4      40 Von Hand: Karte + Regeln                  -1.914%    0.003        -3.83          156
+    4      40 Karte, danach exakte Basis (Rechner)      -1.735%    0.003        -3.47          156
+    4      40 Rechner: volle Information                -1.544%    0.022        -3.09          156
+    5      35 Rechner: exakte Basisstrategie            -2.185%    0.000        -3.82          146
+    5      35 Von Hand ohne offene Karten               -2.375%    0.001        -4.16          146
+    5      35 Von Hand: Karte + Regeln                  -1.683%    0.003        -2.95          146
+    5      35 Karte, danach exakte Basis (Rechner)      -1.532%    0.002        -2.68          146
+    5      35 Rechner: volle Information                -1.216%    0.022        -2.13          146
+    6      30 Rechner: exakte Basisstrategie            -2.185%    0.000        -3.28          135
+    6      30 Von Hand ohne offene Karten               -2.375%    0.001        -3.56          135
+    6      30 Von Hand: Karte + Regeln                  -1.438%    0.003        -2.16          136
+    6      30 Karte, danach exakte Basis (Rechner)      -1.320%    0.002        -1.98          136
+    6      30 Rechner: volle Information                -0.883%    0.022        -1.33          136
+
+   Team auf allen Sitzen (von Hand mit offenen Karten), je Stunde:
+    n  Euro/Stunde    SD/Stunde   Ersparnis gegen ohne
+    2       -11.22          268                  +0.65
+    3       -14.14          335                  +1.89
+    4       -15.31          385                  +3.69
+    5       -14.73          426                  +6.06
+    6       -12.94          456                  +8.44
+
+4. Sitzungen eines Sitzes (20.000 gezogene Sitzungen je Zeile, Zufallsfehler der Anteile bis ±0.7 Prozentpunkte)
+   Beträge in Euro bei 5 € Ante. Budget verloren = es reicht nicht mehr für eine volle Hand (6 Antes).
+    n Strategie              Std. im Plus      5 %   Median     95 %   Mittel   Budget verloren: 250 € / 500 € / 1000 €
+    1 ohne offene Karten        2   45.8%     -365      -20      340    -10.4   31.4% / 3.1% / 0.0%
+    1 ohne offene Karten        4   43.8%     -532      -45      478    -24.1   49.8% / 13.5% / 0.2%
+    1 ohne offene Karten        8   42.9%     -790      -78      685    -48.3   65.1% / 32.1% / 3.3%
+    6 ohne offene Karten        2   46.3%     -265      -12      250     -7.1   15.9% / 0.2% / 0.0%
+    6 ohne offene Karten        4   45.8%     -382      -25      355    -13.6   33.8% / 3.8% / 0.0%
+    6 ohne offene Karten        8   43.5%     -565      -50      492    -33.6   51.7% / 16.0% / 0.3%
+    2 mit offenen Karten        2   46.2%     -352      -18      325    -12.5   28.8% / 2.2% / 0.0%
+    2 mit offenen Karten        4   45.0%     -512      -35      460    -21.4   47.4% / 11.9% / 0.1%
+    2 mit offenen Karten        8   43.3%     -748      -70      655    -41.4   63.4% / 29.2% / 2.4%
+    3 mit offenen Karten        2   45.8%     -330      -20      312     -8.4   26.0% / 1.3% / 0.0%
+    3 mit offenen Karten        4   44.9%     -478      -35      435    -18.2   44.3% / 9.4% / 0.0%
+    3 mit offenen Karten        8   43.6%     -700      -60      628    -36.3   60.6% / 25.9% / 1.7%
+    4 mit offenen Karten        2   46.1%     -310      -18      288     -8.3   22.9% / 0.9% / 0.0%
+    4 mit offenen Karten        4   44.9%     -442      -32      412    -14.4   41.0% / 7.2% / 0.0%
+    4 mit offenen Karten        8   44.0%     -655      -52      592    -30.1   58.1% / 22.6% / 1.1%
+    5 mit offenen Karten        2   46.8%     -288      -12      268     -7.9   19.1% / 0.5% / 0.0%
+    5 mit offenen Karten        4   46.0%     -412      -22      382    -14.2   37.1% / 5.3% / 0.0%
+    5 mit offenen Karten        8   44.5%     -595      -45      545    -25.6   54.4% / 18.5% / 0.6%
+    6 mit offenen Karten        2   47.2%     -265      -10      255     -5.0   15.8% / 0.2% / 0.0%
+    6 mit offenen Karten        4   46.2%     -382      -20      355     -9.3   32.8% / 3.6% / 0.0%
+    6 mit offenen Karten        8   45.6%     -548      -32      508    -15.3   50.6% / 14.9% / 0.3%
+
+5. Hypothetische Tische mit positivem Erwartungswert (perfektes Spiel mit Rechner, Team auf allen Sitzen)
+   Streuung und Zusammenhang der Sitze aus der Simulation der Basisstrategie; das ist eine Näherung.
+    n   EV/Hand Runden/h     Euro/h      SD Euro/h    N0 Runden       N0 Stunden    Kapital 5 %
+    9    +0.37%       15      +2.53            447      469.989           31.333      118.638 €
+   10    +0.97%       15      +7.28            488       67.348            4.490       48.961 €
+   11    +1.62%       15     +13.38            529       23.448            1.563       31.319 €
+   12    +2.33%       15     +21.01            570       11.049              737       23.177 €
+   N0 = Runden, nach denen der erwartete Gewinn so groß ist wie eine Standardabweichung.
+   Kapital 5 % = Startkapital des Teams für 5 % Ruinrisiko auf Dauer (Näherung σ² · ln 20 / (2 μ)).
+
+geschrieben: results/phase5_summary.csv
+geschrieben: results/phase5_sitzungen.csv
+geschrieben: results/phase5_langfristig.csv
+geschrieben: analysis/phase5_kosten.svg
+geschrieben: analysis/phase5_sitzung.svg

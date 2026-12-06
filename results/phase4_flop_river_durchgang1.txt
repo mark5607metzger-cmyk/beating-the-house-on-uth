@@ -1,0 +1,74 @@
+Merkmalssummen (seed 1): n = 2: 400 Verteilungen, n = 3: 400 Verteilungen, n = 4: 400 Verteilungen, n = 5: 400 Verteilungen, n = 6: 400 Verteilungen
+Alle Werte in % der Ante je Hand, SE aus 10 Teilstichproben.
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+  Kontrollsummen (Regeln ohne Information aus den Merkmalssummen = direkte Rechnung des Solvers): exakt gleich
+==============================================================================================================
+n = 2 Spieler, 400 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1560 (SE 0.0099)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1144 (SE 0.0064)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.1560 (SE 0.0099)
+    River mit toten Karten: < 21 lebende Outs, mit verdecktem Paar < 20      -0.1126 (SE 0.0063)
+    River informiert optimal (Obergrenze)                                    +0.0187
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1359 (SE 0.0063)
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0088
+==============================================================================================================
+n = 3 Spieler, 400 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1306 (SE 0.0074)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1028 (SE 0.0063)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.3297 (SE 0.0106)
+    River mit toten Karten: < 19 lebende Outs, mit verdecktem Paar < 19      -0.0966 (SE 0.0049)
+    River informiert optimal (Obergrenze)                                    +0.0467
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1258 (SE 0.0045)
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0172
+==============================================================================================================
+n = 4 Spieler, 400 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1331 (SE 0.0060)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.0990 (SE 0.0051)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -0.7394 (SE 0.0154)
+    River mit toten Karten: < 18 lebende Outs, mit verdecktem Paar < 18      -0.0756 (SE 0.0034)
+    River informiert optimal (Obergrenze)                                    +0.0736
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1249 (SE 0.0028)
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0276
+==============================================================================================================
+n = 5 Spieler, 400 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1346 (SE 0.0055)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1027 (SE 0.0049)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -1.1485 (SE 0.0212)
+    River mit toten Karten: < 17 lebende Outs, mit verdecktem Paar < 17      -0.0444 (SE 0.0081)
+    River informiert optimal (Obergrenze)                                    +0.1200
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1327 (SE 0.0054)
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0446
+==============================================================================================================
+n = 6 Spieler, 400 Verteilungen
+
+  River, Gewinn gegen die exakte Basisstrategie (Flop nach Basis):
+    River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45    -0.1417 (SE 0.0089)
+    River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21       -0.1045 (SE 0.0077)
+    River Wizard, aber nur lebende Outs zaehlen (< 21)                       -1.8410 (SE 0.0204)
+    River mit toten Karten: < 16 lebende Outs, mit verdecktem Paar < 17      -0.0087 (SE 0.0080)
+    River informiert optimal (Obergrenze)                                    +0.1666
+
+  Flop, Gewinn gegen die exakte Basis-Flopentscheidung bei gleicher River-Fortsetzung:
+    Flop Wizard ohne Information (River nach Regel ohne Information)         -0.1324 (SE 0.0051)
+    Flop informiert optimal gegen exakte Basis (Obergrenze)                  +0.0600
+
+geschrieben: results/regeln_spiel_nNN.txt, results/phase4_flop_river_summary.csv und results/phase4_flop_river_regeln.csv fuer n = 2, 3, 4, 5, 6

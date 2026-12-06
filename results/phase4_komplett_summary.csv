@@ -1,0 +1,58 @@
+n,deals_test,strategy,gain_vs_exact_base,se,ev
+1,0,"Regeln ohne Information, exakt",-0.001894,0.000000,-0.023744
+1,0,"Regeln des Wizard of Odds, exakt",-0.002686,0.000000,-0.024536
+2,1500,Spielbare Basis ohne Information,-0.001897,0.000046,-0.023747
+2,1500,"Basis preflop und Flop exakt, River nach Regel ohne Information",-0.001055,0.000030,-0.022905
+2,1500,Karte + exakte Basis danach,0.001431,0.000266,-0.020419
+2,1500,Karte + Regeln ohne Information danach,-0.000549,0.000257,-0.022399
+2,1500,Komplett spielbar: Karte + Regeln mit toten Karten,-0.000539,0.000257,-0.022389
+2,1500,Komplett spielbar: Merkregel + Regeln mit toten Karten,-0.000634,0.000247,-0.022484
+2,1500,Basis preflop + Regeln mit toten Karten danach,-0.001887,0.000046,-0.023737
+2,1500,Perfekte Preflop-Entscheidung + Regeln mit toten Karten danach,-0.000309,0.000253,-0.022159
+2,1500,Volle Information,0.001947,0.000264,-0.019903
+2,1500,Komplett mit Karte minus spielbare Basis,0.001358,0.000251,
+2,4000,"Volle Information, beide Stichproben",0.002038,0.000177,-0.019812
+3,2000,Spielbare Basis ohne Information,-0.001892,0.000038,-0.023742
+3,2000,"Basis preflop und Flop exakt, River nach Regel ohne Information",-0.001064,0.000027,-0.022914
+3,2000,Karte + exakte Basis danach,0.002705,0.000297,-0.019145
+3,2000,Karte + Regeln ohne Information danach,0.000553,0.000264,-0.021297
+3,2000,Komplett spielbar: Karte + Regeln mit toten Karten,0.000649,0.000264,-0.021201
+3,2000,Komplett spielbar: Merkregel + Regeln mit toten Karten,0.000600,0.000266,-0.021250
+3,2000,Basis preflop + Regeln mit toten Karten danach,-0.001789,0.000036,-0.023639
+3,2000,Perfekte Preflop-Entscheidung + Regeln mit toten Karten danach,0.001281,0.000262,-0.020569
+3,2000,Volle Information,0.004004,0.000303,-0.017846
+3,2000,Komplett mit Karte minus spielbare Basis,0.002541,0.000262,
+3,5500,"Volle Information, beide Stichproben",0.004269,0.000183,-0.017581
+4,2000,Spielbare Basis ohne Information,-0.001905,0.000040,-0.023755
+4,2000,"Basis preflop und Flop exakt, River nach Regel ohne Information",-0.001034,0.000028,-0.022884
+4,2000,Karte + exakte Basis danach,0.004886,0.000387,-0.016964
+4,2000,Karte + Regeln ohne Information danach,0.002711,0.000380,-0.019139
+4,2000,Komplett spielbar: Karte + Regeln mit toten Karten,0.003051,0.000383,-0.018799
+4,2000,Komplett spielbar: Merkregel + Regeln mit toten Karten,0.003099,0.000383,-0.018751
+4,2000,Basis preflop + Regeln mit toten Karten danach,-0.001597,0.000035,-0.023447
+4,2000,Perfekte Preflop-Entscheidung + Regeln mit toten Karten danach,0.004197,0.000384,-0.017653
+4,2000,Volle Information,0.007122,0.000398,-0.014728
+4,2000,Komplett mit Karte minus spielbare Basis,0.004955,0.000382,
+4,4900,"Volle Information, beide Stichproben",0.006410,0.000224,-0.015440
+5,2500,Spielbare Basis ohne Information,-0.001868,0.000033,-0.023718
+5,2500,"Basis preflop und Flop exakt, River nach Regel ohne Information",-0.001029,0.000026,-0.022879
+5,2500,Karte + exakte Basis danach,0.006187,0.000367,-0.015663
+5,2500,Karte + Regeln ohne Information danach,0.004123,0.000366,-0.017727
+5,2500,Komplett spielbar: Karte + Regeln mit toten Karten,0.004721,0.000369,-0.017129
+5,2500,Komplett spielbar: Merkregel + Regeln mit toten Karten,0.004813,0.000378,-0.017037
+5,2500,Basis preflop + Regeln mit toten Karten danach,-0.001280,0.000030,-0.023130
+5,2500,Perfekte Preflop-Entscheidung + Regeln mit toten Karten danach,0.006415,0.000377,-0.015435
+5,2500,Volle Information,0.009490,0.000387,-0.012360
+5,2500,Komplett mit Karte minus spielbare Basis,0.006588,0.000368,
+5,7700,"Volle Information, beide Stichproben",0.009694,0.000222,-0.012156
+6,2500,Spielbare Basis ohne Information,-0.001892,0.000035,-0.023742
+6,2500,"Basis preflop und Flop exakt, River nach Regel ohne Information",-0.001048,0.000030,-0.022898
+6,2500,Karte + exakte Basis danach,0.008561,0.000429,-0.013289
+6,2500,Karte + Regeln ohne Information danach,0.006375,0.000428,-0.015475
+6,2500,Komplett spielbar: Karte + Regeln mit toten Karten,0.007349,0.000430,-0.014501
+6,2500,Komplett spielbar: Merkregel + Regeln mit toten Karten,0.007220,0.000430,-0.014630
+6,2500,Basis preflop + Regeln mit toten Karten danach,-0.000940,0.000033,-0.022790
+6,2500,Perfekte Preflop-Entscheidung + Regeln mit toten Karten danach,0.009521,0.000430,-0.012329
+6,2500,Volle Information,0.012999,0.000444,-0.008851
+6,2500,Komplett mit Karte minus spielbare Basis,0.009240,0.000428,
+6,10100,"Volle Information, beide Stichproben",0.013016,0.000218,-0.008834

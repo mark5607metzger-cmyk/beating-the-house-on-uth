@@ -1,6 +1,6 @@
 # Beating the House on Ultimate Texas Hold'em – Projektplan
 
-Stand: 5. Dezember 2026
+Stand: 6. Dezember 2026
 
 ## 1. Forschungsfrage
 
@@ -39,8 +39,8 @@ Teilfragen:
 | 1 | Hand-Evaluator in C, getestet gegen alle 5- und 7-Karten-Hände | fertig |
 | 2 | Exakte Lösung ohne Zusatzinformation | fertig |
 | 3 | Lösung mit offenen Mitspielerkarten, EV(n) | fertig |
-| 4 | Abweichungen als spielbare Regeln | begonnen: Preflop-Regeln für n = 6 |
-| 5 | Praxisbewertung: Euro pro Stunde, Varianz, Ruinrisiko | offen |
+| 4 | Abweichungen als spielbare Regeln | fertig für n = 2 bis 6: Preflop-Karte, Merkregel, Flop- und River-Regeln |
+| 5 | Praxisbewertung: Euro pro Stunde, Varianz, Ruinrisiko | fertig |
 
 ### Ergebnis Phase 2 (exakt, kein Monte Carlo)
 
@@ -57,15 +57,15 @@ Die berechnete Preflop-Strategie stimmt mit der bekannten Basisstrategie überei
 
 Damit ist die Engine validiert: Auszahlungslogik, Dealer-Qualifikation und Evaluator liefern die Literaturwerte auf vier Nachkommastellen.
 
-### Ergebnis Phase 3 (Stand 5. Dezember 2026, nach dem Nachtlauf)
+### Ergebnis Phase 3 (Stand 6. Dezember 2026, nach dem Nachtlauf und der Aufstockung für n = 2 und 3)
 
 n ist die Zahl der Spieler am Tisch, deren Karten offen liegen, die eigene Hand eingeschlossen. Jeder Spieler kennt also 2(n − 1) Karten zusätzlich zur eigenen Hand. Alle Werte in Prozent der Ante; Stichprobeneinheit ist die Verteilung der 2n Spielerkarten, der Rest ist je Verteilung exakt enumeriert.
 
 | n | Zusätzliche Karten | Verteilungen | Gewinn durch Information | EV(n) | 95-%-Intervall |
 |---|---|---|---|---|---|
 | 1 | 0 | exakt | 0 | −2,185 % | exakt |
-| 2 | 2 | 800 | +0,17 % (SE 0,027) | −2,01 % | −2,06 bis −1,96 % |
-| 3 | 4 | 1.900 | +0,46 % (SE 0,034) | −1,72 % | −1,79 bis −1,65 % |
+| 2 | 2 | 2.500 | +0,21 % (SE 0,024) | −1,97 % | −2,02 bis −1,93 % |
+| 3 | 4 | 3.500 | +0,44 % (SE 0,023) | −1,74 % | −1,79 bis −1,70 % |
 | 4 | 6 | 2.900 | +0,61 % (SE 0,027) | −1,58 % | −1,63 bis −1,52 % |
 | 5 | 8 | 5.200 | +0,98 % (SE 0,027) | −1,21 % | −1,26 bis −1,15 % |
 | 6 | 10 | 7.600 | +1,30 % (SE 0,025) | −0,88 % | −0,93 bis −0,83 % |
@@ -84,7 +84,19 @@ Antwort auf die Forschungsfrage:
 
 Tabelle je n: `results/collusion_summary.csv`. Rohdaten je Spielerhand: `results/collusion_nNN.csv`. Grafiken: `analysis/ev_kurve.svg` und `analysis/gewinn_nach_strasse.svg`.
 
-Das Ziel von ±0,05 % ist für n = 2 und n = 4 bis 12 erreicht (halbe Intervallbreite 0,047 bis 0,054 %). Bei n = 3 sind es ±0,067 %, weil die Streuung dort im langen Lauf größer ausfiel als im Pilotlauf; `sh build.sh collusion 3 =3400` schließt die Lücke in etwa 15 Minuten.
+Das Ziel von ±0,05 % ist für alle n erreicht (halbe Intervallbreite 0,045 bis 0,054 %). Für n = 2 und n = 3 wurden die Stichproben am 6. Dezember 2026 auf 2.500 und 3.500 Verteilungen aufgestockt; die neuen Verteilungen sind dieselben wie in den Phase-4-Suchdaten (seed 1), die überlappenden Zeilen beider Dateien stimmen exakt überein.
+
+**Gegenprobe mit einer zweiten, unabhängigen Stichprobe.** Die Kontrollstichprobe aus Phase 4 (seed 2) misst denselben Gewinn durch volle Information auf anderen Verteilungen. Gewinn in Prozent der Ante, Standardfehler in Klammern:
+
+| n | Phase 3 (seed 1) | Kontrolle (seed 2) | Differenz | Beide zusammen | EV(n) aus beiden |
+|---|---|---|---|---|---|
+| 2 | +0,211 (0,024) | +0,195 (0,026) | −0,5 SE | +0,204 (0,018), 4.000 Verteilungen | −1,98 % |
+| 3 | +0,442 (0,023) | +0,400 (0,030) | −1,1 SE | +0,427 (0,018), 5.500 | −1,76 % |
+| 4 | +0,608 (0,027) | +0,712 (0,040) | +2,2 SE | +0,641 (0,022), 4.900 | −1,54 % |
+| 5 | +0,979 (0,027) | +0,949 (0,039) | −0,6 SE | +0,969 (0,022), 7.700 | −1,22 % |
+| 6 | +1,302 (0,025) | +1,300 (0,044) | 0,0 SE | +1,302 (0,022), 10.100 | −0,88 % |
+
+Vier der fünf Paare liegen innerhalb von gut einem Standardfehler. Bei n = 4 weichen die Stichproben um 2,2 Standardfehler voneinander ab; bei fünf Vergleichen kommt das in etwa jedem achten Fall durch Zufall vor. Der Wert der Haupttabelle für n = 4 (−1,58 %) liegt deshalb vermutlich etwas zu tief, die bessere Schätzung ist −1,54 %. An der Antwort auf die Forschungsfrage ändert das nichts. Die Zeilen „Volle Information, beide Stichproben" stehen in `results/phase4_komplett_summary.csv`.
 
 ## 4. Methode
 
@@ -144,60 +156,301 @@ Dafür muss der Solver in jedem Entscheidungspunkt auch die Entscheidung der Bas
 
 **Auswertung:** Kurve EV(n) für n = 1 bis 6 (reale Tische) und darüber hinaus bis etwa n = 12 (hypothetisch), mit Konfidenzintervallen. So ergibt sich der Break-even-Punkt auch dann, wenn er jenseits realer Tische liegt.
 
-### Phase 4: Abweichungen
+### Phase 4: Abweichungen als spielbare Regeln
 
-Jeder Entscheidungspunkt, in dem die informierte Entscheidung von der Basisstrategie abweicht, wird protokolliert: Hand, Board, tote Karten, EV-Differenz. Daraus:
+Jeder Entscheidungspunkt, in dem die informierte Entscheidung von der Basisstrategie abweicht, wird ausgewertet: Hand, Board, tote Karten, EV-Differenz. Daraus:
 
 - Wert der Information getrennt nach Preflop, Flop und River.
-- Einfache Regeln, etwa "K5o nur 4x, wenn kein König tot ist" oder "am River callen, wenn mindestens k Dealer-Outs tot sind".
+- Einfache Regeln, etwa "K5o nur 4x, wenn kein König tot ist" oder "am River callen, wenn weniger als k Dealer-Outs leben".
 - Für jede Regelmenge: Anteil des theoretischen Gewinns, den sie einfängt.
 
-**Teil 1, Preflop (begonnen, Stand 5. Dezember 2026).** Preflop entstehen rund 82 % des Gewinns, deshalb zuerst.
+Stand 6. Dezember 2026: alle drei Teile sind für n = 2 bis 6 fertig. Regeln werden nur auf den Suchdaten (Startwert 1) angepasst und nur auf der Kontrollstichprobe (Startwert 2) bewertet.
 
-- *Daten:* Der Solver schreibt je Hand zusätzlich die exakten Werte für 4x und für Check (`ev_4x`, `ev_check_base`, `ev_check_river`, `ev_check_inf`). Damit ist jede Preflop-Regel exakt bewertbar, auch dort, wo sie falsch abweicht. Dateien: `results/phase4_nNN.csv` (Regelsuche, Startwert 1, dieselben Verteilungen wie Phase 3) und `results/phase4_test_nNN.csv` (Kontrollstichprobe, Startwert 2). Die Schwellen werden nur auf der ersten angepasst und nur auf der zweiten bewertet.
-- *Bewertung:* Eine Preflop-Regel entscheidet 4x oder Check, danach wird nach Basisstrategie gespielt. Maßstäbe sind die perfekte Preflop-Entscheidung (danach Basis) und die volle Information auf allen Straßen.
-- *Auswertung:* `analysis/phase4_preflop.py` (`sh build.sh regeln`), Ergebnis in `results/phase4_preflop_summary.csv`, Regelliste je Startklasse in `results/phase4_regeln_nNN.csv`.
+| n | Suchdaten (Verteilungen) | Kontrollstichprobe (Verteilungen) |
+|---|---|---|
+| 2 | 2.500 | 1.500 |
+| 3 | 3.500 | 2.000 |
+| 4 | 2.900 | 2.000 |
+| 5 | 5.200 | 2.500 |
+| 6 | 7.600 | 2.500 |
 
-Ergebnis für den vollen Tisch (n = 6, 7.600 Verteilungen zur Regelsuche, 2.500 zur Kontrolle), Gewinn gegenüber der Basisstrategie in Prozent der Ante auf der Kontrollstichprobe:
+#### Teil 1: Preflop
 
-| Regel | Gewinn (SE) | Anteil am Preflop-Maximum | Anteil an voller Information | EV damit |
+Preflop entstehen rund 82 % des Gewinns, deshalb zuerst.
+
+- *Daten:* Der Solver schreibt je Hand zusätzlich die exakten Werte für 4x und für Check (`ev_4x`, `ev_check_base`, `ev_check_river`, `ev_check_inf`). Damit ist jede Preflop-Regel exakt bewertbar, auch dort, wo sie falsch abweicht. Dateien: `results/phase4_nNN.csv` (Regelsuche, Startwert 1, dieselben Verteilungen wie Phase 3) und `results/phase4_test_nNN.csv` (Kontrollstichprobe, Startwert 2).
+- *Bewertung in diesem Teil:* Eine Preflop-Regel entscheidet 4x oder Check, danach wird nach der exakten Basisstrategie gespielt. Maßstäbe sind die perfekte Preflop-Entscheidung (danach Basis) und die volle Information auf allen Straßen. Was die Regeln bringen, wenn auch Flop und River von Hand gespielt werden, steht in Teil 3.
+- *Auswertung:* `sh build.sh regeln` startet nacheinander `analysis/phase4_preflop.py` (Regeln je Startklasse), `analysis/phase4_verdichten.py` (kurze Formen), `analysis/phase4_komplett.py` (komplette Strategie, Teil 3) und `analysis/phase4_grafiken.py` (Strategiekarten). Ergebnisse in `results/phase4_preflop_summary.csv`, `results/phase4_verdichtet_summary.csv`, `results/phase4_merkregel.csv`, `results/phase4_regeln_nNN.csv` und `results/phase4_grenzen_nNN.csv`.
+- *Tote eigene Karten* heißt im Folgenden: offene Karten der Mitspieler mit dem Rang einer der beiden eigenen Karten.
+
+**Regelformen**, von lang nach kurz:
+
+- **Outs-Schwelle je Startklasse:** „4x genau dann, wenn höchstens k eigene Karten tot sind", mit einem k je Startklasse (bei n = 6 sind das 66 Schwellen). Am Tisch nicht spielbar, dient als Bezug.
+- **Strategiekarte (Grenztabelle):** Je Reihe (gleiche hohe Karte, suited oder offsuit) und je Zahl toter eigener Karten (0, 1, 2, 3 und mehr) der schwächste Kicker, mit dem noch 4x gespielt wird. Mehr tote eigene Karten senken die Grenze nie. Etwa 25 bis 28 Einträge je n, gezeichnet als 13×13-Karte in `analysis/strategiekarte_nNN.svg`.
+- **Merkregel (Zählgrenze):** Punkte = Kickerwert (2 bis 13 für 2 bis König) + tote höhere Karten − w × tote eigene Karten, bei suited 2 Punkte mehr. 4x ab einer Schwelle je hoher Karte. Dazu eine Paar-Regel; Ass hoch und alles andere wie Basis.
+- **Verschiebungsregel:** Ohne Rechnen. Die Basisgrenze in den Reihen König, Dame und Bube wandert je nach Zahl toter eigener Karten um eine feste Zahl von Kickern.
+
+**Ergebnis** auf der Kontrollstichprobe, Gewinn gegenüber der Basisstrategie in Prozent der Ante, Standardfehler in Klammern (nach der Preflop-Regel exakte Basisstrategie):
+
+| n | Kontrolle | Merkregel | Strategiekarte | Outs-Schwelle je Klasse | Perfekte Preflop-Entscheidung | Volle Information | Hausvorteil mit Merkregel |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.500 | 0,13 (0,03) | 0,14 (0,03) | 0,14 (0,03) | 0,17 (0,03) | 0,20 (0,03) | 2,05 % |
+| 3 | 2.000 | 0,27 (0,03) | 0,27 (0,03) | 0,27 (0,03) | 0,33 (0,03) | 0,40 (0,03) | 1,92 % |
+| 4 | 2.000 | 0,49 (0,04) | 0,49 (0,04) | 0,48 (0,04) | 0,60 (0,04) | 0,71 (0,04) | 1,69 % |
+| 5 | 2.500 | 0,63 (0,04) | 0,62 (0,04) | 0,62 (0,04) | 0,78 (0,04) | 0,95 (0,04) | 1,56 % |
+| 6 | 2.500 | 0,85 (0,04) | 0,86 (0,04) | 0,86 (0,04) | 1,07 (0,04) | 1,30 (0,04) | 1,34 % |
+
+Spalte „Kontrolle" = Zahl der Verteilungen der Kontrollstichprobe. Der Hausvorteil ohne Zusatzinformation ist 2,19 %.
+
+- **Verdichtung kostet fast nichts:** Merkregel, Strategiekarte und die Schwellen je Startklasse liegen bei jedem n innerhalb eines Standardfehlers beieinander. Alle drei holen 79 bis 86 % der perfekten Preflop-Entscheidung und rund zwei Drittel der vollen Information.
+- **Verschiebungsregel:** etwas schwächer, 0,13 / 0,26 / 0,44 / 0,56 / 0,76 % für n = 2 bis 6 (rund 90 % der Schwellen je Startklasse).
+- **Kleine Tische:** Mit den größeren Stichproben ist der Gewinn auch bei n = 2 klar von null zu trennen (0,13 %, SE 0,03, vorher 0,09 bei SE 0,05). Die Karten für n = 2 und n = 3 ruhen jetzt auf 5.000 und 10.500 Händen statt auf 1.600 und 5.700.
+- **Überanpassung:** gering. Zwischen Suchdaten und Kontrolle bleiben die angepassten Regeln bei n = 4, 5 und 6 um rund 0,03 Prozentpunkte hinter der nicht angepassten perfekten Preflop-Entscheidung zurück, also um weniger als einen Standardfehler. Bei n = 2 und n = 3 bewegen sich beide gleich.
+
+**Merkregel je n** (Gewicht der toten höheren Karten immer 1, suited immer +2 Punkte):
+
+| n | Gewicht w der toten eigenen Karten | 4x ab: König | Dame | Bube | Zehn | Paare bei 0 / 1 / 2 toten eigenen Karten |
+|---|---|---|---|---|---|---|
+| 2 | 2 | 4 | 8 | 10 | wie Basis | ab 33 / ab 55 / ab 55 |
+| 3 | 3 | 4 | 7 | 10 | 12 | ab 33 / ab 44 / ab 66 |
+| 4 | 3 | 3 | 7 | 10 | 12 | ab 33 / ab 44 / ab 44 |
+| 5 | 3 | 3 | 6 | 10 | 12 | ab 22 / ab 44 / ab 55 |
+| 6 | 3 | 2 | 6 | 9 | 12 | ab 22 / ab 44 / ab 55 |
+
+Gegenüber dem Stand vom 5. Dezember haben sich mit den größeren Suchdaten nur n = 2 (Paare) und n = 3 (Gewicht 3 statt 2, Dame ab 7, Paare) geändert. Die Paar-Grenze bei zwei toten eigenen Karten ist ein seltener Fall und schwankt deshalb zwischen den n.
+
+Beispiel für n = 6: K5o mit einem toten König und einem toten Ass hat 5 + 1 − 3 = 3 Punkte, das reicht für 4x (Schwelle 2). Mit zwei toten eigenen Karten und ohne totes Ass sind es 5 − 6 = −1 Punkte, also Check.
+
+**Verschiebungsregel je n** (Kickerstufen, negativ = lockerer als Basis; Basisgrenzen K5o, K2s, Q8o, Q6s, JTo, J8s):
+
+| n | 0 tote eigene | 1 | 2 | 3 und mehr |
 |---|---|---|---|---|
-| Basisstrategie | 0 | 0 % | 0 % | −2,19 % |
-| Outs-Schwelle je Startklasse | +0,86 % (0,04) | 81 % | 66 % | −1,32 % |
-| Zählregel je Startklasse | +0,92 % (0,04) | 86 % | 71 % | −1,27 % |
-| Perfekte Preflop-Entscheidung, danach Basis | +1,07 % (0,04) | 100 % | 82 % | −1,12 % |
-| Volle Information auf allen Straßen | +1,30 % (0,04) | | 100 % | −0,88 % |
+| 3 | −1 | +1 | +4 | +6 |
+| 4 | −2 | +1 | +4 | +8 |
+| 5 | −3 | 0 | +3 | +7 |
+| 6 | −3 | −1 | +2 | +7 |
 
-- **Was zählt:** Eine tote Karte der eigenen Ränge senkt den Wert von 4x gegenüber Check um etwa 0,18 Antes. Eine tote höhere Karte hebt ihn um etwa 0,05. Tote niedrigere Karten sind praktisch egal (−0,003).
-- **Outs-Schwelle:** „4x genau dann, wenn höchstens k Karten der eigenen Ränge tot sind", mit einem k je Startklasse. Beispiele: K5o, K6o, Q8o, Q9o, JTo (Basis 4x) nur bei höchstens einer toten eigenen Karte; K4o und J9o (Basis Check) werden bei höchstens einer toten eigenen Karte zu 4x; Q7o, J8o, K3o und 22 nur, wenn keine tot ist; 33 nur, wenn keine Drei tot ist.
-- **Zählregel:** Punkte = −4 je toter Karte der eigenen Ränge, +1 je toter höherer Karte; 4x ab einer Schwelle je Startklasse. Sie bringt gegenüber der Outs-Schwelle nur wenig (+0,06 Prozentpunkte).
-- **Umfang:** 81 der 169 Startklassen bekommen eine Regel. Die 10 wichtigsten liefern 52 % des Ertrags, die 20 wichtigsten 73 %, die 30 wichtigsten 87 %.
-- **Überanpassung:** gering. Der Gewinn der Outs-Schwelle fällt von 0,89 % auf den Suchdaten auf 0,86 % auf der Kontrollstichprobe.
-- **Vergleich mit Stephen How** (Wert von 4x gegenüber Check ohne tote eigene Karte, sechs Spieler): Q8o +23,0 % (er: +26 %), K4o +16,4 % (er: +18 %), 22 +3,8 % (er: +4,7 %). Die Größenordnung stimmt; unsere Werte liegen 1 bis 3 Prozentpunkte darunter. Die Ursache ist offen, weil sein Artikel die Methode nicht beschreibt.
+Für n = 2 (höchstens zwei tote Karten): 0 tote eigene wie Basis, sonst +2.
+
+**Weitere Befunde:**
+
+- **Was zählt:** Eine tote eigene Karte senkt den Wert von 4x gegenüber Check um 0,16 bis 0,18 Antes (n = 2 bis 6). Eine tote höhere Karte hebt ihn um 0,04 bis 0,05. Tote niedrigere Karten sind praktisch egal.
+- **Woher der Gewinn kommt (n = 6):** 56 % aus dem Verzicht auf schwache 4x-Hände bei toten eigenen Karten, 44 % aus zusätzlichen 4x-Wetten. Bei kleinen Tischen überwiegt der Verzicht deutlich (n = 2: 86 %, n = 3: 80 %).
+- **Zählregel je Startklasse** (Punkte = −4 je toter eigener Karte, +1 je toter höherer Karte, Schwelle je Klasse): bei n = 6 +0,92 % (0,04), also 0,06 Prozentpunkte über der Outs-Schwelle. Den Aufwand lohnt das nicht.
+- **Verworfen:** Ein Signifikanzfilter je Eintrag der Grenztabelle (nur Abweichungen ab 2 Standardfehlern) senkt den Ertrag auf den Kontrolldaten eher, als dass er hilft.
+- **Vergleich mit Stephen How** (Wert von 4x gegenüber Check ohne tote eigene Karte, sechs Spieler): Q8o +23,0 % (er: +26 %), K4o +16,4 % (er: +18 %), 22 +3,8 % (er: +4,7 %). Die Größenordnung stimmt; unsere Werte liegen 1 bis 3 Prozentpunkte darunter. Die Ursache ist offen, weil sein Artikel die Methode nicht beschreibt. Unsere Werte für n = 2 bis 5: Q8o +6,1 / +10,6 / +14,2 / +19,5 %; K4o +1,0 / +4,3 / +8,7 / +13,0 %; 22 −8,3 / −5,3 / −2,7 / +0,5 % (Standardfehler 0,3 bis 0,6).
+
+#### Teil 2: Flop und River
+
+Die exakte Basisstrategie nach dem Preflop kann niemand von Hand spielen: Sie hängt an 22.100 Flops und 2,6 Millionen Boards. Deshalb werden auch Flop und River durch kurze Regeln ersetzt, einmal ohne offene Karten (als Bezug) und einmal mit toten Karten.
+
+**Ausgangspunkt** sind die bekannten einfachen Regeln des Wizard of Odds für das Spiel ohne offene Karten:
+
+- Flop: 2x mit zwei Paaren oder besser, mit verdecktem Paar außer Taschen-Zweien, mit vier Karten zum Flush und verdeckter Zehn oder höher.
+- River: 1x mit verdecktem Paar oder besser oder mit weniger als 21 Dealer-Outs.
+
+Ein Dealer-Out ist eine Karte, die dem Dealer als eine seiner zwei Karten eine bessere Hand gibt als die eigene. Exakt über alle 169 Startklassen gerechnet (`sh build.sh regeltest`) haben diese Regeln einen Hausvorteil von 2,454 % (Literatur: 2,43 %).
+
+**Methode:**
+
+- *Merkmale:* Der Solver ordnet jede Flop-Entscheidung einer Zelle zu (Handtyp, Flush-Draw und höchste verdeckte Karte dazu, tote Karten mit dem Rang einer Flopkarte, tote eigene Karten, tote Karten der Draw-Farbe) und jede River-Entscheidung ebenfalls (verdecktes Paar oder besser, Zahl der Dealer-Outs, davon lebend). Der Modus `hist` summiert je Zelle exakt den Wert beider Entscheidungen, getrennt in 10 Blöcken für den Standardfehler.
+- *Zwei Durchgänge auf den Suchdaten (Startwert 1):* Durchgang 1 (400 Verteilungen je n) legt die River-Schwellen fest. Durchgang 2 (2.000 Verteilungen, bei n = 2 1.500) sucht Flop-Ausnahmen, wobei der River schon nach den Regeln aus Durchgang 1 gespielt wird. Eine Ausnahme wird nur aufgenommen, wenn ihr Mehrertrag über 0,001 % der Ante und über zwei Standardfehlern liegt.
+- *Regeldateien:* `analysis/phase4_flop_river.py` schreibt die Regeln nach `results/regeln_spiel_nNN.txt`. Der Solver liest sie und schreibt je Hand den exakten Check-Wert bei Regelspiel: `ev_check_wiz` (Flop und River nach den Regeln ohne Information), `ev_check_bw` (Flop exakt, River nach Regel ohne Information) und `ev_check_regel` (Flop und River nach den Regeln mit toten Karten). Kontrollsummen im Kopf der Histogrammdateien sichern, dass Tabellen und Regeldatei zusammenpassen.
+- *Tests:* `sh build.sh test3` rechnet die Regelwerte für eine Verteilung mit n = 6 und eine mit n = 10 naiv nach (ganzzahlig identisch). Der exakte Wert der Regeln ohne Information wird auf jeder Kontrollstichprobe gegengeprüft (siehe Teil 3).
+
+**Die Regeln:**
+
+Flop (nach Check preflop), für jedes n gleich. 2x mit
+
+- zwei Paaren oder besser, aber nicht mit einem Drilling, der nur auf dem Board liegt,
+- verdecktem Paar (eigene Karte paart das Board oder Taschenpaar), außer 22,
+- vier Karten zum Flush mit verdeckter Zehn oder höher.
+
+Sonst Check.
+
+River (nach zwei Checks): 1x, wenn weniger als K Dealer-Outs leben, sonst Fold. Lebend heißt: nicht unter den offenen Karten der Mitspieler.
+
+| n | K | K mit verdecktem Paar oder besser |
+|---|---|---|
+| ohne offene Karten | 21 | 21 |
+| 2 | 21 | 20 |
+| 3 | 19 | 19 |
+| 4 | 18 | 18 |
+| 5 | 17 | 17 |
+| 6 | 16 | 17 |
+
+Faustregel: K ≈ 22 − n.
+
+**Befunde:**
+
+- **River ohne offene Karten:** „Weniger als 21 Outs" ohne die Sonderregel für das verdeckte Paar ist um 0,036 % der Ante besser als die Wizard-Regel. Mit verdecktem Paar und 21 oder mehr Outs ist Fold richtig.
+- **River mit toten Karten:** Verlust gegen die exakte River-Entscheidung der Basisstrategie, in Prozent der Ante (Suchdaten, Durchgang 2):
+
+| n | Wizard-Regel | Unsere Regel ohne Information | Regel mit lebenden Outs | Informiert optimal |
+|---|---|---|---|---|
+| 2 | −0,140 (0,006) | −0,104 (0,004) | −0,102 (0,004) | +0,019 |
+| 3 | −0,137 (0,003) | −0,102 (0,001) | −0,093 (0,003) | +0,048 |
+| 4 | −0,136 (0,004) | −0,103 (0,003) | −0,072 (0,002) | +0,082 |
+| 5 | −0,144 (0,002) | −0,108 (0,002) | −0,049 (0,004) | +0,117 |
+| 6 | −0,137 (0,005) | −0,101 (0,004) | −0,010 (0,003) | +0,165 |
+
+  Bei sechs Spielern gleicht das Zählen der lebenden Outs den Nachteil der einfachen Regel gegen die exakte Basisstrategie fast aus. Die Schwelle muss dabei mit n sinken: Wer bei n = 6 nur die lebenden Outs zählt, aber die Schwelle 21 behält, verliert 1,8 % der Ante.
+- **n = 2:** Zwei tote Karten bewegen die River-Entscheidung kaum. Ohne verdecktes Paar häufen sich die Out-Zahlen bei 19/20 und 23/24, dazwischen liegt eine Lücke, die mit zwei toten Karten selten überschritten wird.
+- **Flop ohne offene Karten:** Eine Korrektur der Wizard-Regel lohnt sich: mit einem Drilling, der nur auf dem Board liegt, checken (+0,052 % der Ante, SE 0,0004). Sonst ist die Regel in den geprüften Merkmalen schon zellenweise optimal.
+- **Flop mit toten Karten:** Keine Ausnahme besteht den Test. Selbst die beste Entscheidung je Merkmalszelle, also eine überangepasste Obergrenze, bringt nur 0,002 / 0,005 / 0,006 / 0,009 / 0,013 % für n = 2 bis 6. Tote Karten ändern die Flop-Entscheidung in diesen Merkmalen praktisch nicht; auch das informierte Optimum liegt am Flop nur 0,01 bis 0,06 % über der Basis.
+- **Was am Flop liegen bleibt:** Die einfache Flop-Regel verliert 0,08 bis 0,09 % gegen die exakte Flop-Entscheidung der Basisstrategie. Der Verlust sitzt im verdeckten unteren Paar (0,026), in Händen ohne Paar und ohne Draw (0,013), in Flush-Draws (0,024), im Paar nur auf dem Board (0,009) und bei zwei Paaren oder besser (0,008). Dafür bräuchte man feinere Merkmale wie Kicker und Straight-Draws. Das ist bewusst nicht verfolgt: Es kostet Spielbarkeit und hat mit den offenen Karten nichts zu tun.
+
+Protokolle: `results/phase4_flop_river.txt` (Durchgang 2), `results/phase4_flop_river_durchgang1.txt`, `results/phase4_flop_river_summary.csv`, `results/phase4_flop_river_regeln.csv`.
+
+#### Teil 3: Die komplette spielbare Strategie
+
+`analysis/phase4_komplett.py` ersetzt jede Stufe durch die spielbare Regel und bewertet das Ganze exakt auf der Kontrollstichprobe. Die Kontrollstichprobe wurde dafür mit den endgültigen Regeldateien neu gerechnet; auf den Verteilungen, die es schon gab, stimmen alle alten Spalten exakt mit den alten Dateien überein.
+
+**Ohne offene Karten** (exakt, gilt für jedes n):
+
+| Strategie | Hausvorteil |
+|---|---|
+| Exakte Basisstrategie (nur mit Rechner) | 2,185 % |
+| Basis preflop, Flop exakt, River nach unserer Regel | 2,289 % |
+| Von Hand: Basis preflop, Flop und River nach unseren Regeln | 2,374 % |
+| Von Hand: Basis preflop, Flop und River nach den Regeln des Wizard of Odds | 2,454 % |
+
+Gegenprobe: Die Kontrollstichproben schätzen den dritten Wert unabhängig davon für n = 2 bis 6 auf 2,372 bis 2,376 %, jeweils höchstens 0,8 Standardfehler vom exakten Wert entfernt.
+
+**Mit offenen Karten** auf der Kontrollstichprobe. Hausvorteil in Prozent der Ante, in Klammern der Standardfehler:
+
+| n | Kontrolle | Von Hand ohne offene Karten | Von Hand: Karte + Regeln | Von Hand: Merkregel + Regeln | Karte, danach exakte Basis | Volle Information | Wert der offenen Karten von Hand |
+|---|---|---|---|---|---|---|---|
+| 2 | 1.500 | 2,37 | 2,24 (0,03) | 2,25 (0,03) | 2,04 (0,03) | 1,99 (0,03) | 0,14 (0,03) |
+| 3 | 2.000 | 2,37 | 2,12 (0,03) | 2,12 (0,03) | 1,91 (0,03) | 1,78 (0,03) | 0,25 (0,03) |
+| 4 | 2.000 | 2,37 | 1,88 (0,04) | 1,88 (0,04) | 1,70 (0,04) | 1,47 (0,04) | 0,50 (0,04) |
+| 5 | 2.500 | 2,37 | 1,71 (0,04) | 1,70 (0,04) | 1,57 (0,04) | 1,24 (0,04) | 0,66 (0,04) |
+| 6 | 2.500 | 2,37 | 1,45 (0,04) | 1,46 (0,04) | 1,33 (0,04) | 0,89 (0,04) | 0,92 (0,04) |
+
+„Karte + Regeln" heißt: Strategiekarte preflop, danach Flop und River nach den Regeln mit toten Karten aus Teil 2. Die letzte Spalte ist die gepaarte Differenz zwischen „Von Hand: Karte + Regeln" und „Von Hand ohne offene Karten" auf denselben Händen.
+
+- **Was ein Spieler von Hand erreicht:** Am Tisch mit sechs Spielern sinkt der Hausvorteil von 2,37 % auf 1,45 % (SE 0,04). Die offenen Karten sind ihm 0,92 % der Ante wert, das sind 71 % dessen, was perfektes Spiel mit dem Rechner aus ihnen holt (1,30 %).
+- **Gegen den Rechner ohne Information:** Ab n = 3 schlägt das Spiel von Hand mit offenen Karten die exakte Basisstrategie (bei n = 3: 2,12 % gegen 2,19 %, Differenz 0,07 bei SE 0,03). Bei n = 2 reicht der Gewinn aus zwei offenen Karten nicht, um den Verlust der einfachen Flop- und River-Regeln auszugleichen (2,24 %).
+- **Karte oder Merkregel:** gleichwertig, der Unterschied liegt bei jedem n unter einem halben Standardfehler.
+- **Preis des Spiels von Hand nach dem Preflop:** 0,12 bis 0,21 % der Ante (Spalte „Karte, danach exakte Basis" gegen „Karte + Regeln"). Er sinkt mit n, weil die River-Regel mit lebenden Outs bei großen Tischen mehr holt: Gegenüber dem River ohne Information bringt sie 0,00 / 0,01 / 0,03 / 0,06 / 0,10 % für n = 2 bis 6.
+- **Einschränkung:** Karte und Merkregel sind für das Weiterspiel nach der exakten Basisstrategie angepasst, nicht für das Weiterspiel nach den Regeln. Die Grenze könnte sich dadurch leicht verschieben. Viel ist dort nicht zu holen: Die perfekte Preflop-Entscheidung mit Weiterspiel nach den Regeln käme auf 2,22 / 2,06 / 1,77 / 1,54 / 1,23 % Hausvorteil, und die Karte holt davon, gemessen am Spiel von Hand ohne offene Karten, 79 bis 86 %. Das ist derselbe Anteil wie beim Weiterspiel nach der exakten Basis.
+
+Alle Zeilen stehen in `results/phase4_komplett_summary.csv`. Phase 5 bestätigt diese Werte mit einem unabhängigen Simulator und misst sie rund zehnmal genauer (bei n = 6: 1,438 %, SE 0,003).
+
+**Grafiken:** `analysis/strategiekarte_n02.svg` bis `strategiekarte_n06.svg` (Karte für preflop, Merkregel, Regeln für Flop und River, Hausvorteil je Spielweise) und `analysis/hausvorteil_regeln.svg` (Erwartungswert je Strategie über n).
 
 **Noch offen in Phase 4:**
 
-- Preflop-Regeln für n = 2 bis 5 (`sh build.sh phase4`, etwa 2 Stunden Rechenzeit).
-- Verdichtung auf eine merkbare Form: wenige Regeln statt 81 Schwellen, mit dem Preis in Prozentpunkten.
-- Flop- und River-Regeln (zusammen rund 18 % des Gewinns). Dafür muss der Solver Abweichungen je Board protokollieren; das ist noch nicht gebaut.
+- Feinere Flop-Merkmale (Kicker, Straight-Draws) für die rund 0,08 %, die die einfache Flop-Regel liegen lässt.
+- Preflop-Grenzen direkt für das Weiterspiel nach Regeln anpassen (Suchdaten mit Regeldateien neu rechnen).
+- Tische mit n > 6 sind nicht in Regeln gefasst, weil es sie real nicht gibt.
 
-### Phase 5: Praxis
+### Phase 5: Praxis (fertig, Stand 6. Dezember 2026)
 
-- Erwartungswert in Euro pro Stunde bei realistischer Handzahl und Einsatzhöhe.
-- Standardabweichung, nötige Bankroll, Ruinwahrscheinlichkeit.
-- Einschränkung: Karten zeigen oder absprechen ist nach den Hausregeln der meisten Casinos verboten.
+Frage: Was kostet oder bringt das Spiel je Stunde, wie stark schwankt es, und wie wahrscheinlich ist es, ein Sitzungsbudget zu verlieren?
+
+**Methode.** Die Phasen 2 bis 4 liefern Erwartungswerte. Für die Praxis braucht man die ganze Verteilung des Ergebnisses einer Runde. Der Modus `sim` in `src/uth_collusion.c` spielt deshalb ganze Runden aus: 2n Spielerkarten, Board und Dealer zufällig, jeder Sitz entscheidet nach seiner Strategie, abgerechnet wird je Paarung direkt nach den Regeln. Alle Summen bleiben ganzzahlig in halben Antes.
+
+- *Strategien:* exakte Basisstrategie, von Hand ohne offene Karten, von Hand mit Karte oder Merkregel und den Regeln für Flop und River, Karte mit exakter Basis danach, Regeln des Wizard of Odds. Die Preflop-Tabellen für den Simulator schreibt `analysis/phase5_praxis.py tabellen` aus denselben Funktionen, mit denen Phase 4 bewertet wurde.
+- *Umfang:* 1 Milliarde Runden für n = 1, je 200 Millionen für n = 2 bis 6, je 50 Millionen für n = 7 bis 12 (zusammen rund 8 Milliarden Hände, etwa 15 Minuten auf 12 Kernen). Das Ergebnis hängt nicht von der Threadzahl ab.
+- *Erwartungswert:* Die Basisstrategie ist exakt bekannt. Für jede andere Strategie wird die Differenz zur Basis auf denselben Runden gemessen; sie streut viel weniger als das Ergebnis selbst. Stichprobeneinheit ist die Runde, weil sich die Sitze Board und Dealer teilen.
+- *Sitzungen:* 20.000 Sitzungen je Fall, gezogen aus der simulierten Ergebnisverteilung einer Runde (`results/phase5_hist_nNN.csv`). Eine Normalverteilung wäre hier zu grob, weil das Ergebnis schief verteilt ist.
+- *Annahmen:* Ante 5 € (alle Eurobeträge skalieren linear, `ANTE_EUR=10 sh build.sh praxis`). Tempo 60 − 5 n Runden je Stunde, also 55 allein und 30 zu sechst, mindestens 15. Der Wizard of Odds rechnet mit etwa 50 Runden je Stunde, Spieler berichten von 25 bis 35 an vollen Tischen. Wer alle offenen Karten auswertet, spielt eher langsamer.
+
+**Gegenproben des Simulators** (n = 1, 1 Milliarde Runden):
+
+| Größe | Simulation | Soll |
+|---|---|---|
+| EV der exakten Basisstrategie | −0,021780 (SE 0,00016) | −0,021850 exakt |
+| Von Hand ohne offene Karten minus Basis | −0,001899 (SE 0,000007) | −0,001894 exakt |
+| Regeln des Wizard of Odds minus Basis | −0,002690 (SE 0,000007) | −0,002686 exakt |
+| Anteile 4x / 2x / 1x / Fold | 37,71 / 21,29 / 21,82 / 19,19 % | 37,71 / 21,28 / 21,82 / 19,19 % |
+| Durchschnittlicher Gesamteinsatz | 4,1522 Antes | 4,1522 |
+| Standardabweichung je Hand | 4,943 Antes | 4,94 (Literatur) |
+
+**Unabhängige Bestätigung von Phase 4, mit kleinerem Fehler.** Phase 4 enumeriert je Verteilung exakt, der Simulator spielt einfach. Beide Wege stimmen überein, und weil der Simulator so viele Runden schafft, sind seine Werte rund zehnmal genauer. Hausvorteil in Prozent der Ante:
+
+| n | Von Hand: Karte + Regeln, Simulation (SE) | Kontrollstichprobe Phase 4 (SE) | Von Hand: Merkregel + Regeln | Karte, danach exakte Basis |
+|---|---|---|---|---|
+| 2 | 2,244 (0,003) | 2,24 (0,03) | 2,254 (0,003) | 2,051 (0,003) |
+| 3 | 2,095 (0,003) | 2,12 (0,03) | 2,104 (0,003) | 1,903 (0,003) |
+| 4 | 1,914 (0,003) | 1,88 (0,04) | 1,909 (0,003) | 1,735 (0,003) |
+| 5 | 1,683 (0,003) | 1,71 (0,04) | 1,709 (0,003) | 1,532 (0,002) |
+| 6 | 1,438 (0,003) | 1,45 (0,04) | 1,444 (0,003) | 1,320 (0,002) |
+
+Alle 15 Vergleiche liegen höchstens einen Standardfehler der Kontrollstichprobe auseinander. Die genaueren Werte zeigen auch: Die Karte ist bei n = 5 um 0,03 Prozentpunkte besser als die Merkregel, sonst liegen beide höchstens 0,01 auseinander. Von Hand ohne offene Karten bleibt es bei 2,375 % (exakt 2,374 %).
+
+**Streuung:**
+
+- Die Standardabweichung je Hand ist 4,94 Antes, für jede der Strategien und jedes n (Unterschiede unter 0,02, im Rauschen).
+- Ein Drittel der Varianz kommt vom Royal Flush: Er fällt in einer von rund 32.000 Händen und zahlt über 500 Antes. Ohne ihn liegt die Standardabweichung bei 4,07 Antes. In einer einzelnen Sitzung spürt man also die kleinere Zahl.
+- Die Sitze eines Tisches hängen zusammen, weil sie Board und Dealer teilen: Korrelation 0,18, unabhängig von n und Strategie. Ein Team auf sechs Sitzen hat je Runde eine Standardabweichung von 16,6 Antes statt 12,1 bei unabhängigen Sitzen.
+
+**Je Stunde und Sitz** bei 5 € Ante:
+
+| n | Runden je Stunde | Von Hand ohne offene Karten | Von Hand mit offenen Karten | Rechner: volle Information | Streuung je Stunde |
+|---|---|---|---|---|---|
+| 1 | 55 | −6,53 € | | | 183 € |
+| 2 | 50 | −5,94 € | −5,61 € | −4,95 € | 174 € |
+| 3 | 45 | −5,34 € | −4,71 € | −3,96 € | 166 € |
+| 4 | 40 | −4,75 € | −3,83 € | −3,09 € | 156 € |
+| 5 | 35 | −4,16 € | −2,95 € | −2,13 € | 146 € |
+| 6 | 30 | −3,56 € | −2,16 € | −1,33 € | 136 € |
+
+- **Die offenen Karten sind von Hand 1,40 € je Stunde und Sitz wert** (sechs Spieler, 5 € Ante). Für ein Team auf allen sechs Sitzen sind das 8,44 € je Stunde; das Team verliert dann im Mittel 12,94 € je Stunde statt 21,38 €.
+- **Die Streuung ist viel größer als dieser Wert:** 136 € je Stunde und Sitz, also fast das Hundertfache, und 456 € je Stunde für das Sechser-Team, gut das Fünfzigfache seiner Ersparnis.
+- Dass der Verlust je Stunde mit n sinkt, liegt auch ohne offene Karten am Tempo: Volle Tische spielen weniger Runden.
+
+**Sitzungen eines Sitzes** (Beträge in Euro bei 5 € Ante; „Budget verloren" heißt: es reicht irgendwann nicht mehr für eine volle Hand mit 6 Antes; Zufallsfehler der Anteile bis ±0,7 Prozentpunkte):
+
+| Fall | Stunden | Im Plus | 5 % schlechter als | Median | 5 % besser als | Budget 250 € verloren | Budget 500 € verloren |
+|---|---|---|---|---|---|---|---|
+| Allein, ohne offene Karten (55 Runden/h) | 4 | 43,8 % | −532 | −45 | +478 | 49,8 % | 13,5 % |
+| Sechs Spieler, ohne offene Karten (30/h) | 2 | 46,3 % | −265 | −12 | +250 | 15,9 % | 0,2 % |
+| Sechs Spieler, ohne offene Karten | 4 | 45,8 % | −382 | −25 | +355 | 33,8 % | 3,8 % |
+| Sechs Spieler, ohne offene Karten | 8 | 43,5 % | −565 | −50 | +492 | 51,7 % | 16,0 % |
+| Sechs Spieler, mit offenen Karten | 2 | 47,2 % | −265 | −10 | +255 | 15,8 % | 0,2 % |
+| Sechs Spieler, mit offenen Karten | 4 | 46,2 % | −382 | −20 | +355 | 32,8 % | 3,6 % |
+| Sechs Spieler, mit offenen Karten | 8 | 45,6 % | −548 | −32 | +508 | 50,6 % | 14,9 % |
+
+In einer einzelnen Sitzung sind die offenen Karten nicht zu spüren: Die Chance, im Plus zu enden, steigt nach vier Stunden von 45,8 auf 46,2 %, das liegt im Zufallsfehler der Ziehung. Der Wert zeigt sich erst über viele Sitzungen. Alle Fälle für n = 2 bis 6 und für das Team stehen in `results/phase5_sitzungen.csv`.
+
+**Hypothetische Tische mit positivem Erwartungswert** (perfektes Spiel mit Rechner, Team auf allen Sitzen, 15 Runden je Stunde, 5 € Ante). Erwartungswert aus Phase 3; Streuung und Korrelation der Sitze aus der Simulation der Basisstrategie, das ist eine Näherung:
+
+| n | EV je Hand | Team je Stunde | Streuung je Stunde | N0 | Startkapital für 5 % Ruinrisiko |
+|---|---|---|---|---|---|
+| 9 | +0,37 % | +2,53 € | 447 € | 470.000 Runden = 31.000 Stunden | 119.000 € |
+| 10 | +0,97 % | +7,28 € | 488 € | 67.000 Runden = 4.500 Stunden | 49.000 € |
+| 11 | +1,62 % | +13,38 € | 529 € | 23.000 Runden = 1.600 Stunden | 31.000 € |
+| 12 | +2,33 % | +21,01 € | 570 € | 11.000 Runden = 740 Stunden | 23.000 € |
+
+N0 ist die Zahl der Runden, nach der der erwartete Gewinn so groß ist wie eine Standardabweichung. Das Startkapital folgt aus der Näherung σ² · ln 20 / (2 μ). Selbst an einem Tisch mit zwölf Spielern, den es nicht gibt, verdienten zwölf Leute zusammen 21 € je Stunde.
+
+**Antwort auf Teilfrage 4: Es lohnt sich nicht.**
+
+- An realen Tischen bleibt das Spiel negativ. Offene Karten senken den Verlust von Hand um 1,40 € je Stunde und Sitz (sechs Spieler, 5 € Ante); die Schwankung einer Stunde ist fast hundertmal so groß.
+- Jenseits realer Tische wird es zwar positiv, aber der Stundenlohn bleibt winzig und das nötige Kapital groß.
+- Karten zeigen oder sich absprechen ist nach den Hausregeln der meisten Casinos verboten.
+- Nicht untersucht: die Trips-Nebenwette und andere Nebenwetten (dort hilft die Information nicht oder sie ist ein anderes Thema), Trinkgelder und Freispiele.
+
+Dateien: `results/phase5_sim_nNN.csv` (ganzzahlige Summen je Strategie), `results/phase5_hist_nNN.csv` (Ergebnisverteilung je Sitz und je Tisch), `results/phase5_summary.csv`, `results/phase5_sitzungen.csv`, `results/phase5_langfristig.csv`, Protokolle `results/phase5_sim.txt` und `results/phase5_praxis.txt`. Grafiken: `analysis/phase5_kosten.svg` (Ergebnis je Stunde nach n) und `analysis/phase5_sitzung.svg` (Verlauf einer Sitzung bei sechs Spielern).
 
 ## 5. Erwartung und offene Punkte
 
 - **Hypothese bestätigt:** Bei n ≤ 6 bleibt das Spiel negativ (siehe Ergebnis Phase 3). Positiv wird es erst ab n = 9, also jenseits realer Tische.
 - **Hinweis zur Streuung:** Der Gewinn je Verteilung ist schief verteilt (meist klein, selten groß). Standardfehler aus wenigen hundert Verteilungen sind deshalb eher zu klein; bei n = 3 hat sich der Schätzwert zwischen 500 und 1.900 Verteilungen um 2,5 der damaligen Standardfehler verschoben.
-- **Vorarbeit:** Stephen How, "Practical Collusion for Ultimate Texas Hold'em" (discountgambling.net, 15. Januar 2010). Der Artikel nennt keinen berechneten Gesamtwert, nur Werte für einzelne Entscheidungen und in einem Kommentar die grobe Schätzung, perfekte Information für zwei bis sechs Spieler halbiere den Hausvorteil. Unser Wert für n = 6 (Reduktion um rund 60 %) passt in der Größenordnung dazu. Ein Vergleich der Einzelwerte (etwa K4o preflop) steht noch aus.
-- **Stichprobengröße:** Für ein 95-%-Intervall von ±0,05 % der Ante sind je nach n zwischen 900 (n = 2) und 29.000 (n = 12) Verteilungen nötig, zusammen etwa 3 Stunden Rechenzeit auf 12 Kernen. Die Zielgrößen stehen in `build.sh` (`sh build.sh nacht`); der Lauf ist am 4. und 5. Dezember 2026 gelaufen.
+- **Vorarbeit:** Stephen How, "Practical Collusion for Ultimate Texas Hold'em" (discountgambling.net, 15. Januar 2010). Der Artikel nennt keinen berechneten Gesamtwert, nur Werte für einzelne Entscheidungen und in einem Kommentar die grobe Schätzung, perfekte Information für zwei bis sechs Spieler halbiere den Hausvorteil. Unser Wert für n = 6 (Reduktion um rund 60 %) passt in der Größenordnung dazu. Der Vergleich der Einzelwerte (Q8o, K4o, 22 preflop) steht im Abschnitt zu Phase 4, Teil 1.
+- **Stichprobengröße:** Für ein 95-%-Intervall von ±0,05 % der Ante sind je nach n zwischen 2.500 (n = 2) und 29.000 (n = 12) Verteilungen nötig, zusammen etwa 4 Stunden Rechenzeit auf 12 Kernen. Die Zielgrößen stehen in `build.sh` (`sh build.sh nacht`); der Lauf ist am 4. und 5. Dezember 2026 gelaufen, n = 2 und n = 3 wurden am 6. Dezember aufgestockt, weil die erste Schätzung (900 und 1.900 Verteilungen) dort zu knapp war.
 - **Offen:** Die Zerlegung des Gewinns nach Preflop, Flop und River läuft über Hybridstrategien und ist deshalb von der Reihenfolge abhängig; sie ist als Größenordnung zu lesen.
+- **Von Hand erreichbar:** Mit Strategiekarte und den Regeln für Flop und River sinkt der Hausvorteil am Tisch mit sechs Spielern auf 1,44 % (SE 0,003), gegenüber 2,37 % für denselben Spieler ohne offene Karten und 0,88 % bei perfektem Spiel mit dem Rechner. Positiv wird das Spiel von Hand an realen Tischen also erst recht nicht.
+- **Praxis:** Bei 5 € Ante sind die offenen Karten am Sechsertisch 1,40 € je Stunde und Sitz wert, bei einer Streuung von 136 € je Stunde. Es lohnt sich nicht (Phase 5).
 
 ## 6. Nächste Schritte (in VS Code)
 
-1. Optional: n = 3 auf das Genauigkeitsziel bringen (`THREADS=12 sh build.sh collusion 3 =3400`, danach `sh build.sh auswertung`).
-2. Phase 4 fortsetzen: Daten für n = 2 bis 5 rechnen (`THREADS=12 sh build.sh phase4`), dann die Preflop-Regeln auf eine merkbare Form verdichten, danach Flop und River.
-3. Einzelwerte mit Stephen How auch für 2 bis 5 Spieler vergleichen (für 6 Spieler erledigt, siehe Phase 4).
-4. Phase 5: Praxisbewertung für n ≤ 6.
+Alle fünf Phasen sind fertig. Was noch offen ist, ist optional:
+
+1. Feinere Flop-Merkmale (Kicker, Straight-Draws), um die rund 0,08 % zu holen, die die einfache Flop-Regel gegen die exakte Basisstrategie verliert. Das kostet Spielbarkeit.
+2. Preflop-Grenzen direkt für das Weiterspiel nach Regeln anpassen. Dafür müssten die Suchdaten mit den Regeldateien neu gerechnet werden (etwa 4 Stunden).
+3. n = 4 in Phase 3 vergrößern (`THREADS=12 sh build.sh collusion 4 =5000`, danach `sh build.sh auswertung`), weil dort beide Stichproben am weitesten auseinanderliegen.
+4. Die Streuung bei voller Information exakt rechnen statt sie aus der Basisstrategie zu nähern. Dafür müsste der Solver zweite Momente mitführen.
+5. Ergebnisse als Bericht zusammenfassen.

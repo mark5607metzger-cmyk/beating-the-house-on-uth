@@ -1,0 +1,51 @@
+n,deals,rule,gain,se
+2,1500,River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45,-0.001398,0.000055
+2,1500,"River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21",-0.001036,0.000038
+2,1500,"River Wizard, aber nur lebende Outs zaehlen (< 21)",-0.001398,0.000055
+2,1500,"River mit toten Karten: < 21 lebende Outs, mit verdecktem Paar < 20",-0.001015,0.000036
+2,1500,River informiert optimal (Obergrenze),0.000186,
+2,1500,Flop Wizard ohne Information (River nach Regel ohne Information),-0.001384,0.000041
+2,1500,Flop ohne Information mit Ausnahmen (River nach Regel ohne Information),-0.000858,0.000046
+2,1500,Flop Ausnahmen mit toten Karten gegen die Regel ohne Information,0.000000,0.000000
+2,1500,Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst),0.000015,
+2,1500,Flop informiert optimal gegen exakte Basis (Obergrenze),0.000084,
+3,2000,River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45,-0.001365,0.000032
+3,2000,"River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21",-0.001017,0.000012
+3,2000,"River Wizard, aber nur lebende Outs zaehlen (< 21)",-0.003302,0.000050
+3,2000,"River mit toten Karten: < 19 lebende Outs, mit verdecktem Paar < 19",-0.000928,0.000025
+3,2000,River informiert optimal (Obergrenze),0.000483,
+3,2000,Flop Wizard ohne Information (River nach Regel ohne Information),-0.001360,0.000024
+3,2000,Flop ohne Information mit Ausnahmen (River nach Regel ohne Information),-0.000862,0.000019
+3,2000,Flop Ausnahmen mit toten Karten gegen die Regel ohne Information,0.000000,0.000000
+3,2000,Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst),0.000049,
+3,2000,Flop informiert optimal gegen exakte Basis (Obergrenze),0.000178,
+4,2000,River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45,-0.001362,0.000037
+4,2000,"River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21",-0.001025,0.000029
+4,2000,"River Wizard, aber nur lebende Outs zaehlen (< 21)",-0.007202,0.000092
+4,2000,"River mit toten Karten: < 18 lebende Outs, mit verdecktem Paar < 18",-0.000722,0.000024
+4,2000,River informiert optimal (Obergrenze),0.000820,
+4,2000,Flop Wizard ohne Information (River nach Regel ohne Information),-0.001327,0.000021
+4,2000,Flop ohne Information mit Ausnahmen (River nach Regel ohne Information),-0.000810,0.000022
+4,2000,Flop Ausnahmen mit toten Karten gegen die Regel ohne Information,0.000000,0.000000
+4,2000,Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst),0.000057,
+4,2000,Flop informiert optimal gegen exakte Basis (Obergrenze),0.000286,
+5,2000,River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45,-0.001435,0.000020
+5,2000,"River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21",-0.001080,0.000017
+5,2000,"River Wizard, aber nur lebende Outs zaehlen (< 21)",-0.011710,0.000100
+5,2000,"River mit toten Karten: < 17 lebende Outs, mit verdecktem Paar < 17",-0.000486,0.000036
+5,2000,River informiert optimal (Obergrenze),0.001165,
+5,2000,Flop Wizard ohne Information (River nach Regel ohne Information),-0.001366,0.000024
+5,2000,Flop ohne Information mit Ausnahmen (River nach Regel ohne Information),-0.000837,0.000028
+5,2000,Flop Ausnahmen mit toten Karten gegen die Regel ohne Information,0.000000,0.000000
+5,2000,Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst),0.000085,
+5,2000,Flop informiert optimal gegen exakte Basis (Obergrenze),0.000414,
+6,2000,River Wizard ohne Information: verdecktes Paar+ oder < 21 Outs aus 45,-0.001371,0.000051
+6,2000,"River ohne Information: < 21 Outs aus 45, mit verdecktem Paar < 21",-0.001010,0.000037
+6,2000,"River Wizard, aber nur lebende Outs zaehlen (< 21)",-0.018283,0.000182
+6,2000,"River mit toten Karten: < 16 lebende Outs, mit verdecktem Paar < 17",-0.000099,0.000033
+6,2000,River informiert optimal (Obergrenze),0.001651,
+6,2000,Flop Wizard ohne Information (River nach Regel ohne Information),-0.001371,0.000024
+6,2000,Flop ohne Information mit Ausnahmen (River nach Regel ohne Information),-0.000861,0.000018
+6,2000,Flop Ausnahmen mit toten Karten gegen die Regel ohne Information,0.000000,0.000000
+6,2000,Flop je Merkmalszelle beste Entscheidung gegen die Regel ohne Information (ueberangepasst),0.000130,
+6,2000,Flop informiert optimal gegen exakte Basis (Obergrenze),0.000575,

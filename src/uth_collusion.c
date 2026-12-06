@@ -37,6 +37,14 @@
  *       anzahl: so viele weitere Verteilungen rechnen;  =ziel: auffuellen, bis ziel vorhanden sind.
  *       Die Verteilung Nummer k haengt nur von (seed, n, k) ab. Bereits in der CSV vorhandene
  *       Nummern werden uebersprungen, ein abgebrochener Lauf laesst sich also einfach fortsetzen.
+ *       Mit Regeldatei kommen je Hand die Werte fuer Check preflop mit spielbaren Flop- und
+ *       River-Regeln dazu (Phase 4).
+ *   ./uth_collusion hist <n> <anzahl> [threads] [seed] [praefix] [regeldatei]
+ *       Merkmalssummen fuer die Regelsuche am Flop und River (Verteilungen 0 .. anzahl-1).
+ *   ./uth_collusion regeltest [threads] [regeldatei]
+ *       spielbare Regeln ohne Information exakt ueber alle 169 Startklassen (n = 1).
+ *   ./uth_collusion sim <n> <runden> [threads] [seed] [praefix] [regeldatei] [preflopdatei]
+ *       ganze Runden ausspielen (Phase 5): Streuung, Zusammenhang der Sitze, Ergebnisverteilung.
  */
 #include <stdio.h>
 #include <stdlib.h>
@@ -207,13 +215,180 @@ static void basis_build(int nthreads)
             ncanon, NBOARD52, basis.ev, now_sec() - t0);
 }
 
+/* ===================== spielbare Regeln fuer Flop und River (Phase 4) ===================== */
+/*
+ * Die exakte Basisstrategie ist am Flop und River nicht von Hand spielbar. Hier werden deshalb
+ * Regeln ausgewertet, die nur von wenigen abzaehlbaren Merkmalen abhaengen:
+ *
+ *   River:  hp = verdecktes Paar oder besser (mindestens eine eigene Karte ist beteiligt),
+ *           Dealer-Outs = einzelne Karten, mit denen der Dealer den Spieler schlaegt
+ *           (Gleichstand zaehlt nicht), gezaehlt aus allen 45 unbekannten Karten (ohne
+ *           Information) oder nur aus den lebenden Karten (mit offenen Mitspielerkarten).
+ *   Flop:   Typ der Hand T, Flush-Draw F, dazu drei Zaehlungen toter Karten D1..D3
+ *           (siehe flop_key).
+ *
+ * Die Regeln selbst sind Tabellen ueber diesen Merkmalen. Ohne Regeldatei gelten die
+ * einfachen Regeln des Wizard of Odds (2x: zwei Paare oder besser, verdecktes Paar ausser
+ * 22, Vier zum Flush mit verdeckter Zehn oder hoeher; 1x: verdecktes Paar oder besser
+ * oder weniger als 21 Dealer-Outs).
+ */
+#define FK_T    95                    /* Handtypen am Flop */
+#define FK_F    14                    /* Flush-Draw: 0 = keiner, sonst 1 + Rang der hoechsten eigenen Karte der Farbe */
+#define FK_D1   4                     /* tote Karten mit einem Rang des Flops: 0, 1, 2, 3+ */
+#define FK_D2   3                     /* tote Karten der eigenen Raenge: 0, 1, 2+ */
+#define FK_D3   4                     /* tote Karten der Draw-Farbe: 0, 1, 2, 3+ */
+#define FK_BASE (FK_T * FK_F)
+#define FK_N    (FK_BASE * FK_D1 * FK_D2 * FK_D3)
+#define RK_O    48                    /* Dealer-Outs 0..47 */
+
+typedef struct {
+    uint8_t flop_w[FK_BASE];          /* ohne Information: 2x je (Typ, Flush-Draw) */
+    uint8_t flop_i[FK_N];             /* mit toten Karten */
+    uint8_t river_w[2][RK_O];         /* [hp][Outs aus 45 Karten]: 1x ohne Information */
+    uint8_t river_i[2][RK_O];         /* [hp][lebende Outs]: 1x mit Information */
+} Regeln;
+
+static Regeln regeln;
+static int    spiel = 0;              /* 1 = Regeln mitrechnen (kostet etwa 10 % Laufzeit) */
+
+/*
+ * Schluessel der Flop-Situation eines Spielers. cr / cs = Anzahl aller Spielerkarten je Rang
+ * und Farbe (einschliesslich der eigenen, die hier abgezogen werden).
+ * Typ T:  0 nichts, 1 nur Paar auf dem Board, 2 nur Drilling auf dem Board,
+ *         3 zwei Paare oder besser mit eigener Karte,
+ *         4 + 4 * Rang + h   Taschenpaar, h = Flopkarten ueber dem Paar (0..3),
+ *         56 + 3 * Rang + h  eigene Karte paart das Board, h = Flopkarten ueber dem Paar (0..2)
+ */
+static int flop_key(int h1, int h2, const int f[3], const int *cr, const int *cs, int *basekey)
+{
+    int r1 = CARD_RANK(h1), r2 = CARD_RANK(h2), s1 = CARD_SUIT(h1), s2 = CARD_SUIT(h2);
+    int fr[3] = {CARD_RANK(f[0]), CARD_RANK(f[1]), CARD_RANK(f[2])};
+    int c5[5] = {h1, h2, f[0], f[1], f[2]};
+    int cat = EV_CAT(eval_cards(c5, 5));
+    int pocket = r1 == r2;
+    int m1 = (fr[0] == r1) + (fr[1] == r1) + (fr[2] == r1), m2 = (fr[0] == r2) + (fr[1] == r2) + (fr[2] == r2);
+    int T;
+    if (cat >= HC_TWOPAIR) T = (cat == HC_TRIPS && !pocket && !m1 && !m2) ? 2 : 3;
+    else if (cat == HC_PAIR) {
+        if (pocket)        T = 4 + 4 * r1 + (fr[0] > r1) + (fr[1] > r1) + (fr[2] > r1);
+        else if (m1 || m2) { int pr = m1 ? r1 : r2; T = 56 + 3 * pr + (fr[0] > pr) + (fr[1] > pr) + (fr[2] > pr); }
+        else               T = 1;
+    } else T = 0;
+
+    int F = 0, fs = -1;
+    if (T != 3) {
+        int ns[4] = {0, 0, 0, 0};
+        for (int i = 0; i < 5; i++) ns[CARD_SUIT(c5[i])]++;
+        for (int su = 0; su < 4; su++)
+            if (ns[su] == 4 && (s1 == su || s2 == su)) {
+                int hr = -1;
+                if (s1 == su) hr = r1;
+                if (s2 == su && r2 > hr) hr = r2;
+                fs = su; F = 1 + hr;
+            }
+    }
+    int d1 = 0;
+    for (int i = 0; i < 3; i++) {
+        if ((i > 0 && fr[i] == fr[0]) || (i > 1 && fr[i] == fr[1])) continue;
+        d1 += cr[fr[i]] - (r1 == fr[i]) - (r2 == fr[i]);
+    }
+    int d2 = pocket ? cr[r1] - 2 : cr[r1] + cr[r2] - 2;
+    int d3 = fs >= 0 ? cs[fs] - (s1 == fs) - (s2 == fs) : 0;
+    if (d1 > FK_D1 - 1) d1 = FK_D1 - 1;
+    if (d2 > FK_D2 - 1) d2 = FK_D2 - 1;
+    if (d3 > FK_D3 - 1) d3 = FK_D3 - 1;
+    *basekey = T * FK_F + F;
+    return ((*basekey * FK_D1 + d1) * FK_D2 + d2) * FK_D3 + d3;
+}
+
+/* Regeln des Wizard of Odds, fuer beide Tabellenpaare */
+static void regeln_wizard(void)
+{
+    for (int T = 0; T < FK_T; T++)
+        for (int F = 0; F < FK_F; F++) {
+            int bet = T == 2 || T == 3 || (T >= 4 && T < 56 && (T - 4) / 4 != 0) || T >= 56 || F >= 1 + 8;
+            int bk = T * FK_F + F;
+            regeln.flop_w[bk] = (uint8_t)bet;
+            for (int k = 0; k < FK_D1 * FK_D2 * FK_D3; k++) regeln.flop_i[bk * FK_D1 * FK_D2 * FK_D3 + k] = (uint8_t)bet;
+        }
+    for (int hp = 0; hp < 2; hp++)
+        for (int o = 0; o < RK_O; o++) regeln.river_w[hp][o] = regeln.river_i[hp][o] = (uint8_t)(hp || o < 21);
+}
+
+/* Pruefmuster fuer den Modus check: Tabellen mit Information weichen bewusst ab */
+static void regeln_testmuster(void)
+{
+    regeln_wizard();
+    for (int k = 0; k < FK_N; k++)
+        if ((((uint32_t)k * 2654435761u) >> 28) == 0) regeln.flop_i[k] ^= 1;
+    for (int o = 0; o < RK_O; o++) { regeln.river_i[0][o] = o < 17; regeln.river_i[1][o] = o < 30; }
+}
+
+/* Regeldatei: vier Zeilen  FLOPW / FLOPI / RIVERW / RIVERI  mit je einer Kette aus 0 und 1 */
+static int regeln_laden(const char *path)
+{
+    FILE *in = fopen(path, "r");
+    if (!in) { fprintf(stderr, "Kann Regeldatei %s nicht oeffnen\n", path); return 1; }
+    size_t cap = (size_t)FK_N + 64;
+    char *line = malloc(cap), name[16];
+    int seen = 0;
+    regeln_wizard();
+    while (fgets(line, (int)cap, in)) {
+        char *sp = strchr(line, ' ');
+        if (!sp || sp - line > 15) continue;
+        memcpy(name, line, (size_t)(sp - line)); name[sp - line] = 0;
+        const char *bits = sp + 1;
+        size_t len = strspn(bits, "01");
+        uint8_t *dst = NULL; size_t want = 0;
+        if (!strcmp(name, "FLOPW"))  { dst = regeln.flop_w; want = FK_BASE; seen |= 1; }
+        if (!strcmp(name, "FLOPI"))  { dst = regeln.flop_i; want = FK_N; seen |= 2; }
+        if (!strcmp(name, "RIVERW")) { dst = &regeln.river_w[0][0]; want = 2 * RK_O; seen |= 4; }
+        if (!strcmp(name, "RIVERI")) { dst = &regeln.river_i[0][0]; want = 2 * RK_O; seen |= 8; }
+        if (!dst) continue;
+        if (len != want) { fprintf(stderr, "Regeldatei %s: %s hat %zu statt %zu Zeichen\n", path, name, len, want); fclose(in); free(line); return 1; }
+        for (size_t i = 0; i < want; i++) dst[i] = (uint8_t)(bits[i] == '1');
+    }
+    fclose(in); free(line);
+    if (seen != 15) { fprintf(stderr, "Regeldatei %s unvollstaendig\n", path); return 1; }
+    return 0;
+}
+
+/* Histogramme fuer die Regelsuche: Summen je Merkmalszelle, getrennt nach NBATCH Teilstichproben */
+#define NBATCH 10
+typedef struct { int64_t cnt, cntb, sa, sb_all, sb_bet, sw_all, sw_bet, si_all; } FlopCell;
+/*  je [Basis preflop 4x][Flop-Schluessel], Summen ueber (Spieler, Flop):
+ *    cnt, cntb       Anzahl, davon Basisstrategie setzt 2x
+ *    sa              2x minus Check mit informiert optimalem River
+ *    sb_all, sb_bet  2x minus Check mit River nach Basisstrategie (alle / nur wo Basis 2x setzt)
+ *    sw_all, sw_bet  2x minus Check mit River nach Regel ohne Information
+ *    si_all          2x minus Check mit River nach Regel mit Information                       */
+typedef struct { int64_t w, s, wb, sb; } RiverCell;
+/*  je [hp][lebende Outs][Outs aus 45], nur Haende mit Check preflop nach Basis; Gewicht = Zahl der
+ *  Flops des Boards, an denen die Basis checkt:  w, s = Gewicht und Gewicht * (1x minus Fold);
+ *  wb, sb = dasselbe nur dort, wo die Basisstrategie 1x setzt                                  */
+typedef struct { FlopCell *flop; RiverCell *river; } Hist;
+#define NFC ((size_t)2 * FK_N)
+#define NRC ((size_t)2 * RK_O * RK_O)
+
+static void hist_alloc(Hist *h) { h->flop = calloc(NFC, sizeof(FlopCell)); h->river = calloc(NRC, sizeof(RiverCell)); }
+static void hist_zero(Hist *h)  { memset(h->flop, 0, NFC * sizeof(FlopCell)); memset(h->river, 0, NRC * sizeof(RiverCell)); }
+static void hist_add(Hist *dst, const Hist *src)
+{
+    int64_t *a = (int64_t *)dst->flop; const int64_t *b = (const int64_t *)src->flop;
+    for (size_t i = 0; i < NFC * (sizeof(FlopCell) / sizeof(int64_t)); i++) a[i] += b[i];
+    a = (int64_t *)dst->river; b = (const int64_t *)src->river;
+    for (size_t i = 0; i < NRC * (sizeof(RiverCell) / sizeof(int64_t)); i++) a[i] += b[i];
+}
+
 /* ===================== eine Verteilung exakt loesen ===================== */
 
-typedef struct { int64_t a1, a2, b1; } FlopAcc;
+typedef struct { int64_t a1, a2, b1, w1, i1; } FlopAcc;
 /*  je (Spieler, Flop), summiert ueber Turn/River aus lebenden Karten:
  *    a1 = Check am Flop, River informiert optimal
  *    a2 = 2x am Flop
- *    b1 = Check am Flop, River nach Basisstrategie                          */
+ *    b1 = Check am Flop, River nach Basisstrategie
+ *    w1 = Check am Flop, River nach Regel ohne Information   (nur mit spiel = 1)
+ *    i1 = Check am Flop, River nach Regel mit Information    (nur mit spiel = 1)   */
 
 typedef struct {
     int      n;
@@ -227,6 +402,10 @@ typedef struct {
     int64_t  chk_riv[MAXN];         /* Check, Flop nach Basis, River informiert */
     int64_t  chk_inf[MAXN];         /* Check, danach informiert optimal */
     int64_t  ev_bas[MAXN], ev_riv[MAXN], ev_flop[MAXN], ev_inf[MAXN];
+    /* nur mit spiel = 1: Check preflop, danach spielbare Regeln */
+    int64_t  chk_wiz[MAXN];         /* Flop und River nach Regel ohne Information */
+    int64_t  chk_bw[MAXN];          /* Flop exakt nach Basis, River nach Regel ohne Information */
+    int64_t  chk_reg[MAXN];         /* Flop und River nach Regel mit Information */
     int      pre_bas[MAXN], pre_inf[MAXN];
     int64_t  flop_dev[MAXN];        /* Flops mit abweichender Entscheidung (ohne Ruecksicht auf Preflop) */
     int64_t  river_dev[MAXN];       /* Boards mit abweichender River-Entscheidung */
@@ -240,7 +419,7 @@ static inline void count_lt_eq(const uint32_t *x, int n, uint32_t v, int *lt, in
     *lt += a; *eq += b;
 }
 
-static void solve_deal(Deal *d, FlopAcc *acc)
+static void solve_deal(Deal *d, FlopAcc *acc, Hist *hist)
 {
     const int n = d->n, D = 52 - 2 * n, L = D - 5, NL = C2[L], nf = C3[D];
     const int fold = -4 * NL;                      /* Fold gegen die lebenden Dealerhaende */
@@ -265,6 +444,9 @@ static void solve_deal(Deal *d, FlopAcc *acc)
 
     int oc[45];                  /* lebende Karten ausserhalb des Boards */
     uint32_t rk[NDEALER];        /* Werte der NL Dealerhaende aus lebenden Karten */
+    uint32_t o6[45], p6[2 * MAXN];   /* Board + eine Karte: lebende Karten / Spielerkarten */
+    int pre4[MAXN];
+    for (int pl = 0; pl < n; pl++) pre4[pl] = basis.pre4[hole_class(d->cards[2 * pl], d->cards[2 * pl + 1])];
 
     int p[5];
     for (p[4] = 4; p[4] < D; p[4]++)
@@ -309,6 +491,30 @@ static void solve_deal(Deal *d, FlopAcc *acc)
         const uint8_t *row = basis.rivercall +
             (size_t)board52_index(live[p[0]], live[p[1]], live[p[2]], live[p[3]], live[p[4]]) * FROW;
 
+        /* Regeln: Wert des Boards allein und mit je einer weiteren Karte (Dealer-Outs) */
+        uint32_t vboard = 0;
+        unsigned brm = bs[0] | bs[1] | bs[2] | bs[3];
+        int f52[10];
+        if (spiel) {
+            vboard = eval_masks(bs[0], bs[1], bs[2], bs[3]);
+            for (int i = 0; i < L; i++) {
+                unsigned s[4] = {bs[0], bs[1], bs[2], bs[3]};
+                s[CARD_SUIT(oc[i])] |= 1u << CARD_RANK(oc[i]);
+                o6[i] = eval_masks(s[0], s[1], s[2], s[3]);
+            }
+            for (int i = 0; i < 2 * n; i++) {
+                unsigned s[4] = {bs[0], bs[1], bs[2], bs[3]};
+                s[psu[i]] |= pbit[i];
+                p6[i] = eval_masks(s[0], s[1], s[2], s[3]);
+            }
+            if (hist) {
+                int q = 0;
+                for (int z = 2; z < 5; z++)
+                    for (int y = 1; y < z; y++)
+                        for (int x = 0; x < y; x++) f52[q++] = flop52_index(live[p[x]], live[p[y]], live[p[z]]);
+            }
+        }
+
         /* 2) je Spieler: zaehlen, Auszahlung, Streuen in die Flops */
         for (int pl = 0; pl < n; pl++) {
             unsigned s[4] = {bs[0], bs[1], bs[2], bs[3]};
@@ -327,12 +533,38 @@ static void solve_deal(Deal *d, FlopAcc *acc)
             rdev[pl] += infcall != basecall;
 
             FlopAcc *A = acc + (size_t)pl * (size_t)nf;
+            if (!spiel) {
+                for (int q = 0; q < 10; q++) {
+                    FlopAcc *e = &A[fi[q]];
+                    e->a1 += rinf; e->a2 += ev2; e->b1 += rbas;
+                }
+                continue;
+            }
+            /* verdecktes Paar oder besser, Dealer-Outs aus lebenden und aus allen 45 Karten */
+            int hp = pbit[2 * pl] == pbit[2 * pl + 1] || ((pbit[2 * pl] | pbit[2 * pl + 1]) & brm) ||
+                     (EV_CAT(v) >= HC_STRAIGHT && v > vboard);
+            int ol = 0, od = 0;
+            for (int i = 0; i < L; i++) ol += o6[i] > v;
+            for (int i = 0; i < 2 * n; i++) od += (i >> 1) != pl && p6[i] > v;
+            int rw = regeln.river_w[hp][ol + od] ? call : fold;
+            int ri = regeln.river_i[hp][ol] ? call : fold;
             for (int q = 0; q < 10; q++) {
                 FlopAcc *e = &A[fi[q]];
-                e->a1 += rinf; e->a2 += ev2; e->b1 += rbas;
+                e->a1 += rinf; e->a2 += ev2; e->b1 += rbas; e->w1 += rw; e->i1 += ri;
+            }
+            if (hist && !pre4[pl]) {
+                int w = 0;
+                for (int q = 0; q < 10; q++) w += !basis_flopbet(f52[q], hidx[pl]);
+                RiverCell *rc = &hist->river[((size_t)hp * RK_O + (size_t)ol) * RK_O + (size_t)(ol + od)];
+                int64_t ws = (int64_t)w * (call - fold);
+                rc->w += w; rc->s += ws;
+                if (basecall) { rc->wb += w; rc->sb += ws; }
             }
         }
     }
+
+    int cr[13] = {0}, cs[4] = {0};               /* Spielerkarten je Rang und Farbe */
+    for (int i = 0; i < 2 * n; i++) { cr[CARD_RANK(d->cards[i])]++; cs[CARD_SUIT(d->cards[i])]++; }
 
     /* 3) Flop- und Preflop-Entscheidung je Spieler */
     d->nflops = nf; d->nboards = C5[D];
@@ -340,7 +572,8 @@ static void solve_deal(Deal *d, FlopAcc *acc)
     for (int pl = 0; pl < n; pl++) {
         int ha = d->cards[2 * pl], hb = d->cards[2 * pl + 1];
         const FlopAcc *A = acc + (size_t)pl * (size_t)nf;
-        int64_t cinf = 0, criv = 0, cbas = 0, fdev = 0;
+        int64_t cinf = 0, criv = 0, cbas = 0, fdev = 0, cwiz = 0, cbw = 0, creg = 0;
+        int pre_bas = pre4[pl];
         int f = 0;
         for (int z = 2; z < D; z++)
             for (int y = 1; y < z; y++)
@@ -351,9 +584,22 @@ static void solve_deal(Deal *d, FlopAcc *acc)
                     criv += bbet ? A[f].a2 : A[f].a1;
                     cbas += bbet ? A[f].a2 : A[f].b1;
                     fdev += ibet != bbet;
+                    if (!spiel) continue;
+                    int fc[3] = {live[x], live[y], live[z]}, bk;
+                    int key = flop_key(ha, hb, fc, cr, cs, &bk);
+                    cwiz += regeln.flop_w[bk] ? A[f].a2 : A[f].w1;
+                    cbw  += bbet ? A[f].a2 : A[f].w1;
+                    creg += regeln.flop_i[key] ? A[f].a2 : A[f].i1;
+                    if (hist) {
+                        FlopCell *c = &hist->flop[(size_t)pre_bas * FK_N + (size_t)key];
+                        c->cnt++; c->cntb += bbet;
+                        c->sa += A[f].a2 - A[f].a1;
+                        c->sb_all += A[f].a2 - A[f].b1; c->sw_all += A[f].a2 - A[f].w1; c->si_all += A[f].a2 - A[f].i1;
+                        if (bbet) { c->sb_bet += A[f].a2 - A[f].b1; c->sw_bet += A[f].a2 - A[f].w1; }
+                    }
                 }
         int64_t t4 = 10 * s4[pl];                         /* jedes Board zaehlt in 10 Flops */
-        int pre_bas = basis.pre4[hole_class(ha, hb)];
+        d->chk_wiz[pl] = cwiz; d->chk_bw[pl] = cbw; d->chk_reg[pl] = creg;
         int pre_inf = t4 > cinf;
         d->t4[pl] = t4; d->chk_bas[pl] = cbas; d->chk_riv[pl] = criv; d->chk_inf[pl] = cinf;
         d->pre_bas[pl] = pre_bas; d->pre_inf[pl] = pre_inf;
@@ -401,12 +647,15 @@ static void deal_cards(uint64_t seed, int n, uint64_t k, int *cards)
 typedef struct {
     Deal *deals; int ndeals, next, done;
     void (*report)(const Deal *d, void *ctx); void *ctx;
+    Hist *hist;                     /* NBATCH Histogramme oder NULL */
 } Pool;
 
 static void *deal_worker(void *arg)
 {
     Pool *pool = (Pool *)arg;
     FlopAcc *acc = NULL; size_t cap = 0;
+    Hist local = {NULL, NULL};
+    if (pool->hist) hist_alloc(&local);
     for (;;) {
         pthread_mutex_lock(&lock);
         int i = pool->next++;
@@ -415,25 +664,32 @@ static void *deal_worker(void *arg)
         Deal *d = &pool->deals[i];
         size_t need = (size_t)d->n * (size_t)C3[52 - 2 * d->n];
         if (need > cap) { free(acc); acc = malloc(sizeof(FlopAcc) * need); cap = need; }
-        solve_deal(d, acc);
+        if (pool->hist) hist_zero(&local);
+        solve_deal(d, acc, pool->hist ? &local : NULL);
         pthread_mutex_lock(&lock);
+        if (pool->hist) hist_add(&pool->hist[d->id % NBATCH], &local);
         pool->done++;
         if (pool->report) pool->report(d, pool->ctx);
         fprintf(stderr, "\r  %d / %d Verteilungen", pool->done, pool->ndeals); fflush(stderr);
         pthread_mutex_unlock(&lock);
     }
-    free(acc);
+    free(acc); free(local.flop); free(local.river);
     return NULL;
 }
 
-static void run_pool(Deal *deals, int ndeals, int nthreads, void (*report)(const Deal *, void *), void *ctx)
+static void run_pool_hist(Deal *deals, int ndeals, int nthreads, void (*report)(const Deal *, void *), void *ctx, Hist *hist)
 {
-    Pool pool = {deals, ndeals, 0, 0, report, ctx};
+    Pool pool = {deals, ndeals, 0, 0, report, ctx, hist};
     pthread_t th[64];
     if (nthreads > ndeals) nthreads = ndeals;
     for (int t = 0; t < nthreads; t++) pthread_create(&th[t], NULL, deal_worker, &pool);
     for (int t = 0; t < nthreads; t++) pthread_join(th[t], NULL);
     fprintf(stderr, "\r                                   \r");
+}
+
+static void run_pool(Deal *deals, int ndeals, int nthreads, void (*report)(const Deal *, void *), void *ctx)
+{
+    run_pool_hist(deals, ndeals, nthreads, report, ctx, NULL);
 }
 
 /* ===================== Modus test: n = 1 gegen Phase 2 ===================== */
@@ -515,7 +771,9 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
     deal_cards(seed, n, 0, d.cards);
     const int D = 52 - 2 * n, nf = C3[D], nb = C5[D];
     FlopAcc *acc = malloc(sizeof(FlopAcc) * (size_t)n * (size_t)nf);
-    solve_deal(&d, acc);
+    spiel = 1;
+    regeln_testmuster();                                  /* Tabellen mit Information weichen bewusst ab */
+    solve_deal(&d, acc, NULL);
     free(acc);
     printf("Pruefung n = %d, seed %llu: schneller Solver %.1f s, jetzt naive Enumeration ...\n",
            n, (unsigned long long)seed, d.seconds);
@@ -530,6 +788,7 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
     int32_t *c1 = malloc(sizeof(int32_t) * (size_t)n * (size_t)nb), *c2 = malloc(sizeof(int32_t) * (size_t)n * (size_t)nb),
             *c4 = malloc(sizeof(int32_t) * (size_t)n * (size_t)nb);
     uint8_t *bc = malloc((size_t)n * (size_t)nb);
+    uint8_t *bw = malloc((size_t)n * (size_t)nb), *bi = malloc((size_t)n * (size_t)nb);   /* 1x nach Regel ohne / mit Information */
     static uint32_t M[52][52];
     double t0 = now_sec();
     int p[5];
@@ -567,6 +826,19 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
             if (cnt != NL || cntb != NDEALER) { printf("FEHLER: Zaehlung %d %d\n", cnt, cntb); return 1; }
             size_t o = (size_t)pl * (size_t)nb + (size_t)bidx;
             c1[o] = s1; c2[o] = s2; c4[o] = s4; bc[o] = b1 > FOLD2;
+
+            /* Regeln direkt aus den Karten: Dealer-Outs und verdecktes Paar oder besser */
+            int o45 = 0, olive = 0, c6[6];
+            for (int i = 0; i < 5; i++) c6[i] = c7[i];
+            for (int a = 0; a < 52; a++) {
+                if (onb[a] || a == h1 || a == h2) continue;
+                c6[5] = a;
+                if (eval_cards(c6, 6) > pv) { o45++; olive += !dead[a]; }
+            }
+            int pairs = CARD_RANK(h1) == CARD_RANK(h2);
+            for (int i = 0; i < 5; i++) pairs |= CARD_RANK(c7[i]) == CARD_RANK(h1) || CARD_RANK(c7[i]) == CARD_RANK(h2);
+            int hp = pairs || (EV_CAT(pv) >= HC_STRAIGHT && pv > eval_cards(c7, 5));
+            bw[o] = regeln.river_w[hp][o45]; bi[o] = regeln.river_i[hp][olive];
         }
     }
 
@@ -576,9 +848,11 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
         int ha = d.cards[2 * pl], hb = d.cards[2 * pl + 1];
         if (ha > hb) { int t = ha; ha = hb; hb = t; }
         int hidx = hole_index(ha, hb);
-        int64_t t4 = 0, cinf = 0, criv = 0, cbas = 0;
+        int64_t t4 = 0, cinf = 0, criv = 0, cbas = 0, cwiz = 0, cbw = 0, creg = 0;
+        int cr[13] = {0}, cs[4] = {0};
+        for (int i = 0; i < 2 * n; i++) { cr[CARD_RANK(d.cards[i])]++; cs[CARD_SUIT(d.cards[i])]++; }
         for (int z = 2; z < D; z++) for (int y = 1; y < z; y++) for (int x = 0; x < y; x++) {
-            int64_t A1 = 0, A2 = 0, B1 = 0;
+            int64_t A1 = 0, A2 = 0, B1 = 0, W1 = 0, I1 = 0;
             for (int v = 1; v < D; v++) {
                 if (v == x || v == y || v == z) continue;
                 for (int u = 0; u < v; u++) {
@@ -589,6 +863,8 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
                     A1 += c1[o] > fold ? c1[o] : fold;
                     A2 += c2[o];
                     B1 += bc[o] ? c1[o] : fold;
+                    W1 += bw[o] ? c1[o] : fold;
+                    I1 += bi[o] ? c1[o] : fold;
                     t4 += c4[o];
                 }
             }
@@ -596,23 +872,31 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
             cinf += A2 > A1 ? A2 : A1;
             criv += bbet ? A2 : A1;
             cbas += bbet ? A2 : B1;
+            int fc[3] = {live[x], live[y], live[z]}, bk;
+            int key = flop_key(d.cards[2 * pl], d.cards[2 * pl + 1], fc, cr, cs, &bk);
+            cwiz += regeln.flop_w[bk] ? A2 : W1;
+            cbw  += bbet ? A2 : W1;
+            creg += regeln.flop_i[key] ? A2 : I1;
         }
         int pre_bas = basis.pre4[hole_class(ha, hb)];
         int64_t e_bas = pre_bas ? t4 : cbas, e_riv = pre_bas ? t4 : criv, e_flop = pre_bas ? t4 : cinf,
                 e_inf = t4 > cinf ? t4 : cinf;
         int ok = t4 == d.t4[pl] && cbas == d.chk_bas[pl] && criv == d.chk_riv[pl] && cinf == d.chk_inf[pl] &&
-                 e_bas == d.ev_bas[pl] && e_riv == d.ev_riv[pl] && e_flop == d.ev_flop[pl] && e_inf == d.ev_inf[pl];
+                 e_bas == d.ev_bas[pl] && e_riv == d.ev_riv[pl] && e_flop == d.ev_flop[pl] && e_inf == d.ev_inf[pl] &&
+                 cwiz == d.chk_wiz[pl] && cbw == d.chk_bw[pl] && creg == d.chk_reg[pl] &&
+                 cwiz <= cinf && cbw <= cinf && creg <= cinf;
         int mono = d.ev_bas[pl] <= d.ev_riv[pl] && d.ev_riv[pl] <= d.ev_flop[pl] && d.ev_flop[pl] <= d.ev_inf[pl];
         if (!ok || !mono) fails++;
-        printf("  Spieler %2d %c%c %c%c: Basis %+.6f  informiert %+.6f  Gewinn %.6f  %s\n", pl + 1,
+        printf("  Spieler %2d %c%c %c%c: Basis %+.6f  informiert %+.6f  Gewinn %.6f  Check nach Regeln %+.6f / %+.6f  %s\n", pl + 1,
                RANKS[CARD_RANK(d.cards[2 * pl])], SUITS[CARD_SUIT(d.cards[2 * pl])],
                RANKS[CARD_RANK(d.cards[2 * pl + 1])], SUITS[CARD_SUIT(d.cards[2 * pl + 1])],
                (double)d.ev_bas[pl] / (double)d.denom, (double)d.ev_inf[pl] / (double)d.denom,
                (double)(d.ev_inf[pl] - d.ev_bas[pl]) / (double)d.denom,
+               (double)d.chk_wiz[pl] / (double)d.denom, (double)d.chk_reg[pl] / (double)d.denom,
                !ok ? "FEHLER: weicht von naiver Enumeration ab" : !mono ? "FEHLER: Stufen nicht monoton" : "ok");
     }
     printf("  naive Enumeration: %.1f s\n", now_sec() - t0);
-    free(c1); free(c2); free(c4); free(bc);
+    free(c1); free(c2); free(c4); free(bc); free(bw); free(bi);
 
     /* Stichprobe der Flop-Tabelle: Basisentscheidung direkt auf dem vollen Deck nachrechnen */
     uint64_t s = mix64(seed ^ 0xC0FFEEULL);
@@ -664,7 +948,11 @@ static int cmd_check(int n, uint64_t seed, int nsamples)
    Phase-3-Format werden im alten Format fortgeschrieben. */
 #define CSV_HEAD "n,seed,deal,seat,hand,pre_base,pre_inf,ev_base,ev_inf,gain,gain_river,gain_flop,gain_preflop,flop_dev,river_dev"
 #define CSV_EXT  ",ev_4x,ev_check_base,ev_check_river,ev_check_inf"
-typedef struct { FILE *out; int extended; } CsvOut;
+/* Mit Regeldatei (spiel = 1) kommen drei Werte fuer Check preflop mit spielbaren Regeln dazu:
+   ev_check_wiz (Flop und River nach Regel ohne Information), ev_check_bw (Flop exakt nach Basis,
+   River nach Regel ohne Information), ev_check_regel (Flop und River nach Regel mit Information). */
+#define CSV_EXT2 ",ev_check_wiz,ev_check_bw,ev_check_regel"
+typedef struct { FILE *out; int extended; } CsvOut;   /* extended: 0 = Phase 3, 1 = Phase 4, 2 = mit Regeln */
 
 static void report_csv(const Deal *d, void *ctx)
 {
@@ -687,6 +975,9 @@ static void report_csv(const Deal *d, void *ctx)
         if (co->extended)
             fprintf(out, ",%.9f,%.9f,%.9f,%.9f", (double)d->t4[pl] / den, (double)d->chk_bas[pl] / den,
                     (double)d->chk_riv[pl] / den, (double)d->chk_inf[pl] / den);
+        if (co->extended == 2)
+            fprintf(out, ",%.9f,%.9f,%.9f", (double)d->chk_wiz[pl] / den, (double)d->chk_bw[pl] / den,
+                    (double)d->chk_reg[pl] / den);
         fputc('\n', out);
     }
     fflush(out);
@@ -749,17 +1040,26 @@ static int cmd_run(int n, int ndeals, int target, int nthreads, uint64_t seed, c
         i++;
     }
     free(done);
-    /* Format der vorhandenen Datei beibehalten; neue Dateien bekommen das erweiterte Format */
-    CsvOut co = {NULL, 1};
+    /* Format der vorhandenen Datei beibehalten; neue Dateien bekommen das erweiterte Format,
+       mit Regeldatei das Format mit den Regelspalten */
+    CsvOut co = {NULL, spiel ? 2 : 1};
     {
         char head[512] = "";
         FILE *in = fopen(csv, "r");
-        if (in) { if (fgets(head, sizeof head, in) && !strstr(head, "ev_4x")) co.extended = 0; fclose(in); }
+        if (in) {
+            if (fgets(head, sizeof head, in))
+                co.extended = strstr(head, "ev_check_regel") ? 2 : strstr(head, "ev_4x") ? 1 : 0;
+            fclose(in);
+        }
+    }
+    if ((co.extended == 2) != (spiel != 0)) {
+        fprintf(stderr, "%s: Format passt nicht (Regelspalten nur zusammen mit einer Regeldatei)\n", csv);
+        return 1;
     }
     FILE *out = co.out = fopen(csv, "a");
     if (!out) { fprintf(stderr, "Kann %s nicht oeffnen\n", csv); return 1; }
     fseek(out, 0, SEEK_END);
-    if (ftell(out) == 0) { co.extended = 1; fprintf(out, CSV_HEAD CSV_EXT "\n"); }
+    if (ftell(out) == 0) { co.extended = spiel ? 2 : 1; fprintf(out, spiel ? CSV_HEAD CSV_EXT CSV_EXT2 "\n" : CSV_HEAD CSV_EXT "\n"); }
 
     double t0 = now_sec();
     run_pool(deals, ndeals, nthreads, report_csv, &co);
@@ -807,6 +1107,361 @@ static int cmd_run(int n, int ndeals, int target, int nthreads, uint64_t seed, c
     return negative != 0;
 }
 
+/* ===================== Modus hist: Merkmalssummen fuer die Regelsuche ===================== */
+
+static int cmd_hist(int n, int ndeals, int nthreads, uint64_t seed, const char *prefix)
+{
+    Deal *deals = calloc((size_t)ndeals, sizeof(Deal));
+    for (int i = 0; i < ndeals; i++) {
+        deals[i].n = n; deals[i].seed = seed; deals[i].id = (uint64_t)i;
+        deal_cards(seed, n, (uint64_t)i, deals[i].cards);
+    }
+    Hist hist[NBATCH];
+    for (int b = 0; b < NBATCH; b++) hist_alloc(&hist[b]);
+    spiel = 1;
+    double t0 = now_sec();
+    run_pool_hist(deals, ndeals, nthreads, NULL, NULL, hist);
+
+    /* Kontrollsummen ueber die Haende mit Check preflop nach Basis: Die Auswertung muss sie
+       aus den Histogrammen exakt wieder herstellen (Regeln ohne Information gegen Basis). */
+    int64_t s_river = 0, s_flop = 0, s_infriver = 0, s_infflop = 0;
+    long nchk = 0;
+    for (int i = 0; i < ndeals; i++)
+        for (int pl = 0; pl < n; pl++) {
+            const Deal *d = &deals[i];
+            if (d->pre_bas[pl]) continue;
+            nchk++;
+            s_river += d->chk_bw[pl] - d->chk_bas[pl];        /* River nach Regel statt Basis */
+            s_flop  += d->chk_wiz[pl] - d->chk_bw[pl];        /* dazu Flop nach Regel statt Basis */
+            s_infriver += d->chk_riv[pl] - d->chk_bas[pl];    /* River informiert optimal */
+            s_infflop  += d->chk_inf[pl] - d->chk_riv[pl];    /* dazu Flop informiert optimal */
+        }
+    char path[512];
+    snprintf(path, sizeof path, "%s_flop_n%02d.csv", prefix, n);
+    FILE *out = fopen(path, "w");
+    if (!out) { fprintf(stderr, "Kann %s nicht oeffnen\n", path); return 1; }
+    fprintf(out, "# n=%d,seed=%llu,deals=%d,batches=%d,denom=%lld,hands_check=%ld,sum_river_rule=%lld,sum_flop_rule=%lld,"
+                 "sum_river_inf=%lld,sum_flop_inf=%lld\n", n, (unsigned long long)seed, ndeals, NBATCH,
+            (long long)deals[0].denom, nchk, (long long)s_river, (long long)s_flop, (long long)s_infriver, (long long)s_infflop);
+    fprintf(out, "batch,pre_base,key,cnt,cnt_basebet,sa,sb_all,sb_bet,sw_all,sw_bet,si_all\n");
+    for (int b = 0; b < NBATCH; b++)
+        for (size_t k = 0; k < NFC; k++) {
+            const FlopCell *c = &hist[b].flop[k];
+            if (!c->cnt) continue;
+            fprintf(out, "%d,%d,%d,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld\n", b, (int)(k / FK_N), (int)(k % FK_N),
+                    (long long)c->cnt, (long long)c->cntb, (long long)c->sa, (long long)c->sb_all, (long long)c->sb_bet,
+                    (long long)c->sw_all, (long long)c->sw_bet, (long long)c->si_all);
+        }
+    fclose(out);
+    snprintf(path, sizeof path, "%s_river_n%02d.csv", prefix, n);
+    out = fopen(path, "w");
+    if (!out) { fprintf(stderr, "Kann %s nicht oeffnen\n", path); return 1; }
+    fprintf(out, "# n=%d,seed=%llu,deals=%d,batches=%d,denom=%lld,hands_check=%ld\n", n, (unsigned long long)seed,
+            ndeals, NBATCH, (long long)deals[0].denom, nchk);
+    fprintf(out, "batch,hp,outs_live,outs_45,w,s,wb,sb\n");
+    for (int b = 0; b < NBATCH; b++)
+        for (size_t k = 0; k < NRC; k++) {
+            const RiverCell *c = &hist[b].river[k];
+            if (!c->w) continue;
+            fprintf(out, "%d,%d,%d,%d,%lld,%lld,%lld,%lld\n", b, (int)(k / ((size_t)RK_O * RK_O)), (int)(k / RK_O % RK_O),
+                    (int)(k % RK_O), (long long)c->w, (long long)c->s, (long long)c->wb, (long long)c->sb);
+        }
+    fclose(out);
+    double den = (double)deals[0].denom * (double)ndeals * n;
+    printf("n = %d: Merkmalssummen aus %d Verteilungen (seed %llu), %.1f s\n", n, ndeals, (unsigned long long)seed, now_sec() - t0);
+    printf("  je Hand in Antes: River nach Regel ohne Information %+.6f, dazu Flop nach Regel %+.6f (gegen Basis)\n",
+           (double)s_river / den, (double)s_flop / den);
+    printf("                    River informiert optimal %+.6f, dazu Flop informiert optimal %+.6f\n",
+           (double)s_infriver / den, (double)s_infflop / den);
+    printf("  geschrieben: %s_flop_n%02d.csv und %s_river_n%02d.csv\n", prefix, n, prefix, n);
+    free(deals);
+    return 0;
+}
+
+/* ===================== Modus regeltest: spielbare Regeln ohne Information, exakt (n = 1) ===================== */
+
+static int cmd_regeltest(int nthreads)
+{
+    Deal *deals = calloc(NCLASS, sizeof(Deal));
+    for (int c = 0; c < NCLASS; c++) {
+        int x = c / 13, y = c % 13, s1 = c & 3, s2 = (s1 + 1 + (c / 4) % 3) & 3, a, b;
+        if (x == y)     { a = 4 * x + s1; b = 4 * x + s2; }
+        else if (x > y) { a = 4 * x + s1; b = 4 * y + s1; }
+        else            { a = 4 * y + s1; b = 4 * x + s2; }
+        deals[c].n = 1; deals[c].id = (uint64_t)c;
+        deals[c].cards[0] = a; deals[c].cards[1] = b;
+    }
+    spiel = 1;
+    printf("Regeltest n = 1: alle 169 Startklassen exakt, Preflop nach Basisstrategie\n");
+    double t0 = now_sec();
+    run_pool(deals, NCLASS, nthreads, NULL, NULL);
+    int64_t tb = 0, tbw = 0, tw = 0, tr = 0;
+    for (int i = 0; i < NCLASS; i++) {
+        const Deal *d = &deals[i];
+        int c = hole_class(d->cards[0], d->cards[1]);
+        int64_t w = basis.nhands[c];
+        tb  += w * d->ev_bas[0];
+        tbw += w * (d->pre_bas[0] ? d->t4[0] : d->chk_bw[0]);
+        tw  += w * (d->pre_bas[0] ? d->t4[0] : d->chk_wiz[0]);
+        tr  += w * (d->pre_bas[0] ? d->t4[0] : d->chk_reg[0]);
+    }
+    double den = (double)NHOLE * (double)deals[0].denom;
+    printf("  Basisstrategie exakt:                                  %+.6f Antes (Soll -0.021850)\n", (double)tb / den);
+    printf("  Flop exakt, River nach Regel ohne Information:         %+.6f\n", (double)tbw / den);
+    printf("  Flop und River nach Regel ohne Information:            %+.6f\n", (double)tw / den);
+    printf("  Flop und River nach Regel mit Information (n = 1):     %+.6f\n", (double)tr / den);
+    printf("  Laufzeit %.1f s\n", now_sec() - t0);
+    int bad = fabs((double)tb / den + 0.021850) > 5e-7 || tw > tb || tbw > tb || tr > tb;
+    printf(bad ? "REGELTEST FEHLGESCHLAGEN\n" : "REGELTEST BESTANDEN\n");
+    free(deals);
+    return bad;
+}
+
+/* ===================== Modus sim: ganze Runden ausspielen (Phase 5) ===================== */
+/*
+ * Phase 5 braucht die Verteilung des Ergebnisses einer Runde, nicht nur den Erwartungswert:
+ * Streuung je Hand, Zusammenhang zwischen den Sitzen (gleiches Board, gleicher Dealer) und die
+ * Verteilung fuer Sitzungsrechnungen. Hier wird deshalb wirklich gespielt: 2n Spielerkarten,
+ * Board und Dealer zufaellig, jeder Sitz entscheidet nach seiner Strategie, abgerechnet wird
+ * je Paarung direkt nach den Regeln (settle2). Alle Summen ganzzahlig in halben Antes.
+ *
+ * Strategien (alle Sitze spielen dieselbe, auf denselben Karten):
+ *   basis_exakt   exakte Basisstrategie ohne Information (Tabellen aus basis_build)
+ *   hand_ohne     Basis preflop, Flop und River nach den Regeln ohne Information
+ *   hand_karte    Strategiekarte preflop, Flop und River nach den Regeln mit toten Karten
+ *   hand_merk     Merkregel preflop, Flop und River nach den Regeln mit toten Karten
+ *   karte_exakt   Strategiekarte preflop, danach exakte Basisstrategie
+ *   wizard        Basis preflop, Flop und River nach den Regeln des Wizard of Odds
+ * Die Differenz jeder Strategie zu basis_exakt wird gepaart mitgefuehrt: Der Erwartungswert
+ * der Basis ist exakt bekannt, die Differenz streut viel weniger als das Ergebnis selbst.
+ */
+#define NSTRAT    6
+#define SIM_OWN   7                /* tote eigene Karten 0..6 */
+#define SIM_OVER  16               /* tote hoehere Karten 0..15, darueber gekappt */
+#define SIM_HOFF  12               /* groesster Verlust eines Sitzes: 6 Antes */
+#define SIM_HN    1024             /* Sitz: -12 .. +1011 halbe Antes */
+#define SIM_TN    4096             /* Tisch: -12n .. , Rest im Ueberlauf */
+#define SIM_CHUNK 65536            /* Runden je Arbeitspaket; Paket k haengt nur von (seed, n, k) ab */
+static const char *STRAT_NAME[NSTRAT] = {"basis_exakt", "hand_ohne", "hand_karte", "hand_merk", "karte_exakt", "wizard"};
+
+static uint8_t pre_karte[NCLASS][SIM_OWN];            /* 1 = 4x nach Strategiekarte */
+static uint8_t pre_merk[NCLASS][SIM_OWN][SIM_OVER];   /* 1 = 4x nach Merkregel */
+static Regeln  wiz;                                   /* Regeln des Wizard of Odds zum Vergleich */
+
+typedef struct {
+    int64_t sx, sxx;               /* je Sitz: Summe und Quadratsumme des Ergebnisses */
+    int64_t sXX;                   /* je Runde: Quadratsumme des Tischergebnisses (alle Sitze) */
+    int64_t sd, sDD;               /* je Runde: Tischergebnis minus Tischergebnis von basis_exakt */
+    int64_t act[4];                /* Sitze mit 4x, 2x, 1x, Fold */
+    int64_t over_cnt, over_sum;    /* Tischergebnisse ausserhalb des Histogramms */
+    int64_t hseat[SIM_HN], hteam[SIM_TN];
+} SimAcc;
+
+/* Preflop-Tabellen: Zeilen  KARTE / MERK  mit je einer Kette aus 0 und 1 (analysis/phase5_praxis.py) */
+static int preflop_laden(const char *path)
+{
+    FILE *in = fopen(path, "r");
+    if (!in) { fprintf(stderr, "Kann Preflop-Datei %s nicht oeffnen\n", path); return 1; }
+    size_t cap = (size_t)NCLASS * SIM_OWN * SIM_OVER + 64;
+    char *line = malloc(cap), name[16];
+    int seen = 0;
+    while (fgets(line, (int)cap, in)) {
+        char *sp = strchr(line, ' ');
+        if (!sp || sp - line > 15) continue;
+        memcpy(name, line, (size_t)(sp - line)); name[sp - line] = 0;
+        const char *bits = sp + 1;
+        size_t len = strspn(bits, "01");
+        uint8_t *dst = NULL; size_t want = 0;
+        if (!strcmp(name, "KARTE")) { dst = &pre_karte[0][0]; want = (size_t)NCLASS * SIM_OWN; seen |= 1; }
+        if (!strcmp(name, "MERK"))  { dst = &pre_merk[0][0][0]; want = (size_t)NCLASS * SIM_OWN * SIM_OVER; seen |= 2; }
+        if (!dst) continue;
+        if (len != want) { fprintf(stderr, "Preflop-Datei %s: %s hat %zu statt %zu Zeichen\n", path, name, len, want); fclose(in); free(line); return 1; }
+        for (size_t i = 0; i < want; i++) dst[i] = (uint8_t)(bits[i] == '1');
+    }
+    fclose(in); free(line);
+    if (seen != 3) { fprintf(stderr, "Preflop-Datei %s unvollstaendig\n", path); return 1; }
+    return 0;
+}
+
+static void sim_chunk(int n, uint64_t seed, int64_t chunk, int rounds, SimAcc *acc)
+{
+    uint64_t s = mix64(seed + 0x9E3779B97F4A7C15ULL * (uint64_t)(n + 1));
+    s = mix64(s ^ 0x5851F42D4C957F2DULL);                 /* anderer Strom als deal_cards */
+    s = mix64(s + 0x9E3779B97F4A7C15ULL * (uint64_t)(chunk + 1));
+    int deck[52];
+    for (int i = 0; i < 52; i++) deck[i] = i;
+    const int nc = 2 * n, toff = SIM_HOFF * n;
+
+    for (int r = 0; r < rounds; r++) {
+        for (int i = 0; i < nc + 7; i++) {                /* Teil-Mischen: jede Startordnung ist recht */
+            int j = i + rng_below(&s, 52 - i);
+            int t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+        }
+        const int *cards = deck, *bd = deck + nc;         /* bd[0..2] Flop, bd[3] Turn, bd[4] River */
+        int cr[13] = {0}, cs[4] = {0};
+        char isp[52] = {0}, isb[52] = {0};
+        for (int i = 0; i < nc; i++) { cr[CARD_RANK(cards[i])]++; cs[CARD_SUIT(cards[i])]++; isp[cards[i]] = 1; }
+        unsigned bs[4] = {0, 0, 0, 0};
+        for (int i = 0; i < 5; i++) { bs[CARD_SUIT(bd[i])] |= 1u << CARD_RANK(bd[i]); isb[bd[i]] = 1; }
+        unsigned brm = bs[0] | bs[1] | bs[2] | bs[3];
+        uint32_t vboard = eval_masks(bs[0], bs[1], bs[2], bs[3]);
+        uint32_t dv;
+        {
+            unsigned q[4] = {bs[0], bs[1], bs[2], bs[3]};
+            q[CARD_SUIT(bd[5])] |= 1u << CARD_RANK(bd[5]); q[CARD_SUIT(bd[6])] |= 1u << CARD_RANK(bd[6]);
+            dv = eval_masks(q[0], q[1], q[2], q[3]);
+        }
+        int sb[5] = {bd[0], bd[1], bd[2], bd[3], bd[4]}, sf[3] = {bd[0], bd[1], bd[2]};
+        for (int i = 1; i < 5; i++) { int t = sb[i], j = i; while (j > 0 && sb[j - 1] > t) { sb[j] = sb[j - 1]; j--; } sb[j] = t; }
+        for (int i = 1; i < 3; i++) { int t = sf[i], j = i; while (j > 0 && sf[j - 1] > t) { sf[j] = sf[j - 1]; j--; } sf[j] = t; }
+        const int fidx = flop52_index(sf[0], sf[1], sf[2]);
+        const uint8_t *row = basis.rivercall + (size_t)board52_index(sb[0], sb[1], sb[2], sb[3], sb[4]) * FROW;
+
+        uint32_t o6[52];                                   /* Board + eine Karte, erst bei Bedarf */
+        int have_o6 = 0;
+        int X[NSTRAT] = {0};
+
+        for (int pl = 0; pl < n; pl++) {
+            int ha = cards[2 * pl], hb = cards[2 * pl + 1];
+            int r1 = CARD_RANK(ha), r2 = CARD_RANK(hb), hi = r1 > r2 ? r1 : r2;
+            int hidx = ha < hb ? hole_index(ha, hb) : hole_index(hb, ha);
+            int cls = hole_class(ha, hb);
+            int own = r1 == r2 ? cr[r1] - 2 : cr[r1] + cr[r2] - 2, over = 0;
+            for (int q = hi + 1; q < 13; q++) over += cr[q];
+            if (own > SIM_OWN - 1) own = SIM_OWN - 1;
+            if (over > SIM_OVER - 1) over = SIM_OVER - 1;
+            int b4 = basis.pre4[cls], k4 = pre_karte[cls][own], m4 = pre_merk[cls][own][over];
+            int pre[NSTRAT] = {b4, b4, k4, m4, k4, b4}, fl[NSTRAT] = {0}, rv[NSTRAT] = {0};
+
+            unsigned q[4] = {bs[0], bs[1], bs[2], bs[3]};
+            q[CARD_SUIT(ha)] |= 1u << r1; q[CARD_SUIT(hb)] |= 1u << r2;
+            uint32_t v = eval_masks(q[0], q[1], q[2], q[3]);
+
+            if (!(b4 && k4 && m4)) {
+                int bk, key = flop_key(ha, hb, bd, cr, cs, &bk);
+                int bbet = basis_flopbet(fidx, hidx), bcall = (row[hidx >> 3] >> (hidx & 7)) & 1;
+                if (!have_o6) {
+                    for (int c = 0; c < 52; c++) {
+                        if (isb[c]) continue;
+                        unsigned t[4] = {bs[0], bs[1], bs[2], bs[3]};
+                        t[CARD_SUIT(c)] |= 1u << CARD_RANK(c);
+                        o6[c] = eval_masks(t[0], t[1], t[2], t[3]);
+                    }
+                    have_o6 = 1;
+                }
+                unsigned pa = 1u << r1, pb = 1u << r2;
+                int hp = pa == pb || ((pa | pb) & brm) || (EV_CAT(v) >= HC_STRAIGHT && v > vboard);
+                int ol = 0, od = 0;
+                for (int c = 0; c < 52; c++) {
+                    if (isb[c] || c == ha || c == hb || o6[c] <= v) continue;
+                    if (isp[c]) od++; else ol++;
+                }
+                fl[0] = bbet; fl[1] = regeln.flop_w[bk]; fl[2] = fl[3] = regeln.flop_i[key]; fl[4] = bbet; fl[5] = wiz.flop_w[bk];
+                rv[0] = bcall; rv[1] = regeln.river_w[hp][ol + od]; rv[2] = rv[3] = regeln.river_i[hp][ol];
+                rv[4] = bcall; rv[5] = wiz.river_w[hp][ol + od];
+            }
+            int x4 = settle2(v, dv, 4), x2 = settle2(v, dv, 2), x1 = settle2(v, dv, 1);
+            for (int st = 0; st < NSTRAT; st++) {
+                int a = pre[st] ? 0 : fl[st] ? 1 : rv[st] ? 2 : 3;
+                int x = a == 0 ? x4 : a == 1 ? x2 : a == 2 ? x1 : -4;
+                SimAcc *A = &acc[st];
+                A->sx += x; A->sxx += (int64_t)x * x; A->act[a]++; A->hseat[x + SIM_HOFF]++;
+                X[st] += x;
+            }
+        }
+        for (int st = 0; st < NSTRAT; st++) {
+            SimAcc *A = &acc[st];
+            int64_t d = X[st] - X[0];
+            A->sXX += (int64_t)X[st] * X[st]; A->sd += d; A->sDD += d * d;
+            if (X[st] + toff < SIM_TN) A->hteam[X[st] + toff]++;
+            else { A->over_cnt++; A->over_sum += X[st]; }
+        }
+    }
+}
+
+typedef struct { int n; uint64_t seed; int64_t rounds, nchunks, next, done; SimAcc *total; } SimPool;
+
+static void *sim_worker(void *arg)
+{
+    SimPool *pool = (SimPool *)arg;
+    SimAcc *acc = calloc(NSTRAT, sizeof(SimAcc));
+    for (;;) {
+        pthread_mutex_lock(&lock);
+        int64_t k = pool->next++;
+        pthread_mutex_unlock(&lock);
+        if (k >= pool->nchunks) break;
+        int64_t left = pool->rounds - k * SIM_CHUNK;
+        sim_chunk(pool->n, pool->seed, k, (int)(left < SIM_CHUNK ? left : SIM_CHUNK), acc);
+        pthread_mutex_lock(&lock);
+        pool->done++;
+        if (pool->done % 16 == 0) { fprintf(stderr, "\r  %lld / %lld Pakete", (long long)pool->done, (long long)pool->nchunks); fflush(stderr); }
+        pthread_mutex_unlock(&lock);
+    }
+    pthread_mutex_lock(&lock);
+    for (int st = 0; st < NSTRAT; st++) {
+        int64_t *dst = (int64_t *)&pool->total[st], *src = (int64_t *)&acc[st];
+        for (size_t i = 0; i < sizeof(SimAcc) / sizeof(int64_t); i++) dst[i] += src[i];
+    }
+    pthread_mutex_unlock(&lock);
+    free(acc);
+    return NULL;
+}
+
+static int cmd_sim(int n, int64_t rounds, int nthreads, uint64_t seed, const char *prefix)
+{
+    double t0 = now_sec();
+    SimPool pool = {n, seed, rounds, (rounds + SIM_CHUNK - 1) / SIM_CHUNK, 0, 0, calloc(NSTRAT, sizeof(SimAcc))};
+    pthread_t th[64];
+    for (int t = 0; t < nthreads; t++) pthread_create(&th[t], NULL, sim_worker, &pool);
+    for (int t = 0; t < nthreads; t++) pthread_join(th[t], NULL);
+    fprintf(stderr, "\r                                   \r");
+
+    char path[512];
+    snprintf(path, sizeof path, "%s_sim_n%02d.csv", prefix, n);
+    FILE *out = fopen(path, "w");
+    if (!out) { fprintf(stderr, "Kann %s nicht schreiben\n", path); return 1; }
+    fprintf(out, "n,seed,rounds,strategy,sum_x,sum_xx,sum_XX,sum_d,sum_DD,n_4x,n_2x,n_1x,n_fold,team_overflow,team_overflow_sum\n");
+    const double R = (double)rounds, S = R * n;
+    printf("Simulation n = %d: %lld Runden (%lld Haende), seed %llu, %.1f s. Werte in Antes je Hand.\n",
+           n, (long long)rounds, (long long)(rounds * n), (unsigned long long)seed, now_sec() - t0);
+    printf("  %-12s %10s %9s %8s %9s %9s %9s  %6s %6s %6s %6s\n", "Strategie", "EV", "(SE)", "SD Hand", "SD Tisch",
+           "EV-Basis", "(SE)", "4x", "2x", "1x", "Fold");
+    for (int st = 0; st < NSTRAT; st++) {
+        const SimAcc *A = &pool.total[st];
+        fprintf(out, "%d,%llu,%lld,%s,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld,%lld\n", n, (unsigned long long)seed,
+                (long long)rounds, STRAT_NAME[st], (long long)A->sx, (long long)A->sxx, (long long)A->sXX, (long long)A->sd,
+                (long long)A->sDD, (long long)A->act[0], (long long)A->act[1], (long long)A->act[2], (long long)A->act[3],
+                (long long)A->over_cnt, (long long)A->over_sum);
+        /* Stichprobeneinheit ist die Runde: die Sitze teilen sich Board und Dealer */
+        double mX = (double)A->sx / R, vX = ((double)A->sXX - R * mX * mX) / (R - 1);
+        double ms = (double)A->sx / S, vs = ((double)A->sxx - S * ms * ms) / (S - 1);
+        double mD = (double)A->sd / R, vD = ((double)A->sDD - R * mD * mD) / (R - 1);
+        printf("  %-12s %+10.6f %9.6f %8.4f %9.4f %+9.6f %9.6f  %5.2f%% %5.2f%% %5.2f%% %5.2f%%\n", STRAT_NAME[st],
+               ms / 2, sqrt(vX / R) / n / 2, sqrt(vs) / 2, sqrt(vX) / 2, mD / n / 2, sqrt(vD / R) / n / 2,
+               100.0 * (double)A->act[0] / S, 100.0 * (double)A->act[1] / S, 100.0 * (double)A->act[2] / S, 100.0 * (double)A->act[3] / S);
+    }
+    fclose(out);
+    {
+        const SimAcc *A = &pool.total[0];
+        double mX = (double)A->sx / R, vX = ((double)A->sXX - R * mX * mX) / (R - 1);
+        printf("  Gegenprobe basis_exakt: Soll -0.021850, Abweichung %+.2f SE\n", (mX / n / 2 + 0.021850) / (sqrt(vX / R) / n / 2));
+    }
+
+    snprintf(path, sizeof path, "%s_hist_n%02d.csv", prefix, n);
+    out = fopen(path, "w");
+    if (!out) { fprintf(stderr, "Kann %s nicht schreiben\n", path); return 1; }
+    fprintf(out, "n,strategy,unit,half_antes,count\n");
+    for (int st = 0; st < NSTRAT; st++) {
+        for (int i = 0; i < SIM_HN; i++)
+            if (pool.total[st].hseat[i]) fprintf(out, "%d,%s,seat,%d,%lld\n", n, STRAT_NAME[st], i - SIM_HOFF, (long long)pool.total[st].hseat[i]);
+        for (int i = 0; i < SIM_TN; i++)
+            if (pool.total[st].hteam[i]) fprintf(out, "%d,%s,table,%d,%lld\n", n, STRAT_NAME[st], i - SIM_HOFF * n, (long long)pool.total[st].hteam[i]);
+    }
+    fclose(out);
+    free(pool.total);
+    return 0;
+}
+
 /* ===================== main ===================== */
 
 static int usage(void)
@@ -815,7 +1470,10 @@ static int usage(void)
         "Aufruf:\n"
         "  uth_collusion test [quick|full] [threads]\n"
         "  uth_collusion check <n> [seed] [stichproben]\n"
-        "  uth_collusion run <n> <anzahl | =ziel> [threads] [seed] [csv]\n");
+        "  uth_collusion run <n> <anzahl | =ziel> [threads] [seed] [csv] [regeldatei]\n"
+        "  uth_collusion hist <n> <anzahl> [threads] [seed] [praefix] [regeldatei]\n"
+        "  uth_collusion regeltest [threads] [regeldatei]\n"
+        "  uth_collusion sim <n> <runden> [threads] [seed] [praefix] [regeldatei] [preflopdatei]\n");
     return 2;
 }
 
@@ -831,7 +1489,44 @@ int main(int argc, char **argv)
         C5[k] = (int)((int64_t)k * (k - 1) * (k - 2) * (k - 3) * (k - 4) / 120);
     }
     eval_init();
+    regeln_wizard();
 
+    if (!strcmp(argv[1], "hist")) {
+        if (argc < 4) return usage();
+        int n = atoi(argv[2]), ndeals = atoi(argv[3]);
+        if (n < 1 || n > MAXN || ndeals < NBATCH) { fprintf(stderr, "n zwischen 1 und %d, mindestens %d Verteilungen\n", MAXN, NBATCH); return 2; }
+        int nthreads = clamp_threads(argc > 4 ? atoi(argv[4]) : 8);
+        uint64_t seed = argc > 5 ? strtoull(argv[5], NULL, 10) : 1;
+        const char *prefix = argc > 6 ? argv[6] : "results/hist";
+        if (argc > 7 && regeln_laden(argv[7])) return 1;
+        basis_build(nthreads);
+        return cmd_hist(n, ndeals, nthreads, seed, prefix);
+    }
+    if (!strcmp(argv[1], "sim")) {
+        if (argc < 4) return usage();
+        int n = atoi(argv[2]);
+        int64_t rounds = strtoll(argv[3], NULL, 10);
+        if (n < 1 || n > MAXN || rounds < 2) { fprintf(stderr, "n zwischen 1 und %d, mindestens 2 Runden\n", MAXN); return 2; }
+        int nthreads = clamp_threads(argc > 4 ? atoi(argv[4]) : 8);
+        uint64_t seed = argc > 5 ? strtoull(argv[5], NULL, 10) : 1;
+        const char *prefix = argc > 6 ? argv[6] : "results/phase5";
+        wiz = regeln;                                  /* main hat regeln_wizard() schon aufgerufen */
+        if (argc > 7 && regeln_laden(argv[7])) return 1;
+        basis_build(nthreads);
+        for (int c = 0; c < NCLASS; c++)               /* ohne Preflop-Datei: Karte und Merkregel = Basis */
+            for (int o = 0; o < SIM_OWN; o++) {
+                pre_karte[c][o] = basis.pre4[c];
+                for (int h = 0; h < SIM_OVER; h++) pre_merk[c][o][h] = basis.pre4[c];
+            }
+        if (argc > 8 && preflop_laden(argv[8])) return 1;
+        return cmd_sim(n, rounds, nthreads, seed, prefix);
+    }
+    if (!strcmp(argv[1], "regeltest")) {
+        int nthreads = clamp_threads(argc > 2 ? atoi(argv[2]) : 8);
+        if (argc > 3 && regeln_laden(argv[3])) return 1;
+        basis_build(nthreads);
+        return cmd_regeltest(nthreads);
+    }
     if (!strcmp(argv[1], "test")) {
         int full = argc > 2 && !strcmp(argv[2], "full");
         int nthreads = clamp_threads(argc > 3 ? atoi(argv[3]) : 8);
@@ -859,6 +1554,10 @@ int main(int argc, char **argv)
         char def[64];
         snprintf(def, sizeof def, "results/collusion_n%02d.csv", n);
         const char *csv = argc > 6 ? argv[6] : def;
+        if (argc > 7) {                                /* Regeldatei: spielbare Regeln mitrechnen */
+            if (regeln_laden(argv[7])) return 1;
+            spiel = 1;
+        }
         if (target) {                                  /* nichts zu tun? dann ohne Basistabelle zurueck */
             int have = 0;
             free(csv_done(csv, n, seed, &have));

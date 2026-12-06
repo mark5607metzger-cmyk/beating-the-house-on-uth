@@ -1,0 +1,6 @@
+n,deals_train,deals_test,count_weight_higher,count_weight_own,count_suited_bonus,T_K,T_Q,T_J,T_T,T_9,T_8,pairs_dead0,pairs_dead1,pairs_dead2,shift_dead0,shift_dead1,shift_dead2,shift_dead3plus
+2,2500,1500,1,2,2,4,8,10,,,,33+,55+,55+,0,2,2,0
+3,3500,2000,1,3,2,4,7,10,12,,,33+,44+,66+,-1,1,4,6
+4,2900,2000,1,3,2,3,7,10,12,,,33+,44+,44+,-2,1,4,8
+5,5200,2500,1,3,2,3,6,10,12,,,22+,44+,55+,-3,0,3,7
+6,7600,2500,1,3,2,2,6,9,12,,,22+,44+,55+,-3,-1,2,7

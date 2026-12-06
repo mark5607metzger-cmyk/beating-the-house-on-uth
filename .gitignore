@@ -9,3 +9,7 @@ __pycache__/
 results/collusion_n*.csv
 results/phase4_n*.csv
 results/phase4_test_n*.csv
+results/phase4_test_alt_n*.csv
+# Merkmalssummen fuer die Flop- und River-Regeln (sh build.sh phase4spiel), ebenfalls reproduzierbar
+results/hist_flop_n*.csv
+results/hist_river_n*.csv

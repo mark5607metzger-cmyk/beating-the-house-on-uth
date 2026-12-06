@@ -36,17 +36,17 @@
 <text class="ink2 tick" x="56" y="157.6" text-anchor="end">4 %</text>
 <line class="grid" x1="64" x2="728" y1="96.0" y2="96.0"/>
 <text class="ink2 tick" x="56" y="100.0" text-anchor="end">5 %</text>
-<g><title>n = 2: gesamt 0,17 %, Preflop 0,15 %, Flop 0,01 %, River 0,02 %</title>
-<rect class="s1" x="82.2" y="377.6" width="24.0" height="6.4"/>
-<path class="s3" d="M82.2,375.1 v-0.0 a1.1313026352000293,1.1313026352000293 0 0 1 1.1313026352000293,-1.1313026352000293 h21.7 a1.1313026352000293,1.1313026352000293 0 0 1 1.1313026352000293,1.1313026352000293 v0.0 z"/>
+<g><title>n = 2: gesamt 0,21 %, Preflop 0,18 %, Flop 0,01 %, River 0,02 %</title>
+<rect class="s1" x="82.2" y="375.4" width="24.0" height="8.6"/>
+<path class="s3" d="M82.2,372.9 v-0.0 a1.0721625799679373,1.0721625799679373 0 0 1 1.0721625799679373,-1.0721625799679373 h21.9 a1.0721625799679373,1.0721625799679373 0 0 1 1.0721625799679373,1.0721625799679373 v0.0 z"/>
 </g>
-<text class="ink lab" x="94.2" y="366.0" text-anchor="middle">0,17</text>
+<text class="ink lab" x="94.2" y="363.8" text-anchor="middle">0,21</text>
 <text class="ink2 tick" x="94.2" y="404" text-anchor="middle">2</text>
-<g><title>n = 3: gesamt 0,46 %, Preflop 0,40 %, Flop 0,02 %, River 0,05 %</title>
-<rect class="s1" x="142.5" y="363.0" width="24.0" height="21.0"/>
-<path class="s3" d="M142.5,360.0 v-0.0 a2.768766429978996,2.768766429978996 0 0 1 2.768766429978996,-2.768766429978996 h18.5 a2.768766429978996,2.768766429978996 0 0 1 2.768766429978996,2.768766429978996 v0.0 z"/>
+<g><title>n = 3: gesamt 0,44 %, Preflop 0,38 %, Flop 0,02 %, River 0,05 %</title>
+<rect class="s1" x="142.5" y="364.3" width="24.0" height="19.7"/>
+<path class="s3" d="M142.5,361.3 v-0.0 a2.778882532388536,2.778882532388536 0 0 1 2.778882532388536,-2.778882532388536 h18.4 a2.778882532388536,2.778882532388536 0 0 1 2.778882532388536,2.778882532388536 v0.0 z"/>
 </g>
-<text class="ink lab" x="154.5" y="349.2" text-anchor="middle">0,46</text>
+<text class="ink lab" x="154.5" y="350.5" text-anchor="middle">0,44</text>
 <text class="ink2 tick" x="154.5" y="404" text-anchor="middle">3</text>
 <g><title>n = 4: gesamt 0,61 %, Preflop 0,49 %, Flop 0,03 %, River 0,08 %</title>
 <rect class="s1" x="202.9" y="357.5" width="24.0" height="26.5"/>
