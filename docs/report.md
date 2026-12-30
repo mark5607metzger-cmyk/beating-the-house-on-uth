@@ -204,4 +204,4 @@ All code is in this repository: about 5,000 lines of C and Python, with no depen
 - Wizard of Odds, "Ultimate Texas Hold 'Em", https://wizardofodds.com/games/ultimate-texas-hold-em/ (house edge, basic strategy, simple flop and river rules).
 - Stephen How, "Practical Collusion for Ultimate Texas Hold'em", discountgambling.net, 15 January 2010.
 
-Claude (Claude Code in VS Code) was used in parts of this project as support for writing code and running the simulations.
+Claude helped with the simulations.
